@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE } from './config.mjs';
 import { PAGES } from './pages.mjs';
 import { esc, callBtn, CALL_LABEL, BASE, WA_HREF, waLink } from './lib.mjs';
+import { DEPS, villesDe, villeHref, courtNom } from './villes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -24,25 +25,52 @@ function frTypo(html) {
 }
 
 // ---------------------------------------------------------------- shell
+const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// the words of the bar; « wide » ones step out between 1024 and 1279 px (they stay in the phone sheet and the footer)
 const NAV = [
   ['/remorquage/', 'Remorquage'],
   ['/batterie/', 'Batterie'],
+  ['villes'],
   ['/assurances/', 'Assurances'],
-  ['/tarifs/', 'Tarifs'],
+  ['/tarifs/', 'Tarifs', 'wide'],
 ];
 
+// the « Villes » panel: every town served, each one a link to its own page, grouped by département
+function villesPanel() {
+  const col = (dep, span) => `<div class="menu-col menu-villes ${span}">
+            <p class="t-label"><a href="/zones-intervention/#${DEPS[dep].id}">${DEPS[dep].court}</a></p>
+            <ul>${villesDe(dep).map((v) => `<li><a href="${villeHref(v)}">${dep === '75' ? 'Paris ' : ''}${courtNom(v)}</a></li>`).join('')}</ul>
+          </div>`;
+  return `<div class="nav__menu nav__menu--villes">
+        <div class="wrap grid">
+          ${col('75', 'span-2 menu-villes--2')}
+          ${col('92', 'span-3 menu-villes--2')}
+          ${col('93', 'span-3 menu-villes--2')}
+          ${col('94', 'span-4 menu-villes--3')}
+        </div>
+      </div>`;
+}
+
 function nav(current) {
-  const links = NAV.map(([href, label]) => `<div class="nav__item"><a class="nav__link" href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a></div>`).join('\n      ');
-  return `<header class="nav nav--split">
+  const zoneCurrent = current === '/zones-intervention/' || /^\/depannage-/.test(current);
+  const links = NAV.map(([href, label, wide]) => {
+    if (href === 'villes') {
+      return `<div class="nav__item nav__item--villes"><a class="nav__link" href="/zones-intervention/"${zoneCurrent ? ' aria-current="page"' : ''}>Villes ${CHEV}</a>
+      ${villesPanel()}
+      </div>`;
+    }
+    return `<div class="nav__item${wide ? ' nav__item--wide' : ''}"><a class="nav__link" href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a></div>`;
+  }).join('\n      ');
+  return `<header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
+    <a class="nav__logo" href="/" aria-label="${SITE.name}, accueil"><span class="mark" data-mark="ring" aria-hidden="true"></span>${SITE.name}</a>
     <nav class="nav__links" aria-label="Principal">
       ${links}
     </nav>
-    <a class="nav__logo" href="/" aria-label="${SITE.name}, accueil"><span class="mark" data-mark="ring" aria-hidden="true"></span>${SITE.name}</a>
     <div class="nav__actions">
       <a class="nav__link" href="${WA_HREF}" rel="noopener">WhatsApp</a>
-      <a class="nav__link" href="/contact/"${current === '/contact/' ? ' aria-current="page"' : ''}>Devis</a>
+      <a class="nav__link nav__link--wide" href="/contact/"${current === '/contact/' ? ' aria-current="page"' : ''}>Devis</a>
       <a class="btn btn--primary" href="${SITE.phoneHref}">${CALL_LABEL}</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -70,7 +98,7 @@ function footer({ logos = false } = {}) {
           <p class="footer__lede">Dépannage et remorquage de voitures à Paris et en petite couronne.</p>
         </div>
         <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="/remorquage/">Remorquage</a></li><li><a href="/batterie/">Dépannage batterie</a></li><li><a href="/tarifs/">Tarifs</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Infos</h3><ul><li><a href="/assurances/">Assurances</a></li><li><a href="/zones-intervention/">Zones d\u2019intervention</a></li><li><a href="/faq/">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Infos</h3><ul><li><a href="/assurances/">Assurances</a></li><li><a href="/zones-intervention/">Villes desservies</a></li><li><a href="/faq/">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="/contact/">Demande de devis</a></li><li><a href="${WA_HREF}" rel="noopener">WhatsApp</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Légal</h3><ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li></ul></div>
       </div>
@@ -89,19 +117,23 @@ function footer({ logos = false } = {}) {
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">`;
 
+// noir et jaune gyrophare (start.mjs brand : fond #FAFAF7, encre #111111, accent #FFC61A, type archivo) ;
+// le bouton principal est jaune, texte noir, sur le fond clair comme sur le noir
 const ROOT_VARS = `<style>
 :root {
-  --p-bg: #e8e8e3; --p-surface: #dcdcd6; --p-ink: #181715; --p-muted: #5c5b56;
-  --p-accent: #bfb21a; --p-accent-ink: #181715; --p-action: #181715; --p-action-ink: #e8e8e3;
-  --p-inv-bg: #181715; --p-inv-surface: #242321; --p-inv-ink: #e8e8e3; --p-inv-muted: #91908d;
-  --p-inv-accent: #bfb21a; --p-inv-accent-ink: #181715; --p-inv-action: #bfb21a; --p-inv-action-ink: #181715;
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
-  --font-text: "Hanken Grotesk", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.038em;
+  --p-bg: #fafaf7; --p-surface: #efeee8; --p-ink: #111111; --p-muted: #4d4d4b;
+  --p-accent: #ffc61a; --p-accent-ink: #111111; --p-action: #ffc61a; --p-action-ink: #111111;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #fafaf7; --p-inv-muted: #a3a3a0;
+  --p-inv-accent: #ffc61a; --p-inv-accent-ink: #111111; --p-inv-action: #ffc61a; --p-inv-action-ink: #111111;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --display-stretch: 100%;
+  --ly-scale: 0.9;
 }
 </style>`;
 
@@ -127,7 +159,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og
 <meta property="og:image" content="${BASE}/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#e8e8e3">
+<meta name="theme-color" content="#111111">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 ${FONTS}
@@ -147,8 +179,8 @@ ${p.css ? `<style>\n${p.css}\n</style>` : ''}
 </head>`;
   const body = `<body${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>
 <!-- type: service (site-kind other)
-     deal: hero photo (accueil), split et statement (pages intérieures) ; nav nav-split ; close close-type (close-photo redonné : pas assez de photographies) ;
-     footer footer-dark ; rhythm dark-band ; buttons solid ; mark ring ; palette paper-grey-brass (jaune gyrophare) ; type hanken
+     deal: hero photo (accueil), split et statement (pages intérieures) ; nav nav-mega + nav--tone (barre noire, panneau Villes) ; close close-type ;
+     footer footer-dark ; rhythm dark-band ; buttons solid ; mark ring ; palette du client : noir et jaune gyrophare (start.mjs brand) ; type archivo
      moments: ${moments.join(', ') || 'aucun sur cette page'} -->
 ${nav(p.navCurrent || p.path)}
 
@@ -186,5 +218,5 @@ ${listed.map((p) => `  <url><loc>${BASE}${p.path}</loc><lastmod>${today}</lastmo
 // /whatsapp : une adresse courte à imprimer (QR code, camion, carte de visite, fiche Google) qui ouvre la conversation
 fs.writeFileSync(path.join(ROOT, '_redirects'), `/whatsapp  ${WA_HREF}  302\n/whatsapp/  ${WA_HREF}  302\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(ROOT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#181715"/><path fill="#bfb21a" fill-rule="evenodd" d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 4.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z"/></svg>\n`);
+fs.writeFileSync(path.join(ROOT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111111"/><path fill="#ffc61a" fill-rule="evenodd" d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 4.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z"/></svg>\n`);
 console.log(`${count} pages, sitemap (${listed.length} URL) sur ${BASE}`);

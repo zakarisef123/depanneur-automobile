@@ -41,6 +41,10 @@ a.rows__name { justify-self: start; }
 .communes { columns: 4; column-gap: var(--gutter); margin-top: var(--s-6); }
 .communes li { break-inside: avoid; padding-block: 6px; border-bottom: 1px solid var(--line); }
 .communes--paris { columns: 4; }
+.communes:not(.communes--ville) a { display: flex; align-items: center; min-height: 44px; }
+.communes:not(.communes--ville) li { padding-block: 0; }
+.communes a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.communes--ville { columns: 3; margin-top: 0; }
 @media (max-width: 1023px) { .communes { columns: 3; } }
 @media (max-width: 639px) { .communes { columns: 2; margin-top: var(--s-5); } .communes li { padding-block: 4px; font-size: var(--t-small, 15px); } }
 
@@ -53,12 +57,14 @@ a.rows__name { justify-self: start; }
 
 /* ---------------------------------------------------------------- zones : les 20 arrondissements en grands chiffres */
 .arr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--gutter); margin-top: var(--s-6); }
-.arr li { display: flex; align-items: baseline; gap: var(--s-3); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.arr li { border-bottom: 1px solid var(--line); }
+.arr__a { display: flex; align-items: baseline; gap: var(--s-3); padding-block: var(--s-4); }
+.arr__a:hover .arr__n { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .arr__n { font: var(--display-weight) clamp(40px, 6vw, 56px)/1 var(--font-display); letter-spacing: var(--display-tracking); min-width: 2.2ch; }
 .arr__n sup { font-size: .4em; vertical-align: super; letter-spacing: 0; }
 .arr__t { color: var(--muted); }
-@media (max-width: 1023px) { .arr { grid-template-columns: repeat(4, minmax(0, 1fr)); } .arr li { padding-block: var(--s-5); } }
-@media (max-width: 639px) { .arr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .arr li { padding-block: var(--s-3); } }
+@media (max-width: 1023px) { .arr { grid-template-columns: repeat(4, minmax(0, 1fr)); } .arr__a { padding-block: var(--s-5); } }
+@media (max-width: 639px) { .arr { grid-template-columns: repeat(4, minmax(0, 1fr)); } .arr__a { padding-block: var(--s-3); } .arr__t { display: none; } }
 
 /* ---------------------------------------------------------------- pages légales : du texte courant, sans écrans */
 main.legal > section { height: auto; min-height: 0; padding: var(--s-7) 0; }
@@ -82,3 +88,73 @@ main.legal > section > .wrap { height: auto; }
 /* accueil : sur téléphone, quatre questions (la cinquième est sur /faq/), pour que la section tienne à l'écran */
 @media (max-width: 639px) { .faq--phone-4 > .faq__item:nth-child(n+5) { display: none; } }
 @media (min-width: 1024px) { .insurer { height: 84px; } .insurer img { max-height: 54px; } }
+
+/* ---------------------------------------------------------------- barre du haut : le panneau « Villes » (toutes les villes desservies) */
+.nav__menu--villes { max-height: calc(100svh - var(--nav)); overflow-y: auto; overscroll-behavior: contain; padding: var(--s-6) 0 var(--s-7); }
+.menu-villes > .t-label a { color: inherit; }
+.menu-villes > .t-label a:hover { color: var(--ink); }
+.menu-villes ul { column-gap: var(--s-4); }
+.menu-villes--2 ul { columns: 2; }
+.menu-villes--3 ul { columns: 3; }
+.menu-villes li { break-inside: avoid; }
+.menu-villes ul a { display: block; padding: 3px 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink); }
+.menu-villes ul a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav__item--wide, .nav__actions > .nav__link--wide { display: none; }
+  .menu-villes ul a { font-size: 13px; line-height: 18px; }
+  .menu-villes--2 ul { columns: 1; }
+  .nav__menu--villes .menu-villes:nth-child(1) ul { columns: 2; }
+  .menu-villes--3 ul { columns: 2; }
+}
+/* téléphone et tablette : dans le menu plein écran, les villes en deux colonnes de lignes de 44 px, sur le noir de la barre */
+@media (max-width: 1023px) {
+  .nav--tone.is-open .nav__menu--villes { --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --line: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); max-height: none; overflow: visible; }
+  .nav.is-open .menu-villes ul { columns: 2; }
+  .nav.is-open .menu-villes ul a { display: flex; align-items: center; min-height: 44px; padding: 0; font-size: 16px; }
+  .nav.is-open .menu-villes > .t-label { margin: var(--s-4) 0 0; }
+  .nav.is-open .menu-villes > .t-label a { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav.is-open .nav__menu--villes .grid > * { grid-column: 1 / -1; }
+}
+
+/* ---------------------------------------------------------------- hero : les trois garanties sous les boutons */
+.hero__proof { margin-top: var(--s-6); font-size: var(--t-small); font-weight: 500; line-height: 1.8; }
+.hero__proof > span { white-space: nowrap; }
+.hero__proof > span + span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 var(--s-3) 0 var(--s-2); border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+@media (max-width: 639px) { .hero__proof { display: none; } }
+
+/* ---------------------------------------------------------------- les deux services en grandes photos */
+.services { margin-top: var(--s-7); row-gap: var(--s-7); }
+.tile__go { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--action); color: var(--action-ink); }
+.tile__go .m-arrow { width: 14px; height: 14px; }
+@media (max-width: 639px) { .services { margin-top: var(--s-5); row-gap: var(--s-6); } }
+/* tablette : les deux photos côte à côte, plus hautes, pour que la section remplisse son écran */
+@media (min-width: 640px) and (max-width: 1023px) { .services .tile { --tile-ratio: 4 / 5; } }
+/* tablette : la liste des autres villes du département sur quatre colonnes (jusqu'à 46 villes dans le 94) */
+@media (min-width: 640px) and (max-width: 1023px) { .communes--ville { columns: 4; } .communes--ville li { font-size: 15px; } }
+/* Archivo est plus large que la police de référence du kit : la ligne du titre « statement » s'allonge d'autant */
+.hero--statement h1 { max-width: 25ch; }
+
+/* l'anneau de focus du kit est dans la couleur d'action ; ici l'action est jaune, invisible sur le fond clair :
+   l'anneau prend l'encre du fond où il se trouve (noir sur le clair, blanc sur le noir) */
+:focus-visible { outline-color: var(--ink); }
+:root .form .field :is(input, select, textarea):focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 0 0 4px color-mix(in oklab, var(--accent) 55%, transparent); }
+
+/* bureau : les deux grandes photos des services un peu moins hautes, pour que la section tienne dans son écran */
+@media (min-width: 1024px) { .services .tile { --tile-ratio: 21 / 10; } }
+
+/* pages villes : la liste des autres villes, des lignes plus serrées ; au téléphone, sur deux écrans, la photo en portrait */
+.communes--ville li { padding-block: 4px; font-size: 15px; }
+@media (max-width: 639px) {
+  .communes--ville li { padding-block: 0; }
+  .communes--ville a { display: flex; align-items: center; min-height: 44px; }
+  /* les 19 autres arrondissements tiennent sur trois colonnes, la photo en bandeau, dans un seul écran */
+  .villes--paris .communes--ville { columns: 3; }
+  main > section#villes > .wrap.grid > .frame--fill { aspect-ratio: 16 / 9; }
+}
+
+/* /assurances/ : les 30 logos, des tuiles un peu moins hautes pour que la section tienne dans son écran */
+@media (min-width: 1024px) { .insurers:has(> .insurer:nth-child(19)) .insurer { height: 76px; } }
+/* /zones-intervention/ : les 47 communes du Val-de-Marne sur cinq colonnes au bureau */
+@media (min-width: 1024px) { .communes--5 { columns: 5; } }
+/* les grands titres ne coupent pas « remorquage » (10 lettres) en « remor-quage » : seuls les mots de 11 lettres et plus se coupent */
+:is(h1, h2) { hyphenate-limit-chars: 11 5 4; }

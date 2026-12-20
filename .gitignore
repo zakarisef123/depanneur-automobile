@@ -6,3 +6,5 @@ shots/
 .taste-skill/found.json
 .taste-skill/gate.json
 .taste-skill/build*.json
+# rapports des contrôles écrits à côté des pages
+*/.taste-skill/

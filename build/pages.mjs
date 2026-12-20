@@ -1,6 +1,7 @@
 // Contenu de chaque page du site. Une entrée = une URL.
 import { SITE } from './config.mjs';
-import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF } from './lib.mjs';
+import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE } from './lib.mjs';
+import { VILLES, DEPS, villesDe, villeHref, aVille, deVille, courtNom, voisines } from './villes.mjs';
 
 const H = SITE.hours; // « 24 h/24, 7 j/7 » : hypothèse à confirmer, marquée data-assumed à l'affichage
 const assumedHours = `<span data-assumed>${H}</span>`;
@@ -65,18 +66,46 @@ const statementHero = ({ h1, lead, primary = true, secondary, facts }) => `
     </div></div>
   </section>`;
 
-const splitHero = ({ h1, lead, photo, pos, secondary }) => `
+const splitHero = ({ h1, lead, photo, pos, secondary, checks = false }) => `
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+      <div class="hero__text span-6">
         <h1 id="hero-h">${h1}</h1>
         <p class="hero__lead">${lead}</p>
         <div class="btn-row">${callBtn()}${secondary ? `<a class="link" href="${secondary[0]}">${secondary[1]}</a>` : ''}</div>
+        ${checks ? HERO_CHECKS : ''}
       </div>
       <div class="hero__media span-6 start-7">
         ${img(photo, { cls: '', eager: true, pos, sizes: '(max-width: 1023px) 100vw, 75vw' })}
       </div>
     </div></div>
+  </section>`;
+
+
+// three facts under the hero's buttons, on one line, a yellow dot between them
+const HERO_CHECKS = `<p class="hero__proof"><span>Prix annoncé avant le départ</span> <span>Facture acceptée par les assureurs</span> <span>Paris, 92, 93 et 94</span></p>`;
+
+// the two services as two large picture tiles (the whole tile is the link)
+const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['batterie-moteur', '50% 50%'] }) => `
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">${h2}</h2>
+        <p>${lead}</p>
+      </div>
+      <div class="grid services">
+        <a class="tile tile--wide span-6" href="/remorquage/">
+          <div class="tile__media">${img(rem[0], { cls: '', pos: rem[1], sizes: '(max-width: 1023px) 100vw, 50vw' })}</div>
+          <div class="tile__head"><h3>Remorquage sur plateau</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
+          <p>La voiture est chargée roues levées, puis déposée au garage de votre choix ou chez vous.</p>
+        </a>
+        <a class="tile tile--wide span-6" href="/batterie/">
+          <div class="tile__media">${img(bat[0], { cls: '', pos: bat[1], sizes: '(max-width: 1023px) 100vw, 50vw' })}</div>
+          <div class="tile__head"><h3>Dépannage batterie</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
+          <p>Démarrage au booster sur place. Si la batterie ne tient plus la charge, nous la remplaçons ou nous remorquons.</p>
+        </a>
+      </div>
+    </div>
   </section>`;
 
 const FACTS = [
@@ -111,28 +140,12 @@ PAGES.push({
         <h1 id="hero-h">Remorquage auto à Paris, ${assumedHours.replace(', 7 j/7', '')}</h1>
         <p class="hero__lead">Panne, accident ou batterie à plat : au téléphone, on vous donne le prix et l\u2019heure d\u2019arrivée, puis la dépanneuse part vers vous, dans Paris et la petite couronne.</p>
         <div class="btn-row">${callBtn()}${waLink()}</div>
+        ${HERO_CHECKS}
       </div>
     </div></div>
   </section>
 
-  <section class="section" id="services" aria-labelledby="services-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="services-h">Remorquage et dépannage batterie</h2>
-          <p>Les deux se demandent au même numéro, de jour comme de nuit.</p>
-        </div>
-        <ul class="rows">
-          <li><a class="rows__name link" href="/remorquage/">Remorquage sur plateau</a><p>Votre voiture est chargée sur le plateau, roues levées, puis déposée au garage de votre choix ou chez vous.</p></li>
-          <li><a class="rows__name link" href="/batterie/">Dépannage batterie</a><p>Démarrage au booster sur place. Si la batterie ne tient plus la charge, nous la remplaçons ou nous remorquons.</p></li>
-        </ul>
-        <p><a class="link" href="/tarifs/">Voir comment le prix est calculé</a></p>
-      </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">
-        ${img('plateau-iveco', { pos: '40% 55%' })}
-      </div>
-    </div>
-  </section>
+${servicesTiles({ h2: 'Remorquage et dépannage batterie', lead: 'Les deux se demandent au même numéro, de jour comme de nuit. <a class="link" href="/tarifs/">Voir comment le prix est calculé</a>' })}
 
   <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
     <div class="wrap mo-pc__grid">
@@ -152,7 +165,7 @@ PAGES.push({
           <li class="mo-pc__step">
             <h3>Démarrage sur place ou remorquage</h3>
             <p>Une batterie à plat se relance sur place. Sinon la voiture monte sur le plateau, direction le garage choisi, et vous recevez la facture pour l\u2019assurance.</p>
-            <figure class="mo-pc__visual">${img('batterie-moteur', { cls: '' })}</figure>
+            <figure class="mo-pc__visual">${img('batterie-detail', { cls: '', pos: '50% 45%' })}</figure>
           </li>
         </ol>
       </div>
@@ -187,12 +200,12 @@ ${faqSection('questions', ['prix', 'assurance', 'delai', 'nuit', 'garage'], unde
           <p>Les 20 arrondissements, le boulevard périphérique et toutes les communes des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne.</p>
         </div>
         <ul class="rows rows--spec">
-          <li><span class="rows__name">Paris (75)</span><span class="rows__value">20 arrondissements</span></li>
-          <li><span class="rows__name">Hauts-de-Seine (92)</span><span class="rows__value">${communes('92').length} communes</span></li>
-          <li><span class="rows__name">Seine-Saint-Denis (93)</span><span class="rows__value">${communes('93').length} communes</span></li>
-          <li><span class="rows__name">Val-de-Marne (94)</span><span class="rows__value">${communes('94').length} communes</span></li>
+          <li><a class="rows__name link" href="/zones-intervention/#paris">Paris (75)</a><span class="rows__value">20 arrondissements</span></li>
+          <li><a class="rows__name link" href="/zones-intervention/#hauts-de-seine">Hauts-de-Seine (92)</a><span class="rows__value">${communes('92').length} communes</span></li>
+          <li><a class="rows__name link" href="/zones-intervention/#seine-saint-denis">Seine-Saint-Denis (93)</a><span class="rows__value">${communes('93').length} communes</span></li>
+          <li><a class="rows__name link" href="/zones-intervention/#val-de-marne">Val-de-Marne (94)</a><span class="rows__value">${communes('94').length} communes</span></li>
         </ul>
-        <p><a class="link" href="/zones-intervention/">Voir toutes les communes</a></p>
+        <p><a class="link" href="/zones-intervention/">Trouver votre ville</a></p>
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7">
         ${img('periph-paris', { pos: '50% 60%' })}
@@ -439,8 +452,8 @@ ${faqSection('questions', ['prix', 'devis', 'nuit', 'paiement', 'autoroute'])}`,
 });
 
 // ===== Zones
-const arr = Array.from({ length: 20 }, (_, i) => `<li><span class="arr__n">${i + 1}<sup>${i === 0 ? 'er' : 'e'}</sup></span><span class="arr__t">arrondissement</span></li>`);
-const communeList = (d) => `<ul class="communes" role="list">${communes(d).map((c) => `<li>${c}</li>`).join('')}</ul>`;
+const arr = villesDe('75').map((v) => `<li><a class="arr__a" href="${villeHref(v)}" aria-label="Dépannage ${v.nom} arrondissement"><span class="arr__n">${v.n}<sup>${v.n === 1 ? 'er' : 'e'}</sup></span><span class="arr__t">arrondissement</span></a></li>`);
+const communeList = (d) => `<ul class="communes${villesDe(d).length > 40 ? ' communes--5' : ''}" role="list">${villesDe(d).map((v) => `<li><a href="${villeHref(v)}">${v.nom}</a></li>`).join('')}</ul>`;
 PAGES.push({
   path: '/zones-intervention/',
   priority: '0.7',
@@ -451,34 +464,34 @@ PAGES.push({
     h1: 'Dépannage à Paris et en petite couronne',
     lead: `Les 20 arrondissements, le boulevard périphérique et les ${communes('92').length + communes('93').length + communes('94').length} communes des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne.`,
     photo: 'periph-paris', pos: '50% 60%',
-    secondary: ['#paris', 'Voir les communes'],
+    secondary: ['#paris', 'Choisir votre ville'],
   })}
 
   <section class="section" id="paris" aria-labelledby="paris-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="paris-h">Paris, les 20 arrondissements</h2>
-        <p>Rues, parkings et boulevard périphérique, de jour comme de nuit.</p>
+        <p>Rues, parkings et boulevard périphérique, de jour comme de nuit. Chaque arrondissement a sa page.</p>
       </div>
       <ul class="arr" role="list" aria-label="Les 20 arrondissements de Paris">${arr.join('')}</ul>
     </div>
   </section>
 
-  <section class="section" id="hauts-de-seine" aria-labelledby="d92-h">
+  <section class="section" id="hauts-de-seine" style="--hm: 2" aria-labelledby="d92-h">
     <div class="wrap">
       <div class="section-head"><h2 id="d92-h">Hauts-de-Seine (92)</h2><p>${communes('92').length} communes, de Boulogne-Billancourt à Gennevilliers.</p></div>
       ${communeList('92')}
     </div>
   </section>
 
-  <section class="section" id="seine-saint-denis" aria-labelledby="d93-h">
+  <section class="section" id="seine-saint-denis" style="--hm: 2" aria-labelledby="d93-h">
     <div class="wrap">
       <div class="section-head"><h2 id="d93-h">Seine-Saint-Denis (93)</h2><p>${communes('93').length} communes, de Saint-Denis à Noisy-le-Grand.</p></div>
       ${communeList('93')}
     </div>
   </section>
 
-  <section class="section" id="val-de-marne" aria-labelledby="d94-h">
+  <section class="section" id="val-de-marne" style="--hm: 2" aria-labelledby="d94-h">
     <div class="wrap">
       <div class="section-head"><h2 id="d94-h">Val-de-Marne (94)</h2><p>${communes('94').length} communes, de Vincennes à Orly.</p></div>
       ${communeList('94')}
@@ -641,6 +654,83 @@ PAGES.push({
   ${legal('hebergement', 'Où', '<p>Le site et les demandes envoyées par le formulaire sont hébergés par Netlify, Inc.</p>')}
   ${legal('droits', 'Vos droits', `<p>Vous pouvez demander l\u2019accès à vos données, leur correction ou leur suppression en écrivant à ${SITE.email}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>`)}
   ${legal('cookies', 'Cookies', '<p>Le site ne dépose pas de cookie publicitaire ni de mesure d\u2019audience. Les polices de caractères sont chargées depuis Google Fonts.</p>')}`,
+});
+
+
+// ===== Une page par ville : les 20 arrondissements et les 122 communes du 92, 93 et 94
+const HERO_PHOTOS = [['depanneuse-paris', '64% 62%'], ['plateau-iveco', '40% 55%']];
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+VILLES.forEach((v, i) => {
+  const a = aVille(v);                       // « à Boulogne-Billancourt », « au Raincy »
+  const ici = v.dep === '75' ? `dans le ${courtNom(v)} arrondissement` : a;
+  const dep = DEPS[v.dep];
+  const [photo, pos] = HERO_PHOTOS[i % HERO_PHOTOS.length];
+  const near = voisines(v, 5);
+  const others = villesDe(v.dep).filter((o) => o !== v);
+  const qs = [
+    [`Combien coûte un remorquage ${a} ?`, `Le prix dépend de l\u2019endroit exact, de la distance jusqu\u2019au garage, du véhicule et de l\u2019heure. Il vous est annoncé au téléphone avant le départ de la dépanneuse et ne change pas sur place.`],
+    [`Quel est le délai d\u2019arrivée de la dépanneuse ${a} ?`, `Cela dépend de la circulation et de l\u2019endroit où se trouve le camion le plus proche. L\u2019heure d\u2019arrivée vous est donnée au téléphone, et le dépanneur vous rappelle s\u2019il prend du retard.`],
+    [`Où emmenez-vous la voiture après une panne ${a} ?`, `Au garage de votre choix, chez votre concessionnaire ou à votre domicile, dans Paris et la petite couronne. Plus loin, le prix vous est donné avant le départ.`],
+    [`Intervenez-vous la nuit et le dimanche ${a} ?`, `Oui, ${H}, jours fériés compris. Le prix de nuit, du dimanche et des jours fériés vous est donné au téléphone, comme en journée.`],
+  ];
+  const listTitle = v.dep === '75' ? 'Les autres arrondissements' : `Les autres villes du ${v.dep}`;
+  PAGES.push({
+    path: villeHref(v),
+    priority: '0.6',
+    title: `Dépannage et remorquage ${a} 24 h/24 | ${SITE.name}`,
+    description: `Voiture en panne ${ici} : remorquage sur plateau et dépannage batterie, ${H}. Prix annoncé au téléphone avant le départ, facture pour votre assurance.`,
+    ogDescription: `Remorquage sur plateau et dépannage batterie ${ici}, de jour comme de nuit.`,
+    moments: ['word-highlight'],
+    logos: true,
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'Service', name: `Dépannage et remorquage ${a}`, serviceType: 'Remorquage et dépannage automobile', url: BASE + villeHref(v),
+        provider: { '@type': 'AutomotiveBusiness', name: SITE.name, telephone: SITE.phoneHref.replace('tel:', ''), url: BASE + '/' },
+        areaServed: { '@type': 'City', name: v.dep === '75' ? `Paris ${courtNom(v)} arrondissement` : v.nom } },
+      faqLd(qs),
+    ],
+    main: `${splitHero({
+      h1: `Dépannage et remorquage ${a}`.length > 46 ? `Dépannage auto ${a}` : `Dépannage et remorquage ${a}`,  // a long town name keeps the h1 on three lines
+      lead: `Panne, accident ou batterie à plat ${ici} : au téléphone, on vous donne le prix et l\u2019heure d\u2019arrivée, puis la dépanneuse part vers vous. Facture remise pour votre assurance.`,
+      photo, pos, checks: true,
+      secondary: [WA_HREF, 'Envoyer ma position sur WhatsApp'],
+    })}
+
+${servicesTiles({ h2: `Remorquage et batterie ${a}`, lead: `Les deux se demandent au même numéro, ${assumedHours}. <a class="link" href="/tarifs/">Voir comment le prix est calculé</a>`, rem: HERO_PHOTOS[(i + 1) % HERO_PHOTOS.length], bat: ['batterie-moteur', '50% 50%'] })}
+
+  <section class="section statement ground-inverse" id="engagement" data-moment="word-highlight" aria-label="Notre engagement">
+    <div class="wrap">
+      <p class="t-label">Notre engagement ${a}</p>
+      <p class="mo-wh__text">Le prix vous est annoncé au téléphone avant que la dépanneuse parte, <strong>il ne change pas sur place</strong>, et la facture remise à la fin est celle que votre assureur demande.</p>
+    </div>
+  </section>
+${insurersShort('assurances')}
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-4">
+        <h2 id="questions-h">Questions sur le dépannage ${a}</h2>
+        <p class="t-lead">Ce qu\u2019on nous demande le plus souvent au téléphone.</p>
+        <p><a class="link" href="/faq/">Lire toutes les questions</a></p>
+      </div>
+      <div class="span-6 start-7"><div class="faq faq--phone-4">${qs.map(([q, r]) => `<div class="faq__item"><h3>${q}</h3><p>${r}</p></div>`).join('')}</div></div>
+    </div>
+  </section>
+
+  <section class="section${v.dep === '75' ? ' villes--paris' : ''}" id="villes"${v.dep === '75' ? '' : ' style="--hm: 2"'} aria-labelledby="villes-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack-6">
+        <div class="section-head">
+          <h2 id="villes-h">${listTitle}</h2>
+          <p>${near ? `Les plus proches du ${courtNom(v)} : ${near.slice(0, 4).map((o) => `le ${courtNom(o)}`).join(', ').replace(/, ([^,]*)$/, ' et $1')}. Nous intervenons aussi dans toute la petite couronne.` : `Nous intervenons dans les ${villesDe(v.dep).length} communes ${dep.dans.replace(/^dans les /, 'des ').replace(/^dans le /, 'du ').replace(/^en /, 'de ')}, dans Paris et dans le reste de la petite couronne.`} <a class="link" href="/zones-intervention/">Toutes les villes desservies</a></p>
+        </div>
+        <ul class="communes communes--ville" role="list">${others.map((o) => `<li><a href="${villeHref(o)}">${v.dep === '75' ? `Paris ${courtNom(o)}` : o.nom}</a></li>`).join('')}</ul>
+        
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('periph-paris', { pos: '50% 60%' })}
+      </div>
+    </div>
+  </section>`,
+  });
 });
 
 // ===== 404

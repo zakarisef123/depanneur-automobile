@@ -12,7 +12,8 @@ inventé pour la maquette : à remplacer par le vrai nom de l'entreprise.
 | `/batterie/` | Dépannage batterie : signes d'une batterie à plat, ce que fait le dépanneur, assurances, questions |
 | `/assurances/` | Remboursement par l'assurance : les 30 logos d'assureurs, les 3 étapes, panne / accident / autoroute |
 | `/tarifs/` | Ce qui fait le prix, le cas de l'autoroute (tarif fixé par l'État), questions |
-| `/zones-intervention/` | Paris (20 arrondissements), Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne : toutes les communes |
+| `/zones-intervention/` | Paris (20 arrondissements), Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne : toutes les villes, chacune liée à sa page |
+| `/depannage-<ville>/` | **142 pages villes** : une par commune du 92, du 93 et du 94 (`/depannage-boulogne-billancourt/`…) et une par arrondissement (`/depannage-paris-15/`…). Chacune : titre et questions à son nom, services, engagement prix, assurances, les autres villes du département (ou les arrondissements les plus proches) |
 | `/faq/` | 15 questions en 3 groupes (données structurées FAQPage) |
 | `/contact/` | Demande de devis (formulaire Netlify, 6 champs) et WhatsApp |
 | `/merci/` | Confirmation après envoi du formulaire (non indexée) |
@@ -20,6 +21,9 @@ inventé pour la maquette : à remplacer par le vrai nom de l'entreprise.
 | `/confidentialite/` | Données du formulaire, durée de conservation, droits |
 | `/404.html` | Page introuvable |
 | `/whatsapp` | Adresse courte qui redirige vers la conversation WhatsApp (QR code, camion, carte de visite, fiche Google) |
+
+La barre du haut a un menu **Villes** : au survol, toutes les villes desservies, classées par département ;
+sur téléphone, la liste s'ouvre dans le menu.
 
 Fichiers générés aussi : `sitemap.xml`, `robots.txt`, `_redirects`, `favicon.svg`. `share.jpg` est l'image
 d'aperçu pour les réseaux sociaux.
@@ -37,9 +41,12 @@ node build/build.mjs
 
 - `build/config.mjs` : nom, téléphone, WhatsApp, e-mail, domaine, horaires. **Tout ce qui est fictif est là.**
 - `build/pages.mjs` : les textes de chaque page et les questions fréquentes.
-- `build/build.mjs` : en-tête, pied de page, balises `<head>`, sitemap, redirection WhatsApp.
+- `build/build.mjs` : en-tête (menu Villes), pied de page, couleurs (noir et jaune gyrophare), police Archivo,
+  balises `<head>`, sitemap, redirection WhatsApp.
 - `build/lib.mjs` : photos, logos d'assureurs, bouton d'appel, données structurées.
-- `build/communes.mjs` : la liste des communes du 92, du 93 et du 94.
+- `build/villes.json` et `build/villes.mjs` : les 142 villes des pages villes (découpage administratif officiel,
+  Etalab) et les tournures « à / au / aux ».
+- `build/communes.mjs` : la liste des communes du 92, du 93 et du 94 (comptes affichés sur l'accueil).
 - `assets/site.css` : le peu de styles propres au site (logos, formulaire, pages légales).
 - `assets/system.css`, `assets/layout/`, `assets/motion/`, `assets/moments/`, `assets/ui/` : la base de design, à ne pas modifier.
 
