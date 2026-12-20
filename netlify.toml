@@ -1,0 +1,6 @@
+# Site Netlify : le site est à la racine du dépôt.
+# Les pages sont déjà générées et versionnées : aucune commande de build n'est nécessaire.
+# (Pour régénérer après une modification : node build/build.mjs, puis commit.)
+[build]
+  publish = "."
+  command = ""

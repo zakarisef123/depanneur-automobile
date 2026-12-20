@@ -1,0 +1,658 @@
+// Contenu de chaque page du site. Une entrée = une URL.
+import { SITE } from './config.mjs';
+import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF } from './lib.mjs';
+
+const H = SITE.hours; // « 24 h/24, 7 j/7 » : hypothèse à confirmer, marquée data-assumed à l'affichage
+const assumedHours = `<span data-assumed>${H}</span>`;
+
+// ---------------------------------------------------------------- questions (réutilisées sur plusieurs pages)
+const Q = {
+  delai: ['Quel est le délai d\u2019un dépannage à Paris ?', 'Cela dépend de l\u2019endroit et de la circulation. L\u2019heure d\u2019arrivée vous est donnée au téléphone, avant le départ du camion, et le dépanneur vous rappelle s\u2019il prend du retard.'],
+  prix: ['Combien coûte un remorquage à Paris ?', 'Le prix dépend du lieu, de la distance jusqu\u2019au garage, du véhicule et de l\u2019heure. Il vous est annoncé au téléphone avant le départ et ne change pas sur place.'],
+  assurance: ['Mon assurance rembourse-t-elle le remorquage ?', 'Le plus souvent oui, si votre contrat auto comprend la garantie assistance. Nous vous remettons une facture détaillée à envoyer à votre assureur. Le montant remboursé dépend de votre contrat.'],
+  garage: ['Où déposez-vous la voiture après le remorquage ?', 'Au garage de votre choix, chez votre concessionnaire ou à votre domicile, dans Paris et la petite couronne. Plus loin, le prix vous est donné avant le départ.'],
+  passagers: ['Les passagers peuvent-ils monter dans la dépanneuse ?', 'Selon la place dans la cabine, une ou deux personnes peuvent voyager avec le dépanneur. Dites-nous combien vous êtes au moment de l\u2019appel.'],
+  autoroute: ['Je suis en panne sur l\u2019autoroute : que faire ?', 'Sur autoroute, seul un dépanneur agréé peut intervenir : appelez depuis une borne orange ou composez le 112. Le tarif y est fixé par l\u2019État.'],
+  batterie: ['Pouvez-vous redémarrer ma voiture sans la remorquer ?', 'Si la batterie est simplement déchargée, oui : le dépanneur la relance avec un booster et vous repartez. Si elle ne tient plus la charge, il vous propose de la remplacer ou de remorquer la voiture.'],
+  electrique: ['Remorquez-vous les voitures électriques et hybrides ?', 'Oui, sur plateau, roues levées : c\u2019est ce que demandent les constructeurs pour ces véhicules.'],
+  paiement: ['Comment se paie l\u2019intervention ?', 'À la fin de l\u2019intervention, sur place. Vous recevez une facture détaillée, utile pour votre assurance.'],
+  nuit: ['Faites-vous du dépannage la nuit et le dimanche ?', `Oui, ${H}, jours fériés compris. Le prix de nuit, du dimanche et des jours fériés vous est donné au téléphone, comme en journée.`],
+  constat: ['J\u2019ai eu un accident : que faut-il faire avant d\u2019appeler ?', 'Mettez tout le monde en sécurité, remplissez le constat amiable si un autre véhicule est en cause, puis appelez. Gardez la facture du remorquage pour votre assureur.'],
+  zero: ['Ma voiture ne démarre pas devant chez moi : suis-je couvert ?', 'Seulement si votre contrat comprend l\u2019assistance « 0 km ». Sans elle, beaucoup de contrats ne couvrent une panne qu\u2019au-delà de quelques kilomètres du domicile.'],
+  presence: ['Dois-je rester près de la voiture ?', 'Le plus simple est d\u2019être là : le dépanneur a besoin des clés. Si vous ne pouvez pas, dites-le au téléphone et nous cherchons une solution ensemble.'],
+  preparer: ['Que faut-il préparer avant d\u2019appeler ?', 'L\u2019adresse exacte ou un repère, la marque et le modèle de la voiture, ce qui se passe (elle ne démarre pas, un voyant est allumé) et le garage où l\u2019emmener.'],
+  devis: ['Puis-je avoir un devis avant de m\u2019engager ?', 'Oui, au téléphone ou avec le formulaire de demande. Le prix annoncé est celui que vous payez.'],
+};
+
+const faqList = (keys, cls = '') => `<div class="faq${cls}">${keys.map((k) => `<div class="faq__item"><h3>${Q[k][0]}</h3><p>${Q[k][1]}</p></div>`).join('')}</div>`;
+const faqItems = (keys) => keys.map((k) => Q[k]);
+
+// a split FAQ section: the head on the left, the open answers on the right
+const faqSection = (id, keys, lead = 'Les réponses aux questions qu\u2019on nous pose le plus au téléphone.', hm = false, cls = '') => `
+  <section class="section" id="${id}"${hm ? ' style="--hm: 2"' : ''} aria-labelledby="${id}-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-4">
+        <h2 id="${id}-h">Questions fréquentes</h2>
+        <p class="t-lead">${lead}</p>
+        <p><a class="link" href="/faq/">Lire toutes les questions</a></p>
+      </div>
+      <div class="span-6 start-7">${faqList(keys, cls)}</div>
+    </div>
+  </section>`;
+
+// the insurers band, short form for the service pages
+const insurersShort = (id) => `
+  <section class="section ground-surface" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="${id}-h">Pris en charge par votre assurance auto</h2>
+        <p>Avec la garantie assistance de votre contrat, le dépannage est en général remboursé. Vous repartez avec une facture détaillée à envoyer à votre assureur.</p>
+      </div>
+      ${insurerGrid(18)}
+      <p class="insurers__more"><a class="link" href="/assurances/">Voir comment vous faire rembourser</a></p>
+    </div>
+  </section>`;
+
+const statementHero = ({ h1, lead, primary = true, secondary, facts }) => `
+  <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div>
+        <h1 id="hero-h">${h1}</h1>
+        <p class="hero__lead">${lead}</p>
+        <div class="btn-row">${primary ? callBtn() : ''}${secondary ? `<a class="link" href="${secondary[0]}">${secondary[1]}</a>` : ''}</div>
+      </div>
+      ${facts ? `<dl class="hero__facts">${facts.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''}
+    </div></div>
+  </section>`;
+
+const splitHero = ({ h1, lead, photo, pos, secondary }) => `
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">${h1}</h1>
+        <p class="hero__lead">${lead}</p>
+        <div class="btn-row">${callBtn()}${secondary ? `<a class="link" href="${secondary[0]}">${secondary[1]}</a>` : ''}</div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        ${img(photo, { cls: '', eager: true, pos, sizes: '(max-width: 1023px) 100vw, 75vw' })}
+      </div>
+    </div></div>
+  </section>`;
+
+const FACTS = [
+  ['Disponibilité', assumedHours],
+  ['Zone', 'Paris, 92, 93 et 94'],
+  ['Prix', 'Annoncé avant le départ'],
+  ['Facture', 'Acceptée par les assureurs'],
+];
+
+// ---------------------------------------------------------------- the pages
+export const PAGES = [];
+const TALL = '(max-width: 1023px) 100vw, 75vw';
+
+// ===== Accueil
+PAGES.push({
+  path: '/',
+  priority: '1.0',
+  title: `${SITE.name} : dépannage et remorquage auto à Paris, 24 h/24`,
+  description: 'Voiture en panne à Paris ou en petite couronne : remorquage sur plateau et dépannage batterie. Prix annoncé avant le départ, facture pour votre assurance.',
+  ogDescription: 'Remorquage sur plateau et dépannage batterie dans Paris et la petite couronne, de jour comme de nuit.',
+  moments: ['pinned-chapters', 'word-highlight'],
+  logos: true,
+  ld: [BUSINESS(), faqLd(faqItems(['prix', 'assurance', 'delai', 'nuit', 'garage']))],
+  main: `
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <picture class="hero__bg" data-phone-fill>
+      <source media="(max-width: 639px)" srcset="/assets/img/depanneuse-paris-780x975.webp 780w" sizes="100vw">
+      <img src="/assets/img/depanneuse-paris-1280.webp" srcset="/assets/img/depanneuse-paris-500.webp 500w, /assets/img/depanneuse-paris-960.webp 960w, /assets/img/depanneuse-paris-1280.webp 1280w" sizes="100vw" width="1280" height="853" alt="Une dépanneuse à plateau chargée d\u2019une voiture, garée le long d\u2019un boulevard parisien bordé d\u2019arbres" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="depanneuse-paris" style="--ly-pos: 64% 62%; --ly-pos-phone: 50% 50%">
+    </picture>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Remorquage auto à Paris, ${assumedHours.replace(', 7 j/7', '')}</h1>
+        <p class="hero__lead">Panne, accident ou batterie à plat : au téléphone, on vous donne le prix et l\u2019heure d\u2019arrivée, puis la dépanneuse part vers vous, dans Paris et la petite couronne.</p>
+        <div class="btn-row">${callBtn()}${waLink()}</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="services-h">Remorquage et dépannage batterie</h2>
+          <p>Les deux se demandent au même numéro, de jour comme de nuit.</p>
+        </div>
+        <ul class="rows">
+          <li><a class="rows__name link" href="/remorquage/">Remorquage sur plateau</a><p>Votre voiture est chargée sur le plateau, roues levées, puis déposée au garage de votre choix ou chez vous.</p></li>
+          <li><a class="rows__name link" href="/batterie/">Dépannage batterie</a><p>Démarrage au booster sur place. Si la batterie ne tient plus la charge, nous la remplaçons ou nous remorquons.</p></li>
+        </ul>
+        <p><a class="link" href="/tarifs/">Voir comment le prix est calculé</a></p>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('plateau-iveco', { pos: '40% 55%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="deroulement-h">Comment se passe un dépannage</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Mettez-vous en sécurité, puis appelez</h3>
+            <p>Feux de détresse, gilet, triangle, passagers à l\u2019abri. Au téléphone, dites-nous où vous êtes : on vous donne le prix et l\u2019heure d\u2019arrivée.</p>
+            <figure class="mo-pc__visual">${img('triangle', { cls: '' })}</figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>La dépanneuse en route dans Paris</h3>
+            <p>Le dépanneur vous rappelle en route. Sur une voie rapide, il se place derrière votre voiture, gyrophare allumé, avant que vous sortiez.</p>
+            <figure class="mo-pc__visual">${img('plateau-man', { cls: '' })}</figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Démarrage sur place ou remorquage</h3>
+            <p>Une batterie à plat se relance sur place. Sinon la voiture monte sur le plateau, direction le garage choisi, et vous recevez la facture pour l\u2019assurance.</p>
+            <figure class="mo-pc__visual">${img('batterie-moteur', { cls: '' })}</figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section statement ground-inverse" id="engagement" data-moment="word-highlight" aria-label="Notre engagement">
+    <div class="wrap">
+      <p class="t-label">Notre engagement</p>
+      <p class="mo-wh__text">Le prix vous est annoncé au téléphone avant que la dépanneuse parte, <strong>il ne change pas sur place</strong>, et la facture remise à la fin est celle que votre assureur demande.</p>
+    </div>
+  </section>
+
+  <section class="section" id="assurances" aria-labelledby="assurances-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="assurances-h">Remorquage pris en charge par votre assurance</h2>
+        <p>Assuré chez l\u2019une de ces compagnies avec la garantie assistance : le remorquage est en général remboursé, sur présentation de notre facture. Le montant dépend de votre contrat.</p>
+      </div>
+      ${insurerGrid(18)}
+      <p class="insurers__more"><a class="link" href="/assurances/">Voir les ${INSURERS.length} assureurs et comment vous faire rembourser</a></p>
+    </div>
+  </section>
+
+${faqSection('questions', ['prix', 'assurance', 'delai', 'nuit', 'garage'], undefined, false, ' faq--phone-4')}
+  <section class="section" id="zones" aria-labelledby="zones-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="zones-h">Paris et la petite couronne</h2>
+          <p>Les 20 arrondissements, le boulevard périphérique et toutes les communes des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne.</p>
+        </div>
+        <ul class="rows rows--spec">
+          <li><span class="rows__name">Paris (75)</span><span class="rows__value">20 arrondissements</span></li>
+          <li><span class="rows__name">Hauts-de-Seine (92)</span><span class="rows__value">${communes('92').length} communes</span></li>
+          <li><span class="rows__name">Seine-Saint-Denis (93)</span><span class="rows__value">${communes('93').length} communes</span></li>
+          <li><span class="rows__name">Val-de-Marne (94)</span><span class="rows__value">${communes('94').length} communes</span></li>
+        </ul>
+        <p><a class="link" href="/zones-intervention/">Voir toutes les communes</a></p>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('periph-paris', { pos: '50% 60%' })}
+      </div>
+    </div>
+  </section>`,
+});
+
+// ===== Remorquage
+PAGES.push({
+  path: '/remorquage/',
+  priority: '0.9',
+  title: `Remorquage de voiture à Paris sur plateau, 24 h/24 | ${SITE.name}`,
+  description: 'Remorquage de voiture sur plateau à Paris et en petite couronne : panne, accident, voiture qui ne démarre plus. Prix annoncé avant le départ, facture pour l\u2019assurance.',
+  logos: true,
+  ld: [faqLd(faqItems(['prix', 'garage', 'electrique', 'passagers', 'autoroute']))],
+  main: `${splitHero({
+    h1: 'Remorquage de voiture à Paris',
+    lead: 'Votre voiture est chargée sur un plateau, roues levées, sans être traînée, puis déposée au garage de votre choix ou chez vous. Le prix est donné au téléphone, avant le départ.',
+    photo: 'depanneuse-paris', pos: '62% 55%',
+    secondary: ['/tarifs/', 'Voir les tarifs'],
+  })}
+
+  <section class="section" id="quand" aria-labelledby="quand-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="quand-h">Quand faire remorquer sa voiture</h2>
+          <p>Dès qu\u2019elle ne peut plus rouler sans danger. Dans le doute, décrivez-nous la panne : on vous dit au téléphone si un remorquage est utile.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Panne qui empêche de rouler</span><p>Moteur qui cale, embrayage ou boîte de vitesses bloqués, courroie cassée.</p></li>
+          <li><span class="rows__name">Voyant rouge allumé</span><p>Huile, température ou freins : couper le moteur et ne plus rouler.</p></li>
+          <li><span class="rows__name">Accident</span><p>Voiture endommagée ou non roulante après un choc, avec ou sans autre véhicule.</p></li>
+          <li><span class="rows__name">Batterie ou pneu</span><p>Batterie qui ne tient plus la charge, crevaison sans roue de secours.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('plateau-iveco', { pos: '40% 55%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="etapes" aria-labelledby="etapes-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="etapes-h">Un remorquage en 4 étapes</h2>
+          <p>Du premier appel au dépôt chez le garagiste, vous savez à chaque étape ce qui se passe et combien cela coûte.</p>
+        </div>
+        <ol class="rows steps-list">
+          <li><span class="rows__name">1. L\u2019appel</span><p>Le lieu, le véhicule, la panne et le garage d\u2019arrivée. On vous donne le prix et l\u2019heure d\u2019arrivée.</p></li>
+          <li><span class="rows__name">2. L\u2019arrivée</span><p>Le dépanneur vous rappelle en route et sécurise la zone avant de descendre.</p></li>
+          <li><span class="rows__name">3. Le chargement</span><p>La voiture est treuillée sur le plateau, roues levées, et sanglée aux quatre roues.</p></li>
+          <li><span class="rows__name">4. Le dépôt</span><p>Au garage, chez le concessionnaire ou chez vous. Vous payez sur place et recevez la facture.</p></li>
+        </ol>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('plateau-man', { pos: '50% 50%' })}
+      </div>
+    </div>
+  </section>
+${insurersShort('assurance')}
+${faqSection('questions', ['prix', 'garage', 'electrique', 'passagers', 'autoroute'])}`,
+});
+
+// ===== Batterie
+PAGES.push({
+  path: '/batterie/',
+  priority: '0.9',
+  title: `Dépannage batterie à Paris : démarrage et remplacement | ${SITE.name}`,
+  description: 'Voiture qui ne démarre plus à Paris : démarrage au booster sur place, remplacement de la batterie ou remorquage. Prix annoncé avant le départ.',
+  logos: true,
+  ld: [faqLd(faqItems(['batterie', 'prix', 'zero', 'delai', 'paiement']))],
+  main: `${splitHero({
+    h1: 'Dépannage de batterie à Paris',
+    lead: 'Votre voiture ne démarre plus : le dépanneur vient avec un booster et la relance sur place. Si la batterie est usée, il la remplace sur place ou remorque la voiture.',
+    photo: 'batterie-moteur', pos: '55% 45%',
+    secondary: ['/contact/', 'Demander un devis'],
+  })}
+
+  <section class="section" id="signes" aria-labelledby="signes-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="signes-h">Les signes d\u2019une batterie à plat</h2>
+          <p>Le froid, les petits trajets et une voiture qui dort plusieurs semaines au parking sont les premières causes.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Le démarreur tourne lentement</span><p>Ou il claque sans lancer le moteur.</p></li>
+          <li><span class="rows__name">Le tableau de bord s\u2019éteint</span><p>Les voyants baissent ou clignotent quand vous tournez la clé.</p></li>
+          <li><span class="rows__name">Rien ne s\u2019allume</span><p>Ni phares, ni plafonnier, ni fermeture centralisée.</p></li>
+          <li><span class="rows__name">Une batterie de plus de 4 ans</span><p>Elle perd de sa capacité et lâche souvent au premier froid.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('batterie-detail', { pos: '50% 40%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sur-place" aria-labelledby="sur-place-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="sur-place-h">Ce que fait le dépanneur sur place</h2>
+          <p>Le but est que vous repartiez en roulant. Le remorquage ne vient qu\u2019en dernier.</p>
+        </div>
+        <ol class="rows steps-list">
+          <li><span class="rows__name">1. Le contrôle</span><p>Il vérifie la batterie et la charge, pour savoir si elle peut repartir.</p></li>
+          <li><span class="rows__name">2. Le démarrage</span><p>Il relance le moteur au booster, sans abîmer l\u2019électronique de la voiture.</p></li>
+          <li><span class="rows__name">3. Le remplacement</span><p>Si la batterie ne tient plus, il vous en propose une neuve, posée sur place.</p></li>
+          <li><span class="rows__name">4. Le remorquage</span><p>Si la panne vient d\u2019ailleurs (alternateur, démarreur), la voiture part au garage.</p></li>
+        </ol>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('plateau-iveco', { pos: '40% 55%' })}
+      </div>
+    </div>
+  </section>
+${insurersShort('assurance')}
+${faqSection('questions', ['batterie', 'prix', 'zero', 'delai', 'paiement'])}`,
+});
+
+// ===== Assurances
+PAGES.push({
+  path: '/assurances/',
+  priority: '0.8',
+  title: `Remorquage remboursé par l\u2019assurance auto à Paris | ${SITE.name}`,
+  description: 'Le dépannage et le remorquage sont remboursés par la garantie assistance de la plupart des contrats auto. Comment faire, et la liste des assureurs.',
+  logos: true,
+  ld: [faqLd(faqItems(['assurance', 'zero', 'constat', 'autoroute', 'paiement']))],
+  main: `${statementHero({
+    h1: 'Votre assurance rembourse le remorquage',
+    lead: 'Avec la garantie assistance de votre contrat auto, le dépannage et le remorquage sont en général remboursés. Voici comment faire, et ce que nous faisons pour vous aider.',
+    secondary: ['#rembourse', 'Voir les 3 étapes'],
+    facts: [['Facture', 'Détaillée, remise sur place'], ['Garantie', 'Assistance de votre contrat'], ['Panne à domicile', 'Option « 0 km »'], ['Assureurs listés', `${INSURERS.length} compagnies`]],
+  })}
+
+  <section class="section" id="assureurs" aria-labelledby="assureurs-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="assureurs-h">Les assureurs de nos clients</h2>
+        <p>Assuré chez l\u2019une de ces compagnies avec la garantie assistance : le remorquage est en général remboursé, sur présentation de notre facture.</p>
+      </div>
+      ${insurerGrid()}
+      <p class="insurers__more t-small muted">Votre assureur n\u2019est pas dans la liste ? La garantie assistance existe chez presque tous : vérifiez votre contrat.</p>
+    </div>
+  </section>
+
+  <section class="section" id="rembourse" aria-labelledby="rembourse-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="rembourse-h">Se faire rembourser en 3 étapes</h2>
+          <p>Gardez votre numéro de contrat sous la main : il est sur votre carte verte ou dans l\u2019appli de votre assureur.</p>
+        </div>
+        <ol class="rows steps-list">
+          <li><span class="rows__name">1. Vérifiez votre garantie</span><p>Assistance incluse ou non, franchise kilométrique, option « 0 km » pour une panne devant chez vous.</p></li>
+          <li><span class="rows__name">2. Appelez la bonne plateforme</span><p>Certains contrats demandent d\u2019appeler d\u2019abord l\u2019assistance de l\u2019assureur. Dans le doute, appelez-nous : on vérifie avec vous.</p></li>
+          <li><span class="rows__name">3. Envoyez la facture</span><p>Elle indique la date, l\u2019heure, le lieu, la distance et l\u2019immatriculation : tout ce que l\u2019assureur demande.</p></li>
+        </ol>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('depanneuse-paris', { pos: '62% 55%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cas" aria-labelledby="cas-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="cas-h">Panne, accident, autoroute : ce qui change</h2>
+          <p>La prise en charge dépend de la situation et de votre contrat.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Panne</span><p>Couverte par la garantie assistance, souvent au-delà d\u2019une distance du domicile, sauf option « 0 km ».</p></li>
+          <li><span class="rows__name">Accident</span><p>Couvert par l\u2019assistance ou la garantie dommages. Joignez le constat amiable à votre déclaration.</p></li>
+          <li><span class="rows__name">Autoroute</span><p>Un dépanneur agréé intervient au tarif fixé par l\u2019État, remboursé selon votre contrat.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('triangle', { pos: '50% 50%' })}
+      </div>
+    </div>
+  </section>
+${faqSection('questions', ['assurance', 'zero', 'constat', 'autoroute', 'paiement'], 'Ce qu\u2019il faut savoir avant d\u2019appeler votre assureur.', true)}`,
+});
+
+// ===== Tarifs
+PAGES.push({
+  path: '/tarifs/',
+  priority: '0.8',
+  title: `Tarifs du remorquage et du dépannage à Paris | ${SITE.name}`,
+  description: 'Combien coûte un remorquage à Paris : ce qui fait le prix, le prix annoncé avant le départ, la facture pour l\u2019assurance et le cas de l\u2019autoroute.',
+  ld: [faqLd(faqItems(['prix', 'devis', 'nuit', 'paiement', 'autoroute']))],
+  main: `${statementHero({
+    h1: 'Tarifs du remorquage à Paris',
+    lead: 'Le prix vous est donné au téléphone avant le départ de la dépanneuse, et il ne change pas sur place. Voici ce qui le fait varier.',
+    secondary: ['/contact/', 'Demander un devis'],
+    facts: FACTS,
+  })}
+
+  <section class="section" id="prix" aria-labelledby="prix-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="prix-h">Ce qui fait le prix</h2>
+          <p>Cinq informations suffisent pour vous donner un prix ferme. Préparez-les avant d\u2019appeler.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Le lieu de la panne</span><p>Rue, parking souterrain ou voie rapide.</p></li>
+          <li><span class="rows__name">La distance</span><p>Jusqu\u2019au garage, au concessionnaire ou chez vous.</p></li>
+          <li><span class="rows__name">Le véhicule</span><p>Citadine, SUV, utilitaire, électrique ou hybride.</p></li>
+          <li><span class="rows__name">L\u2019heure</span><p>Journée, nuit, dimanche ou jour férié.</p></li>
+          <li><span class="rows__name">Le service</span><p>Démarrage sur place ou remorquage sur plateau.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('plateau-man', { pos: '50% 50%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="autoroute" aria-labelledby="autoroute-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="autoroute-h">Sur autoroute, un tarif fixé par l\u2019État</h2>
+          <p>Sur les autoroutes, seul un dépanneur agréé peut intervenir. Le forfait est fixé chaque année par arrêté, majoré la nuit, le week-end et les jours fériés.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Qui appeler</span><p>La borne orange la plus proche, ou le 112 depuis un portable.</p></li>
+          <li><span class="rows__name">Ce qui est remboursé</span><p>La garantie assistance prend en général en charge ce forfait.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('periph-paris', { pos: '50% 60%' })}
+      </div>
+    </div>
+  </section>
+${faqSection('questions', ['prix', 'devis', 'nuit', 'paiement', 'autoroute'])}`,
+});
+
+// ===== Zones
+const arr = Array.from({ length: 20 }, (_, i) => `<li><span class="arr__n">${i + 1}<sup>${i === 0 ? 'er' : 'e'}</sup></span><span class="arr__t">arrondissement</span></li>`);
+const communeList = (d) => `<ul class="communes" role="list">${communes(d).map((c) => `<li>${c}</li>`).join('')}</ul>`;
+PAGES.push({
+  path: '/zones-intervention/',
+  priority: '0.7',
+  title: `Zones d\u2019intervention : Paris, 92, 93 et 94 | ${SITE.name}`,
+  description: 'Dépannage et remorquage dans les 20 arrondissements de Paris et toutes les communes des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne.',
+  mainClass: 'zones',
+  main: `${splitHero({
+    h1: 'Dépannage à Paris et en petite couronne',
+    lead: `Les 20 arrondissements, le boulevard périphérique et les ${communes('92').length + communes('93').length + communes('94').length} communes des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne.`,
+    photo: 'periph-paris', pos: '50% 60%',
+    secondary: ['#paris', 'Voir les communes'],
+  })}
+
+  <section class="section" id="paris" aria-labelledby="paris-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="paris-h">Paris, les 20 arrondissements</h2>
+        <p>Rues, parkings et boulevard périphérique, de jour comme de nuit.</p>
+      </div>
+      <ul class="arr" role="list" aria-label="Les 20 arrondissements de Paris">${arr.join('')}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="hauts-de-seine" aria-labelledby="d92-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="d92-h">Hauts-de-Seine (92)</h2><p>${communes('92').length} communes, de Boulogne-Billancourt à Gennevilliers.</p></div>
+      ${communeList('92')}
+    </div>
+  </section>
+
+  <section class="section" id="seine-saint-denis" aria-labelledby="d93-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="d93-h">Seine-Saint-Denis (93)</h2><p>${communes('93').length} communes, de Saint-Denis à Noisy-le-Grand.</p></div>
+      ${communeList('93')}
+    </div>
+  </section>
+
+  <section class="section" id="val-de-marne" aria-labelledby="d94-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="d94-h">Val-de-Marne (94)</h2><p>${communes('94').length} communes, de Vincennes à Orly.</p></div>
+      ${communeList('94')}
+    </div>
+  </section>`,
+});
+
+// ===== FAQ
+const FAQ_GROUPS = [
+  ['urgence', 'En cas de panne', 'Les bons réflexes et ce qui se passe après votre appel.', ['delai', 'nuit', 'constat', 'autoroute', 'passagers']],
+  ['prix-assurance', 'Prix, paiement et assurance', 'Comment le prix est calculé, quand vous payez, ce que l\u2019assurance rembourse.', ['prix', 'devis', 'paiement', 'assurance', 'zero']],
+  ['vehicules', 'Batterie, véhicule et garage', 'Démarrage sur place, véhicules remorqués et dépôt au garage.', ['batterie', 'electrique', 'garage', 'presence', 'preparer']],
+];
+PAGES.push({
+  path: '/faq/',
+  priority: '0.6',
+  title: `Questions fréquentes sur le dépannage à Paris | ${SITE.name}`,
+  description: 'Délai d\u2019arrivée, prix, assurance, autoroute, batterie, voitures électriques : les réponses aux questions sur le dépannage et le remorquage à Paris.',
+  ld: [faqLd(Object.values(Q))],
+  main: `${statementHero({
+    h1: 'Questions sur le dépannage et le remorquage',
+    lead: 'Délai, prix, assurance, batterie : les réponses aux questions qu\u2019on nous pose le plus. Pour votre cas précis, le plus simple est de nous appeler.',
+    secondary: ['/contact/', 'Demander un devis'],
+    facts: FACTS,
+  })}
+${FAQ_GROUPS.map(([id, h, lead, keys]) => `
+  <section class="section" id="${id}"${keys.length >= 4 ? ' style="--hm: 2"' : ''} aria-labelledby="${id}-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-4">
+        <h2 id="${id}-h">${h}</h2>
+        <p class="t-lead">${lead}</p>
+      </div>
+      <div class="span-6 start-7">${faqList(keys)}</div>
+    </div>
+  </section>`).join('')}`,
+});
+
+// ===== Contact
+PAGES.push({
+  path: '/contact/',
+  priority: '0.7',
+  title: `Demande de dépannage ou de devis à Paris | ${SITE.name}`,
+  description: 'Demandez un dépannage ou un devis de remorquage à Paris et en petite couronne : par téléphone, ou avec le formulaire, rappel rapide.',
+  mainClass: 'contact',
+  main: `${statementHero({
+    h1: 'Dépannage ou devis : votre demande à Paris',
+    lead: 'Pour un devis ou un remorquage prévu, laissez votre demande : nous vous rappelons avec le prix. En urgence, appelez, c\u2019est le plus rapide.',
+    secondary: [WA_HREF, 'Écrire sur WhatsApp'],
+    facts: FACTS,
+  })}
+
+  <section class="section" id="demande" style="--hm: 2" aria-labelledby="demande-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack-6">
+        <div class="section-head">
+          <h2 id="demande-h">Votre demande de devis</h2>
+          <p>Six informations, et nous vous rappelons au numéro indiqué avec le prix et l\u2019heure d\u2019arrivée. Vous pouvez aussi nous envoyer votre position sur WhatsApp.</p>
+        </div>
+        <div class="hero__form">
+        <form class="form" name="demande-depannage" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          <input type="hidden" name="form-name" value="demande-depannage">
+          <p class="hp" hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form__grid">
+            <div class="field"><label for="f-nom">Nom</label>
+              <input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="f-nom-err">
+              <p class="field__error" id="f-nom-err" hidden>Écrivez votre nom.</p></div>
+            <div class="field"><label for="f-tel">Téléphone</label>
+              <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
+              <p class="field__error" id="f-tel-err" hidden>Écrivez un numéro où vous rappeler.</p></div>
+            <div class="field"><label for="f-email">E-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Écrivez une adresse e-mail avec un @.</p></div>
+            <div class="field"><label for="f-service">Besoin</label>
+              <select id="f-service" name="besoin" required aria-describedby="f-service-err">
+                <option value="">Choisir</option>
+                <option>Remorquage</option>
+                <option>Dépannage batterie</option>
+                <option>Je ne sais pas</option>
+              </select>
+              <p class="field__error" id="f-service-err" hidden>Choisissez votre besoin.</p></div>
+            <div class="field"><label for="f-lieu">Lieu de la panne</label>
+              <input id="f-lieu" name="lieu" type="text" autocomplete="street-address" required aria-describedby="f-lieu-err">
+              <p class="field__error" id="f-lieu-err" hidden>Écrivez la rue ou la commune.</p></div>
+            <div class="field"><label for="f-vehicule">Véhicule</label>
+              <input id="f-vehicule" name="vehicule" type="text" autocomplete="off" required aria-describedby="f-vehicule-err">
+              <p class="field__error" id="f-vehicule-err" hidden>Écrivez la marque et le modèle.</p></div>
+          </div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Envoyer ma demande</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">Nous vous rappelons pour vous donner le prix. Vos données servent seulement à traiter votre demande (<a href="/confidentialite/">confidentialité</a>).</p>
+        </form>
+        </div>
+      </div>
+      <div class="frame frame--photo frame--fill span-5 start-8">
+        ${img('plateau-iveco', { pos: '40% 55%', sizes: '(max-width: 1023px) 100vw, 40vw' })}
+      </div>
+    </div>
+  </section>`,
+});
+
+// ===== Merci
+PAGES.push({
+  path: '/merci/',
+  noindex: true,
+  title: `Demande envoyée | ${SITE.name}`,
+  description: 'Votre demande de dépannage est envoyée : nous vous rappelons au numéro indiqué.',
+  main: statementHero({
+    h1: 'Votre demande est envoyée',
+    lead: 'Le dépanneur vous rappelle au numéro indiqué avec le prix. Si votre voiture est arrêtée sur la chaussée, n\u2019attendez pas : appelez-nous.',
+    secondary: ['/', 'Retour à l\u2019accueil'],
+  }),
+});
+
+// ===== Mentions légales (with the photo credits)
+const CREDITS = [
+  ['Dépanneuse à plateau dans Paris', 'Lionel Allorge', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0', 'https://commons.wikimedia.org/wiki/File:Tow_truck_in_Paris_2012.jpg', 'adaptée : noms et numéro d\u2019une autre entreprise effacés'],
+  ['Dépanneuse à plateau gris', 'Reise Reise', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Iveco_Daily_70_C_17_Abschleppwagen_(01).jpg', ''],
+  ['Camion plateau de profil', 'Reise Reise', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:MAN_TGL_8.180_Abschleppwagen_(02).jpg', ''],
+  ['Boulevard périphérique, Paris 16e', 'Polymagou', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Boulevard_p%C3%A9riph%C3%A9rique,_Paris_16e.jpg', ''],
+  ['Batterie de voiture', 'Azorbli', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Car_battery.jpg', ''],
+  ['Cache de batterie', 'Shixart1985', 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0', 'https://commons.wikimedia.org/wiki/File:Close_up_to_a_battery_and_engine_part_of_a_VW_Passat_car._Male_open_protection_mask_for_battery._Check_car_battery.jpg', ''],
+  ['Triangle de signalisation', 'Santeri Viinamäki', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Red_triangle_of_a_car.jpg', ''],
+];
+const legal = (id, h, body) => `<section class="section legal__block" id="${id}" aria-labelledby="${id}-h"><div class="wrap"><div class="legal__col"><h2 id="${id}-h">${h}</h2>${body}</div></div></section>`;
+PAGES.push({
+  path: '/mentions-legales/',
+  priority: '0.2',
+  title: `Mentions légales | ${SITE.name}`,
+  description: `Mentions légales du site ${SITE.name} : éditeur, hébergeur, propriété intellectuelle et crédits des photographies.`,
+  mainClass: 'legal',
+  main: `
+  <section class="section legal__head" aria-labelledby="hero-h"><div class="wrap"><div class="legal__col"><h1 id="hero-h">Mentions légales</h1><p class="t-lead">Informations sur l\u2019éditeur et l\u2019hébergeur du site, conformément à la loi pour la confiance dans l\u2019économie numérique.</p></div></div></section>
+  ${legal('editeur', 'Éditeur du site', `<dl class="legal__dl">
+    <dt>Raison sociale</dt><dd class="todo">À compléter : nom de la société et forme juridique</dd>
+    <dt>Siège social</dt><dd class="todo">À compléter : adresse du siège</dd>
+    <dt>SIRET</dt><dd class="todo">À compléter</dd>
+    <dt>TVA intracommunautaire</dt><dd class="todo">À compléter</dd>
+    <dt>Téléphone</dt><dd><a class="link" href="${SITE.phoneHref}">${SITE.phone}</a></dd>
+    <dt>E-mail</dt><dd>${SITE.email}</dd>
+    <dt>Directeur de la publication</dt><dd class="todo">À compléter</dd>
+  </dl>`)}
+  ${legal('hebergeur', 'Hébergeur', '<p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis. Site : netlify.com.</p>')}
+  ${legal('assurance-pro', 'Assurance professionnelle', '<p class="todo">À compléter : nom de l\u2019assureur et numéro du contrat de responsabilité civile professionnelle.</p>')}
+  ${legal('mediation', 'Médiation de la consommation', '<p>En cas de litige, le client consommateur peut recourir gratuitement à un médiateur de la consommation.</p><p class="todo">À compléter : nom et coordonnées du médiateur.</p>')}
+  ${legal('propriete', 'Propriété intellectuelle', `<p>Les textes et la mise en page du site appartiennent à ${SITE.name}. Les noms et logos des compagnies d\u2019assurance sont des marques de leurs propriétaires ; ils sont cités pour indiquer les contrats avec lesquels nos factures sont utilisées, sans partenariat.</p>`)}
+  ${legal('credits-photos', 'Crédits des photographies', `<p>Photographies issues de Wikimedia Commons, utilisées selon leur licence. À remplacer par les photos des véhicules de l\u2019entreprise.</p><ul class="legal__list">${CREDITS.map(([t, by, lic, licUrl, page, note]) => `<li><a class="link" href="${page}" rel="noopener">${t}</a>, par ${esc(by)}, licence <a class="link" href="${licUrl}" rel="noopener">${lic}</a>${note ? `, ${note}` : ''}.</li>`).join('')}</ul>`)}`,
+});
+
+PAGES.push({
+  path: '/confidentialite/',
+  priority: '0.2',
+  title: `Politique de confidentialité | ${SITE.name}`,
+  description: `Comment ${SITE.name} traite les données envoyées avec le formulaire de demande : finalité, durée de conservation et droits.`,
+  mainClass: 'legal',
+  main: `
+  <section class="section legal__head" aria-labelledby="hero-h"><div class="wrap"><div class="legal__col"><h1 id="hero-h">Politique de confidentialité</h1><p class="t-lead">Ce que nous faisons des informations que vous nous envoyez, et vos droits.</p></div></div></section>
+  ${legal('donnees', 'Données collectées', '<p>Avec le formulaire de demande : votre nom, votre téléphone, votre e-mail, le lieu de la panne, le véhicule et le service demandé. Rien d\u2019autre n\u2019est collecté par le formulaire.</p>')}
+  ${legal('finalite', 'Pourquoi', '<p>Uniquement pour vous rappeler, vous donner un prix et organiser l\u2019intervention. Les données ne sont ni vendues ni cédées.</p>')}
+  ${legal('duree', 'Combien de temps', '<p>Les demandes sans suite sont supprimées au bout de 12 mois. Les factures sont conservées 10 ans, comme l\u2019exige la loi.</p>')}
+  ${legal('hebergement', 'Où', '<p>Le site et les demandes envoyées par le formulaire sont hébergés par Netlify, Inc.</p>')}
+  ${legal('droits', 'Vos droits', `<p>Vous pouvez demander l\u2019accès à vos données, leur correction ou leur suppression en écrivant à ${SITE.email}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>`)}
+  ${legal('cookies', 'Cookies', '<p>Le site ne dépose pas de cookie publicitaire ni de mesure d\u2019audience. Les polices de caractères sont chargées depuis Google Fonts.</p>')}`,
+});
+
+// ===== 404
+PAGES.push({
+  path: '/404.html',
+  file: '404.html',
+  noindex: true,
+  title: `Page introuvable | ${SITE.name}`,
+  description: 'Cette page n\u2019existe pas ou a été déplacée.',
+  main: statementHero({
+    h1: 'Cette page n\u2019existe pas',
+    lead: 'Elle a peut-être été déplacée. Si votre voiture est en panne, appelez-nous directement : nous répondons à toute heure.',
+    secondary: ['/', 'Retour à l\u2019accueil'],
+  }),
+});

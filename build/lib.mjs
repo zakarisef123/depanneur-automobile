@@ -1,0 +1,72 @@
+// Briques communes aux pages (photos, logos d'assureurs, bouton d'appel, données structurées).
+import fs from 'node:fs';
+import { SITE } from './config.mjs';
+import { COMMUNES } from './communes.mjs';
+
+export const BASE = SITE.domain || SITE.provisionalDomain;
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export const ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
+export const CALL_LABEL = `Appeler le ${SITE.phone}`;
+// WhatsApp : le lien ouvre la conversation avec un message pré-rempli (l'application sur téléphone, WhatsApp Web sur ordinateur)
+export const WA_HREF = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappText)}`;
+export const WA_LABEL = 'Écrire sur WhatsApp';
+export const waLink = (label = WA_LABEL) => `<a class="link" href="${WA_HREF}" rel="noopener">${label}</a>`;
+export const callBtn = (cls = '') => `<a class="btn btn--primary${cls ? ' ' + cls : ''}" href="${SITE.phoneHref}">${CALL_LABEL}${ARROW}</a>`;
+
+// a photograph: every file in assets/img comes as name-500/960/1280.webp
+const IMG = {
+  'depanneuse-paris': { w: 1280, h: 853, alt: 'Une dépanneuse à plateau chargée d\u2019une voiture, garée le long d\u2019un boulevard parisien bordé d\u2019arbres', sizes: [500, 960, 1280] },
+  'plateau-iveco': { w: 1280, h: 853, alt: 'Une dépanneuse à plateau gris, rampe abaissée, prête à charger une voiture', sizes: [500, 960, 1280] },
+  'plateau-man': { w: 1280, h: 640, alt: 'Un camion plateau de remorquage vu de profil, plateau vide', sizes: [500, 960, 1280] },
+  'periph-paris': { w: 1280, h: 853, alt: 'Le boulevard périphérique de Paris vu d\u2019une passerelle, circulation fluide', sizes: [500, 960, 1280] },
+  'batterie-moteur': { w: 1280, h: 960, alt: 'Un dépanneur branche des câbles sur la batterie d\u2019une voiture, capot ouvert', sizes: [500, 960, 1280] },
+  'batterie-detail': { w: 1280, h: 1917, alt: 'Gros plan sur le cache de batterie dans le compartiment moteur d\u2019une voiture', sizes: [500, 960, 1280] },
+  'triangle': { w: 960, h: 720, alt: 'Un triangle de signalisation rouge posé au bord de la route', sizes: [500, 960] },
+};
+export function img(name, { sizes = '(max-width: 1023px) 100vw, 75vw', cls = 'frame__img', pos = '', eager = false, alt } = {}) {
+  const m = IMG[name];
+  const largest = m.sizes.at(-1);
+  const srcset = m.sizes.map((s) => `/assets/img/${name}-${s}.webp ${s}w`).join(', ');
+  return `<img class="${cls}" src="/assets/img/${name}-${largest}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt || m.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${pos ? ` style="--ly-pos: ${pos}; object-position: ${pos}"` : ''} data-source="stand-in" data-subject="${name}">`;
+}
+
+export const INSURERS = [
+  ['allianz', 'Allianz'], ['direct-assurance', 'Direct Assurance'], ['lolivier-assurance', 'L\u2019olivier Assurance'], ['gan-assurances', 'Gan Assurances'],
+  ['abeille-assurances', 'Abeille Assurances'], ['thelem-assurances', 'Thélem assurances'], ['amaguiz', 'Amaguiz'], ['leocare', 'Leocare'],
+  ['april', 'April'], ['assu-2000', 'Assu 2000'], ['euro-assurance', 'Euro Assurance'], ['sogessur', 'Sogessur'],
+  ['covea', 'Covéa'], ['macsf', 'MACSF'], ['mgen', 'MGEN'], ['la-mae', 'La MAE'],
+  ['ag2r-la-mondiale', 'AG2R La Mondiale'], ['swiss-life', 'Swiss Life'], ['hiscox-assurances', 'Hiscox Assurances'], ['acheel', 'Acheel'],
+  ['lovys', 'Lovys'], ['luko', 'Luko'], ['la-banque-postale-assurances', 'La Banque Postale Assurances'], ['credit-mutuel', 'Crédit Mutuel'],
+  ['cic-assurances', 'CIC Assurances'], ['banque-populaire', 'Banque Populaire'], ['caisse-epargne', 'Caisse d\u2019Épargne'], ['lcl', 'LCL'],
+  ['societe-generale-assurances', 'Société Générale Assurances'], ['bnp-paribas', 'BNP Paribas'],
+];
+// largeur et hauteur de chaque logo (build/logo-dims.json, écrit quand les logos sont redimensionnés), pour éviter tout décalage au chargement
+const LOGO_DIMS = JSON.parse(fs.readFileSync(new URL('./logo-dims.json', import.meta.url), 'utf8'));
+export const insurerGrid = (n = INSURERS.length) => `<ul class="insurers" role="list">${INSURERS.slice(0, n).map(([f, a]) => { const [w, h] = LOGO_DIMS[f] || []; return `<li class="insurer"><img src="/assets/assurances/${f}.png"${w ? ` width="${w}" height="${h}"` : ''} alt="${esc(a)}" loading="lazy" decoding="async"></li>`; }).join('')}</ul>`;
+
+export const communes = (d) => [...COMMUNES[d]].sort((a, b) => a.localeCompare(b, 'fr'));
+
+
+export const BUSINESS = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'AutomotiveBusiness',
+  name: SITE.name,
+  description: 'Dépannage et remorquage de voitures à Paris et en petite couronne, 24 h/24.',
+  url: BASE + '/',
+  telephone: SITE.phoneHref.replace('tel:', ''),
+  image: BASE + '/share.jpg',
+  address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressCountry: 'FR' },
+  areaServed: ['Paris', 'Hauts-de-Seine', 'Seine-Saint-Denis', 'Val-de-Marne'].map((n) => ({ '@type': 'AdministrativeArea', name: n })),
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+  makesOffer: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Remorquage de voiture', url: BASE + '/remorquage/' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Dépannage batterie', url: BASE + '/batterie/' } },
+  ],
+});
+
+export const faqLd = (items) => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })),
+});
+

@@ -1,0 +1,78 @@
+# Remorvia : site de dépannage et remorquage auto à Paris
+
+Site statique complet, une URL par page, prêt pour Netlify. « Remorvia » est un nom provisoire
+inventé pour la maquette : à remplacer par le vrai nom de l'entreprise.
+
+## Les pages
+
+| URL | Contenu |
+|---|---|
+| `/` | Accueil : remorquage 24 h/24, services, déroulement d'un dépannage, engagement prix, assurances, questions, zones |
+| `/remorquage/` | Remorquage sur plateau : quand faire remorquer, les 4 étapes, assurances, questions |
+| `/batterie/` | Dépannage batterie : signes d'une batterie à plat, ce que fait le dépanneur, assurances, questions |
+| `/assurances/` | Remboursement par l'assurance : les 30 logos d'assureurs, les 3 étapes, panne / accident / autoroute |
+| `/tarifs/` | Ce qui fait le prix, le cas de l'autoroute (tarif fixé par l'État), questions |
+| `/zones-intervention/` | Paris (20 arrondissements), Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne : toutes les communes |
+| `/faq/` | 15 questions en 3 groupes (données structurées FAQPage) |
+| `/contact/` | Demande de devis (formulaire Netlify, 6 champs) et WhatsApp |
+| `/merci/` | Confirmation après envoi du formulaire (non indexée) |
+| `/mentions-legales/` | Éditeur, hébergeur, crédits des photos (champs « À compléter » surlignés) |
+| `/confidentialite/` | Données du formulaire, durée de conservation, droits |
+| `/404.html` | Page introuvable |
+| `/whatsapp` | Adresse courte qui redirige vers la conversation WhatsApp (QR code, camion, carte de visite, fiche Google) |
+
+Fichiers générés aussi : `sitemap.xml`, `robots.txt`, `_redirects`, `favicon.svg`. `share.jpg` est l'image
+d'aperçu pour les réseaux sociaux.
+
+## Modifier le site
+
+Tout le contenu est dans `build/` ; les pages HTML sont générées à partir de là. Ne modifiez pas les
+`index.html` à la main : ils seraient écrasés.
+
+```bash
+node build/build.mjs
+```
+
+(à lancer à la racine du site, Node 18 ou plus récent).
+
+- `build/config.mjs` : nom, téléphone, WhatsApp, e-mail, domaine, horaires. **Tout ce qui est fictif est là.**
+- `build/pages.mjs` : les textes de chaque page et les questions fréquentes.
+- `build/build.mjs` : en-tête, pied de page, balises `<head>`, sitemap, redirection WhatsApp.
+- `build/lib.mjs` : photos, logos d'assureurs, bouton d'appel, données structurées.
+- `build/communes.mjs` : la liste des communes du 92, du 93 et du 94.
+- `assets/site.css` : le peu de styles propres au site (logos, formulaire, pages légales).
+- `assets/system.css`, `assets/layout/`, `assets/motion/`, `assets/moments/`, `assets/ui/` : la base de design, à ne pas modifier.
+
+## À fournir par le client avant la mise en ligne
+
+1. **Le vrai nom** de l'entreprise (remplace « Remorvia » dans `config.mjs`).
+2. **Le vrai numéro de téléphone** : `01 99 00 24 24` est un numéro réservé par l'Arcep aux œuvres de
+   fiction, il ne sonne nulle part.
+3. **Le numéro WhatsApp** (même numéro fictif pour l'instant) et, si besoin, un autre message pré-rempli.
+4. **L'e-mail** de contact, le **domaine** (une fois renseigné, les balises canonical sont écrites et le
+   sitemap utilise ce domaine).
+5. **Les horaires** : « 24 h/24, 7 j/7 » est une hypothèse de la maquette.
+6. **Les mentions légales** : raison sociale, siège, SIRET, TVA, directeur de la publication, assurance
+   professionnelle, médiateur de la consommation (`build/pages.mjs`, section « Mentions légales »).
+7. **Les prix**, si le client veut en afficher (aujourd'hui la page Tarifs explique ce qui fait le prix,
+   sans montant inventé).
+8. **Des photos de ses propres dépanneuses** : les 7 photos actuelles viennent de Wikimedia Commons
+   (licences CC, créditées dans les mentions légales). La photo de la dépanneuse parisienne a été
+   retouchée pour effacer le nom et le numéro d'une autre entreprise.
+
+## Formulaire
+
+Le formulaire de `/contact/` utilise Netlify Forms (`data-netlify="true"`, champ anti-spam caché). Les
+demandes arrivent dans l'interface Netlify (Forms) ; activez-y la notification par e-mail. Le message de
+confirmation ne s'affiche qu'après un envoi réussi.
+
+## Mise en ligne sur Netlify
+
+Le site est à la racine de ce dépôt. Sur Netlify, créer un site relié à ce dépôt, avec :
+
+- Base directory : vide (la racine)
+- Publish directory : `.` (déjà indiqué dans `netlify.toml`)
+- Build command : aucune
+
+Les liens du site partent de la racine (`/assets/...`, `/remorquage/`) : il doit être servi à la racine
+de son propre domaine, pas dans un sous-dossier.

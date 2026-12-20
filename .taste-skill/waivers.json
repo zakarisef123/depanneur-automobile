@@ -1,0 +1,7 @@
+[
+  {"check": "phone-number", "target": "div.nav__actions \"01 99 00 24 24\"", "reason": "01 99 00 xx xx is the ARCEP range reserved for films and fiction, never assigned: no stranger can be reached. A towing company's main action is the call; the client's real number replaces it in build/config.mjs."},
+  {"check": "phone-number", "target": "a.btn.btn--primary \"tel:+33", "reason": "tel:+33199002424 is in the ARCEP fiction range (01 99 00), never assigned to anyone; stand-in for the client's number, set in one place (build/config.mjs)."},
+  {"check": "phone-number", "target": "a.nav__link:nth-of-type(1) \"https://wa.me/33199002424", "reason": "The WhatsApp link the client asked for uses the same ARCEP fiction number (never assigned); the client's real WhatsApp number replaces it in build/config.mjs."},
+  {"check": "no-visual", "target": "section#assurances", "reason": "The section's picture is the grid of 18 real insurer logos (img files from the client's existing site), which the brief asked for; each logo is under the checker's 120x80 size floor, so it reads as no visual."},
+  {"check": "scroll-reveal", "target": "div.closing__cta.close--type > a.btn.btn--primary", "reason": "Nothing on the page observes this button except the kit's own phone action bar (system.js), which hides its twin call button when this one is on screen; the button itself never fades, rises or unmasks."}
+]

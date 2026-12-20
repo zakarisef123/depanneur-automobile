@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "paper-grey-brass"
+ ],
+ "types": [
+  "hanken"
+ ],
+ "dealt": [
+  "hanken",
+  "outfit",
+  "red-hat"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-12-20T20:00:59.072Z",
+   "seed": "acd4f390"
+  },
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-20T20:00:59.072Z",
+   "seed": "acd4f390"
+  }
+ ]
+}
