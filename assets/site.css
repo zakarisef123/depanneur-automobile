@@ -375,3 +375,4 @@ main > section.section.brands-strip.brands-strip { height: auto; min-height: 0; 
   .brands--cars .brand:not(.brand--named) img { max-height: 30px; }
 }
 @media (max-width: 639px) { .footer__col a { transition-property: transform, background-size; } }
+.brand--text span { font: 700 17px/1.15 var(--font-display, var(--font-text)); letter-spacing: .02em; text-transform: uppercase; color: var(--p-ink); text-align: center; }
