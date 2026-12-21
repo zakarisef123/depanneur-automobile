@@ -27,9 +27,9 @@
 <link rel="stylesheet" href="/assets/layout/layout.css">
 <style>
 :root {
-  --p-bg: #fafaf7; --p-surface: #efeee8; --p-ink: #111111; --p-muted: #4d4d4b;
+  --p-bg: #f6f4ee; --p-surface: #ebe8df; --p-ink: #121212; --p-muted: #4a4843;
   --p-accent: #ffc61a; --p-accent-ink: #111111; --p-action: #ffc61a; --p-action-ink: #111111;
-  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #fafaf7; --p-inv-muted: #a3a3a0;
+  --p-inv-bg: #141414; --p-inv-surface: #222220; --p-inv-ink: #fafaf7; --p-inv-muted: #a3a3a0;
   --p-inv-accent: #ffc61a; --p-inv-accent-ink: #111111; --p-inv-action: #ffc61a; --p-inv-action-ink: #111111;
   --font-display: "Archivo", system-ui, sans-serif;
   --font-text: "Archivo", system-ui, sans-serif;
@@ -116,22 +116,35 @@
   </section>
 
 
-  <section class="section" id="services" aria-labelledby="services-h">
+  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-h">Remorquage et batterie à L'Île-Saint-Denis</h2>
         <p>Les deux se demandent au même numéro, <span data-assumed>24 h/24, 7 j/7</span>. <a class="link" href="/tarifs/">Voir comment le prix est calculé</a></p>
       </div>
-      <div class="grid services">
-        <a class="tile tile--wide span-6" href="/remorquage/">
-          <div class="tile__media"><img class="" src="/assets/img/plateau-iveco-1280.webp" srcset="/assets/img/plateau-iveco-500.webp 500w, /assets/img/plateau-iveco-960.webp 960w, /assets/img/plateau-iveco-1280.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Une dépanneuse à plateau gris, rampe abaissée, prête à charger une voiture" loading="lazy" decoding="async" style="--ly-pos: 40% 55%; object-position: 40% 55%" data-source="stand-in" data-subject="plateau-iveco"></div>
-          <div class="tile__head"><h3>Remorquage sur plateau</h3><span class="tile__go" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></div>
-          <p>La voiture est chargée roues levées, puis déposée au garage de votre choix ou chez vous.</p>
+      <div class="bento">
+        <a class="tile bento__card bento__card--main" href="/remorquage/">
+          <div class="tile__media"><img class="" src="/assets/img/plateau-iveco-1280.webp" srcset="/assets/img/plateau-iveco-500.webp 500w, /assets/img/plateau-iveco-960.webp 960w, /assets/img/plateau-iveco-1280.webp 1280w" sizes="(max-width: 639px) 160vw, (max-width: 1023px) 100vw, 60vw" width="1280" height="853" alt="Une dépanneuse à plateau gris, rampe abaissée, prête à charger une voiture" loading="lazy" decoding="async" style="--ly-pos: 40% 55%; object-position: 40% 55%" data-source="stand-in" data-subject="plateau-iveco"></div>
+          <div class="bento__body">
+            <p class="bento__tag">Paris, 92, 93 et 94</p>
+            <div class="tile__head"><h3>Remorquage sur plateau</h3><span class="tile__go" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></div>
+            <p>La voiture est chargée roues levées, puis déposée au garage de votre choix ou chez vous.</p>
+          </div>
         </a>
-        <a class="tile tile--wide span-6" href="/batterie/">
-          <div class="tile__media"><img class="" src="/assets/img/batterie-moteur-1280.webp" srcset="/assets/img/batterie-moteur-500.webp 500w, /assets/img/batterie-moteur-960.webp 960w, /assets/img/batterie-moteur-1280.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="960" alt="Un dépanneur branche des câbles sur la batterie d’une voiture, capot ouvert" loading="lazy" decoding="async" style="--ly-pos: 50% 50%; object-position: 50% 50%" data-source="stand-in" data-subject="batterie-moteur"></div>
-          <div class="tile__head"><h3>Dépannage batterie</h3><span class="tile__go" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></div>
-          <p>Démarrage au booster sur place. Si la batterie ne tient plus la charge, nous la remplaçons ou nous remorquons.</p>
+        <a class="tile bento__card bento__card--side" href="/batterie/">
+          <div class="tile__media"><img class="" src="/assets/img/batterie-moteur-1280.webp" srcset="/assets/img/batterie-moteur-500.webp 500w, /assets/img/batterie-moteur-960.webp 960w, /assets/img/batterie-moteur-1280.webp 1280w" sizes="(max-width: 1023px) 100vw, 25vw" width="1280" height="960" alt="Un dépanneur branche des câbles sur la batterie d’une voiture, capot ouvert" loading="lazy" decoding="async" style="--ly-pos: 50% 50%; object-position: 50% 50%" data-source="stand-in" data-subject="batterie-moteur"></div>
+          <div class="bento__body">
+            <p class="bento__tag">Sur place</p>
+            <div class="tile__head"><h3>Dépannage batterie</h3><span class="tile__go" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></div>
+            <p>Démarrage au booster. Si la batterie ne tient plus la charge, nous la remplaçons.</p>
+          </div>
+        </a>
+        <a class="tile bento__card bento__card--dark ground-inverse" href="/remorquage-longue-distance/">
+          <div class="bento__body">
+            <p class="bento__tag">Toute la France</p>
+            <div class="tile__head"><h3>Remorquage longue distance</h3><span class="tile__go" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></div>
+            <ul class="bento__route"><li><span>Lille</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>Paris</span></li><li><span>Paris</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>Lyon</span></li><li><span>Paris</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>Bordeaux</span></li></ul>
+          </div>
         </a>
       </div>
     </div>
@@ -145,7 +158,7 @@
     </div>
   </section>
 
-  <section class="section ground-surface" id="assurances" aria-labelledby="assurances-h">
+  <section class="section panel-yellow" id="assurances" aria-labelledby="assurances-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="assurances-h">Pris en charge par votre assurance auto</h2>
@@ -214,7 +227,8 @@
   </div>
 </footer>
 <nav class="actionbar" aria-label="Actions rapides">
-  <a class="btn btn--primary" href="tel:+33630571760">Appeler le 06 30 57 17 60</a>
+  <a class="btn btn--primary" href="tel:+33630571760">Appeler</a>
+  <a class="btn btn--secondary" href="https://wa.me/33630571760?text=Bonjour%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99un%20d%C3%A9pannage.%20Je%20suis%20%C3%A0%20%3A%20" rel="noopener">WhatsApp</a>
 </nav>
 
 <script type="module" src="/assets/system.js"></script>

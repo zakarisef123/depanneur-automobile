@@ -22,6 +22,7 @@ const IMG = {
   'periph-paris': { w: 1280, h: 853, alt: 'Le boulevard périphérique de Paris vu d\u2019une passerelle, circulation fluide', sizes: [500, 960, 1280] },
   'batterie-moteur': { w: 1280, h: 960, alt: 'Un dépanneur branche des câbles sur la batterie d\u2019une voiture, capot ouvert', sizes: [500, 960, 1280] },
   'batterie-detail': { w: 1280, h: 1917, alt: 'Gros plan sur le cache de batterie dans le compartiment moteur d\u2019une voiture', sizes: [500, 960, 1280] },
+  'autoroute-a1': { w: 1280, h: 864, alt: 'L\u2019autoroute A1 près de Lille sous la pluie, voitures phares allumés dans les deux sens', sizes: [500, 960, 1280] },
   'triangle': { w: 960, h: 720, alt: 'Un triangle de signalisation rouge posé au bord de la route', sizes: [500, 960] },
 };
 export function img(name, { sizes = '(max-width: 1023px) 100vw, 75vw', cls = 'frame__img', pos = '', eager = false, alt } = {}) {

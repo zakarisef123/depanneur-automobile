@@ -25,6 +25,12 @@ const Q = {
   devis: ['Puis-je avoir un devis avant de m\u2019engager ?', 'Oui, au téléphone ou avec le formulaire de demande. Le prix annoncé est celui que vous payez.'],
 };
 
+// long-distance trips people ask for (examples: every French town is served the same way)
+const TRAJETS = [
+  ['Lille', 'Paris'], ['Paris', 'Lyon'], ['Paris', 'Bordeaux'], ['Marseille', 'Paris'],
+  ['Paris', 'Nantes'], ['Strasbourg', 'Paris'], ['Paris', 'Toulouse'], ['Rennes', 'Paris'],
+];
+
 const faqList = (keys, cls = '') => `<div class="faq${cls}">${keys.map((k) => `<div class="faq__item"><h3>${Q[k][0]}</h3><p>${Q[k][1]}</p></div>`).join('')}</div>`;
 const faqItems = (keys) => keys.map((k) => Q[k]);
 
@@ -44,7 +50,7 @@ const faqSection = (id, keys, lead = 'Les réponses aux questions qu\u2019on nou
 
 // the insurers band, short form for the service pages
 const insurersShort = (id) => `
-  <section class="section ground-surface" id="${id}" aria-labelledby="${id}-h">
+  <section class="section panel-yellow" id="${id}" aria-labelledby="${id}-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="${id}-h">Pris en charge par votre assurance auto</h2>
@@ -91,26 +97,54 @@ const ctaRow = (wa = 'Envoyer ma position sur WhatsApp') => `<div class="btn-row
 
 // the two services as two large picture tiles (the whole tile is the link)
 const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['batterie-moteur', '50% 50%'] }) => `
-  <section class="section" id="services" aria-labelledby="services-h">
+  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-h">${h2}</h2>
         <p>${lead}</p>
       </div>
-      <div class="grid services">
-        <a class="tile tile--wide span-6" href="/remorquage/">
-          <div class="tile__media">${img(rem[0], { cls: '', pos: rem[1], sizes: '(max-width: 1023px) 100vw, 50vw' })}</div>
-          <div class="tile__head"><h3>Remorquage sur plateau</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
-          <p>La voiture est chargée roues levées, puis déposée au garage de votre choix ou chez vous.</p>
+      <div class="bento">
+        <a class="tile bento__card bento__card--main" href="/remorquage/">
+          <div class="tile__media">${img(rem[0], { cls: '', pos: rem[1], sizes: '(max-width: 639px) 160vw, (max-width: 1023px) 100vw, 60vw' })}</div>
+          <div class="bento__body">
+            <p class="bento__tag">Paris, 92, 93 et 94</p>
+            <div class="tile__head"><h3>Remorquage sur plateau</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
+            <p>La voiture est chargée roues levées, puis déposée au garage de votre choix ou chez vous.</p>
+          </div>
         </a>
-        <a class="tile tile--wide span-6" href="/batterie/">
-          <div class="tile__media">${img(bat[0], { cls: '', pos: bat[1], sizes: '(max-width: 1023px) 100vw, 50vw' })}</div>
-          <div class="tile__head"><h3>Dépannage batterie</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
-          <p>Démarrage au booster sur place. Si la batterie ne tient plus la charge, nous la remplaçons ou nous remorquons.</p>
+        <a class="tile bento__card bento__card--side" href="/batterie/">
+          <div class="tile__media">${img(bat[0], { cls: '', pos: bat[1], sizes: '(max-width: 1023px) 100vw, 25vw' })}</div>
+          <div class="bento__body">
+            <p class="bento__tag">Sur place</p>
+            <div class="tile__head"><h3>Dépannage batterie</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
+            <p>Démarrage au booster. Si la batterie ne tient plus la charge, nous la remplaçons.</p>
+          </div>
+        </a>
+        <a class="tile bento__card bento__card--dark ground-inverse" href="/remorquage-longue-distance/">
+          <div class="bento__body">
+            <p class="bento__tag">Toute la France</p>
+            <div class="tile__head"><h3>Remorquage longue distance</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
+            <ul class="bento__route">${TRAJETS.slice(0, 3).map(([a, b]) => `<li><span>${a}</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>${b}</span></li>`).join('')}</ul>
+          </div>
         </a>
       </div>
     </div>
   </section>`;
+
+// the trust band docked at the foot of the home hero (desktop and tablet): four promises, each with its small yellow sign
+const SIGN = {
+  clock: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/>',
+  price: '<path d="M4 12.5V5a1 1 0 0 1 1-1h7.5L20 11.5 12.5 19z"/><circle cx="8.5" cy="8.5" r="1.4"/>',
+  shield: '<path d="M12 3.5 5 6v5.5c0 4.2 3 7.4 7 9 4-1.6 7-4.8 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/>',
+};
+const sign = (k) => `<span class="trust__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SIGN[k]}</svg></span>`;
+const TRUST = `<ul class="hero-strip trust" role="list">
+        <li>${sign('clock')}<span><strong>${assumedHours}</strong> jours fériés compris</span></li>
+        <li>${sign('price')}<span><strong>Prix annoncé</strong> avant le départ</span></li>
+        <li>${sign('shield')}<span><strong>Facture</strong> acceptée par les assureurs</span></li>
+        <li>${sign('route')}<span><strong>Toute la France</strong> en longue distance</span></li>
+      </ul>`;
 
 const FACTS = [
   ['Disponibilité', assumedHours],
@@ -141,15 +175,16 @@ PAGES.push({
     </picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">Remorquage auto à Paris, ${assumedHours.replace(', 7 j/7', '')}</h1>
+        <h1 id="hero-h">Remorquage auto à Paris, <mark class="hl">${assumedHours.replace(', 7 j/7', '')}</mark></h1>
         <p class="hero__lead">Panne, accident ou batterie à plat : au téléphone, on vous donne le prix et l\u2019heure d\u2019arrivée, puis la dépanneuse part vers vous, dans Paris et la petite couronne.</p>
         <div class="btn-row">${callBtn()}${waLink()}</div>
-        ${HERO_CHECKS}
       </div>
-    </div></div>
+    </div>
+      ${TRUST}
+    </div>
   </section>
 
-${servicesTiles({ h2: 'Remorquage et dépannage batterie', lead: 'Les deux se demandent au même numéro, de jour comme de nuit. Et pour un long trajet, de Lille à Paris ou de Paris à Lyon : <a class="link" href="/remorquage-longue-distance/">le remorquage longue distance</a>.' })}
+${servicesTiles({ h2: 'Remorquage, batterie et longue distance', lead: 'Un seul numéro pour les trois, de jour comme de nuit : dans Paris et la petite couronne, ou d\u2019une ville à l\u2019autre partout en France.' })}
 
   <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
     <div class="wrap mo-pc__grid">
@@ -185,7 +220,24 @@ ${servicesTiles({ h2: 'Remorquage et dépannage batterie', lead: 'Les deux se de
     </div>
   </section>
 
-  <section class="section" id="assurances" aria-labelledby="assurances-h">
+  <section class="section" id="longue-distance" aria-labelledby="longue-distance-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6 ld-text">
+        <div class="section-head">
+          <h2 id="longue-distance-h">Rapatriement de voiture partout en France</h2>
+          <p>Une voiture à ramener de Lille à Paris, de Paris à Lyon ou d\u2019une autre ville : elle voyage sur le plateau, de l\u2019adresse de départ à celle d\u2019arrivée. Le prix est fixé avant l\u2019enlèvement.</p>
+        </div>
+        <ul class="rows trajets">${TRAJETS.slice(0, 6).map(([a, b]) => `<li><span class="rows__name">${a} <span aria-hidden="true">\u2192</span><span class="sr-only">vers</span> ${b}</span></li>`).join('')}</ul>
+        <p><a class="link" href="/remorquage-longue-distance/">Voir le remorquage longue distance</a></p>
+        ${ctaRow('Demander un prix sur WhatsApp')}
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('autoroute-a1', { pos: '50% 60%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel-yellow" id="assurances" aria-labelledby="assurances-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="assurances-h">Remorquage pris en charge par votre assurance</h2>
@@ -279,10 +331,6 @@ ${faqSection('questions', ['prix', 'garage', 'electrique', 'passagers', 'autorou
 });
 
 // ===== Remorquage longue distance (toute la France)
-const TRAJETS = [
-  ['Lille', 'Paris'], ['Paris', 'Lyon'], ['Paris', 'Bordeaux'], ['Marseille', 'Paris'],
-  ['Paris', 'Nantes'], ['Strasbourg', 'Paris'], ['Paris', 'Toulouse'], ['Rennes', 'Paris'],
-];
 const QLD = [
   ['Combien coûte un remorquage longue distance ?', 'Le prix dépend du trajet, du véhicule et de la date. Donnez-nous le départ, l\u2019arrivée et le modèle au téléphone ou sur WhatsApp : le prix vous est annoncé avant le départ et ne change pas.'],
   ['Ma voiture ne roule plus : pouvez-vous quand même la transporter ?', 'Oui. Elle est chargée sur le plateau même si elle ne démarre pas, puis livrée à l\u2019adresse choisie, garage ou domicile.'],
@@ -318,7 +366,7 @@ PAGES.push({
         ${ctaRow('Demander un prix sur WhatsApp')}
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7">
-        ${img('periph-paris', { pos: '50% 60%' })}
+        ${img('autoroute-a1', { pos: '50% 60%' })}
       </div>
     </div>
   </section>
@@ -704,6 +752,7 @@ const CREDITS = [
   ['Boulevard périphérique, Paris 16e', 'Polymagou', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Boulevard_p%C3%A9riph%C3%A9rique,_Paris_16e.jpg', ''],
   ['Batterie de voiture', 'Azorbli', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Car_battery.jpg', ''],
   ['Cache de batterie', 'Shixart1985', 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0', 'https://commons.wikimedia.org/wiki/File:Close_up_to_a_battery_and_engine_part_of_a_VW_Passat_car._Male_open_protection_mask_for_battery._Check_car_battery.jpg', ''],
+  ['Autoroute A1 près de Lille', 'kallerna', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:A1_autoroute_Lille_rain.jpg', ''],
   ['Triangle de signalisation', 'Santeri Viinamäki', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Red_triangle_of_a_car.jpg', ''],
 ];
 const legal = (id, h, body) => `<section class="section legal__block" id="${id}" aria-labelledby="${id}-h"><div class="wrap"><div class="legal__col"><h2 id="${id}-h">${h}</h2>${body}</div></div></section>`;

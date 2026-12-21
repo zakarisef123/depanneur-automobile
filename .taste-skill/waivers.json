@@ -18,5 +18,10 @@
 "check": "scroll-reveal",
 "target": "div.closing__cta.close--type > a.btn.btn--primary",
 "reason": "Nothing on the page observes this button except the kit's own phone action bar (system.js), which hides its twin call button when this one is on screen; the button itself never fades, rises or unmasks."
+},
+{
+"check": "row-lines",
+"target": "section#services > div.wrap > div.bento",
+"reason": "A bento grid the client asked for (« quelque chose de moderne ») : the large towing card spans both rows, the battery and long-distance cards stack beside it; the tops and the bottoms meet the same grid lines, so the heights differ by design."
 }
 ]

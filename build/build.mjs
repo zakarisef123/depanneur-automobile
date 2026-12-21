@@ -112,7 +112,8 @@ function footer({ logos = false } = {}) {
   </div>
 </footer>
 <nav class="actionbar" aria-label="Actions rapides">
-  <a class="btn btn--primary" href="${SITE.phoneHref}">${CALL_LABEL}</a>
+  <a class="btn btn--primary" href="${SITE.phoneHref}">Appeler</a>
+  <a class="btn btn--secondary" href="${WA_HREF}" rel="noopener">WhatsApp</a>
 </nav>`;
 }
 
@@ -120,13 +121,13 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">`;
 
-// noir et jaune gyrophare (start.mjs brand : fond #FAFAF7, encre #111111, accent #FFC61A, type archivo) ;
+// noir et jaune gyrophare, « panneaux doux » : fond crème chaud #F6F4EE (au départ start.mjs brand : fond #FAFAF7, encre #111111, accent #FFC61A, type archivo) ;
 // le bouton principal est jaune, texte noir, sur le fond clair comme sur le noir
 const ROOT_VARS = `<style>
 :root {
-  --p-bg: #fafaf7; --p-surface: #efeee8; --p-ink: #111111; --p-muted: #4d4d4b;
+  --p-bg: #f6f4ee; --p-surface: #ebe8df; --p-ink: #121212; --p-muted: #4a4843;
   --p-accent: #ffc61a; --p-accent-ink: #111111; --p-action: #ffc61a; --p-action-ink: #111111;
-  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #fafaf7; --p-inv-muted: #a3a3a0;
+  --p-inv-bg: #141414; --p-inv-surface: #222220; --p-inv-ink: #fafaf7; --p-inv-muted: #a3a3a0;
   --p-inv-accent: #ffc61a; --p-inv-accent-ink: #111111; --p-inv-action: #ffc61a; --p-inv-action-ink: #111111;
   --font-display: "Archivo", system-ui, sans-serif;
   --font-text: "Archivo", system-ui, sans-serif;

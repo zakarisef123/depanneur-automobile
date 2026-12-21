@@ -42,7 +42,7 @@ node build/build.mjs
 
 - `build/config.mjs` : nom, téléphone, WhatsApp, e-mail, domaine, horaires. **Tout ce qui est provisoire est là.**
 - `build/pages.mjs` : les textes de chaque page et les questions fréquentes.
-- `build/build.mjs` : en-tête (menu Villes), pied de page, couleurs (noir et jaune gyrophare), police Archivo,
+- `build/build.mjs` : en-tête (menu Villes), pied de page, couleurs (noir et jaune gyrophare, « panneaux doux » : fond crème #F6F4EE, panneaux noirs arrondis, bloc jaune pâle des assureurs), police Archivo,
   balises `<head>`, sitemap, redirection WhatsApp.
 - `build/lib.mjs` : photos, logos d'assureurs, bouton d'appel, données structurées.
 - `build/villes.json` et `build/villes.mjs` : les 142 villes des pages villes (découpage administratif officiel,
