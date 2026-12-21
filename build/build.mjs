@@ -69,7 +69,7 @@ function remorquagePanel() {
             <p class="menu-rem__txt">Votre voiture est chargée roues levées, puis déposée au garage ou chez vous : dans Paris ou à l\u2019autre bout de la France.</p>
           </div>
           ${card('/remorquage/', 'client-plateau', '62% 60%', 'Remorquage à Paris', 'Paris, 92, 93 et 94')}
-          ${card('/remorquage-longue-distance/', 'autoroute-a1', '50% 40%', 'Remorquage longue distance', 'Votre voiture transportée partout en France')}
+          ${card('/remorquage-longue-distance/', 'autoroute-a1', '50% 40%', 'Remorquage longue distance', 'Partout en France : Lille \u2192 Paris, Paris \u2192 Lyon\u2026')}
         </div>
       </div>`;
 }

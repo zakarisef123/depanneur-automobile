@@ -358,6 +358,26 @@ PAGES.push({
     secondary: [WA_HREF, 'Demander un prix sur WhatsApp'],
   })}
 
+  <section class="section" id="etapes" aria-labelledby="etapes-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="etapes-h">Comment se passe un remorquage longue distance</h2>
+          <p>Votre voiture ne roule pas : elle part sur notre plateau et arrive à l\u2019adresse que vous choisissez.</p>
+        </div>
+        <ol class="rows steps">
+          <li><span class="rows__name"><span class="step-num">1</span>Vous appelez</span><p>Donnez la ville de départ, celle d\u2019arrivée et le modèle de la voiture. Le prix vous est annoncé.</p></li>
+          <li><span class="rows__name"><span class="step-num">2</span>On charge la voiture</span><p>Le jour convenu, elle monte sur le plateau, roues levées, et on récupère les clés et les papiers.</p></li>
+          <li><span class="rows__name"><span class="step-num">3</span>Elle voyage sur le plateau</span><p>Sanglée, sans rouler : aucun kilomètre ne s\u2019ajoute au compteur.</p></li>
+          <li><span class="rows__name"><span class="step-num">4</span>Livraison à l\u2019arrivée</span><p>Déposée chez vous ou au garage, avec une facture pour votre assurance.</p></li>
+        </ol>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('client-plateau', { pos: '45% 60%' })}
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="trajets" aria-labelledby="trajets-h">
     <div class="wrap grid grid--top">
       <div class="span-5 stack-6">

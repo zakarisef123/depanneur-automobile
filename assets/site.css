@@ -326,3 +326,7 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
   .nav.is-open .nav__menu--rem .menu-card { padding: var(--s-3) 0; }
   .nav.is-open .nav__menu--rem .menu-card .t-card { color: var(--p-inv-accent, var(--p-accent)); }
 }
+/* numbered steps of the long-distance page */
+.steps .rows__name { display: flex; align-items: center; gap: var(--s-3); }
+.steps .step-num { flex: none; background: var(--p-accent); border-color: transparent; color: var(--p-ink); font-weight: 600; }
+.steps p { padding-left: calc(32px + var(--s-3)); }
