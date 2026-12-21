@@ -89,12 +89,43 @@ for (const form of document.querySelectorAll('[data-devis-ld]')) {
       return { km: Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.2), road: false };
     }
   }
+  // the pre-quote FormSubmit e-mails to the client (the "email" field): the trip, the distance and the starting price,
+  // marked as an estimate to be talked over on the phone. Kept up to date as the form is filled.
+  const auto = form.elements._autoresponse;
+  const quote = { trip: '', km: '', price: '' };
+  function compose() {
+    if (!auto) return;
+    const v = (name) => (form.elements[name]?.value || '').trim();
+    const nom = v('nom');
+    auto.value = [
+      `Bonjour${nom ? ' ' + nom : ''},`,
+      '',
+      'Merci pour votre demande de transport de véhicule sur plateau. Voici votre pré-devis estimatif :',
+      '',
+      `- Trajet : ${quote.trip || `${v('depart')} -> ${v('arrivee')}`}`,
+      quote.km ? `- Distance par la route : ${quote.km}` : null,
+      v('vehicule') ? `- Véhicule : ${v('vehicule')}${v('etat') ? ` (${v('etat').toLowerCase()})` : ''}` : null,
+      v('date_souhaitee') ? `- Date souhaitée : ${v('date_souhaitee').split('-').reverse().join('/')}` : null,
+      `- Prix estimé : ${quote.price || 'donné lors de notre appel (2 € par kilomètre de route)'}`,
+      '',
+      'Ce montant est une estimation, pas un prix définitif. Il sera rediscuté et confirmé avec vous lors de notre rendez-vous au téléphone, selon le véhicule, l\u2019accès et la date. Une fois confirmé, il ne change plus.',
+      '',
+      `Nous vous rappelons${v('telephone') ? ' au ' + v('telephone') : ''} très vite. Vous pouvez aussi nous joindre au 06 30 57 17 60, par téléphone ou sur WhatsApp.`,
+      '',
+      'SOS Dépannage',
+    ].filter((l) => l !== null).join('\n');
+  }
+  form.addEventListener('input', compose);
+  form.addEventListener('change', compose);
+
   function show(state, km = 0, road = true) {
+    quote.trip = quote.km = quote.price = '';
+    compose();
     const [a, b] = ends.map((e) => e.pick);
     out.card.dataset.state = state;
     if (state === 'wait') {
       out.price.textContent = 'Choisissez les deux villes';
-      out.line.textContent = `Le prix de départ s\u2019affiche ici : ${PER_KM} € par kilomètre de route.`;
+      out.line.textContent = `Le prix de départ s\u2019affiche ici : ${PER_KM}\u00a0€ par kilomètre de route.`;
       hidden.km.value = hidden.price.value = hidden.trajet.value = '';
       return;
     }
@@ -113,10 +144,14 @@ for (const form of document.querySelectorAll('[data-devis-ld]')) {
       return;
     }
     const price = km * PER_KM;
-    out.price.textContent = `À partir de ${fmt(price)} €`;
-    out.line.textContent = `${a.nom} \u2192 ${b.nom} : ${road ? '' : 'environ '}${fmt(km)} km par la route \u00d7 ${PER_KM} € le km`;
+    out.price.textContent = `À partir de ${fmt(price)}\u00a0€`;
+    out.line.textContent = `${a.nom} \u2192 ${b.nom} : ${road ? '' : 'environ '}${fmt(km)} km par la route \u00d7 ${PER_KM}\u00a0€\u00a0le\u00a0km`;
     hidden.km.value = String(km);
     hidden.price.value = `${price} EUR (${road ? '' : 'environ '}${km} km x ${PER_KM} EUR)`;
+    quote.trip = `${label(a)} -> ${label(b)}`;
+    quote.km = `${road ? '' : 'environ '}${fmt(km)} km`;
+    quote.price = `à partir de ${fmt(price)} € (${fmt(km)} km x ${PER_KM} € le km)`;
+    compose();
   }
   async function update() {
     const [a, b] = ends.map((e) => e.pick);

@@ -138,23 +138,24 @@
       <div class="span-5 stack-6">
         <div class="section-head">
           <h2 id="devis-h">Votre prix pour un trajet entre deux villes</h2>
-          <p>Écrivez la ville de départ et celle d’arrivée : le prix se calcule aussitôt, à 2 € par kilomètre de route. Envoyez la demande, nous vous rappelons pour fixer la date.</p>
+          <p>Écrivez la ville de départ et celle d’arrivée : le prix se calcule aussitôt, à 2 € par kilomètre de route. Envoyez la demande : vous recevez un pré-devis par e-mail, puis nous vous rappelons pour fixer la date.</p>
         </div>
         <div class="ld-price" data-ld-card data-state="wait">
           <p class="ld-price__label">Votre prix de départ</p>
           <p class="ld-price__value" data-ld-price aria-live="polite">Choisissez les deux villes</p>
           <p class="ld-price__line" data-ld-line>Le prix de départ s’affiche ici : 2 € par kilomètre de route.</p>
         </div>
-        <p class="t-small muted">Calculé sur la distance par la route entre les deux villes. Le prix final dépend du véhicule et de la date : il vous est annoncé avant le départ et ne change plus.</p>
+        <p class="t-small muted ld-note">Une estimation, calculée sur la distance par la route entre les deux villes. Le prix est rediscuté et confirmé avec vous au téléphone, selon le véhicule et la date ; une fois confirmé, il ne change plus.</p>
       </div>
       <div class="span-6 start-7">
         <div class="hero__form">
-        <form class="form" name="devis-longue-distance" method="POST" action="https://formsubmit.co/idris.laoucherq1999@gmail.com" data-endpoint="https://formsubmit.co/ajax/idris.laoucherq1999@gmail.com" data-devis-ld data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué pour fixer la date." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+        <form class="form" name="devis-longue-distance" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-formsubmit="https://formsubmit.co/ajax/idris.laoucherq1999@gmail.com" data-devis-ld data-sent="Votre demande est envoyée. Votre pré-devis estimatif part à votre adresse e-mail, et nous vous rappelons pour en parler et fixer la date." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          <input type="hidden" name="form-name" value="devis-longue-distance">
           <input type="hidden" name="_subject" value="Demande de prix longue distance">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://sos-depannage-paris-24h.netlify.app/merci/">
-          <p class="hp" hidden><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+          <p class="hp" hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label><label>Ne pas remplir non plus <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+          <input type="hidden" name="_autoresponse" value="">
           <input type="hidden" name="trajet"><input type="hidden" name="distance_km"><input type="hidden" name="prix_indicatif">
           <div class="form__grid">
             <div class="field"><label for="ld-depart">Ville de départ</label>
@@ -185,11 +186,17 @@
               <p class="field__error" id="ld-tel-err" hidden>Écrivez un numéro où vous rappeler.</p></div>
             <div class="field"><label for="ld-date">Date souhaitée (facultatif)</label>
               <input id="ld-date" name="date_souhaitee" type="date"></div>
-            <div class="field"><label for="ld-email">E-mail (facultatif)</label>
-              <input id="ld-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="ld-email-err">
-              <p class="field__error" id="ld-email-err" hidden>Écrivez une adresse e-mail avec un @.</p></div>
+            <div class="field"><label for="ld-email">E-mail, pour recevoir le pré-devis</label>
+              <input id="ld-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ld-email-err">
+              <p class="field__error" id="ld-email-err" hidden>Écrivez votre adresse e-mail, avec un @ : le pré-devis y est envoyé.</p></div>
           </div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Envoyer ma demande de prix</button></div>
+          <div class="ld-recap" data-ld-card data-state="wait">
+            <p class="ld-recap__label">Votre pré-devis estimatif</p>
+            <p class="ld-recap__value" data-ld-price>Choisissez les deux villes</p>
+            <p class="ld-recap__line" data-ld-line>2 € par kilomètre de route</p>
+            <p class="ld-recap__note">Ce prix est une estimation. Il sera rediscuté et confirmé avec vous au téléphone, selon le véhicule, l’accès et la date.</p>
+          </div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Envoyer et recevoir mon pré-devis</button></div>
           <p class="form__status" role="status" data-form-status></p>
           <p class="t-small muted">Vos données servent seulement à traiter votre demande (<a href="/confidentialite/">confidentialité</a>).</p>
         </form>
@@ -197,7 +204,7 @@
       </div>
     </div>
   </section>
-  <script type="module" src="/assets/devis-ld.js"></script>
+  <script type="module" src="/assets/devis-ld.js"></script><script type="module" src="/assets/formsubmit.js"></script>
 
   <section class="section" id="etapes" aria-labelledby="etapes-h">
     <div class="wrap grid grid--top">

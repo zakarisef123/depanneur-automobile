@@ -1,6 +1,6 @@
 // Contenu de chaque page du site. Une entrée = une URL.
 import { SITE } from './config.mjs';
-import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE, brandsBand, FORM_ACTION, FORM_AJAX, formHidden } from './lib.mjs';
+import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE, brandsBand, formAttrs, formHidden, FORM_SCRIPT } from './lib.mjs';
 import { VILLES, DEPS, villesDe, villeHref, aVille, deVille, courtNom, voisines, zoneMap } from './villes.mjs';
 
 const H = SITE.hours; // « 24 h/24, 7 j/7 » : hypothèse à confirmer, marquée data-assumed à l'affichage
@@ -366,19 +366,20 @@ const devisLd = () => `
       <div class="span-5 stack-6">
         <div class="section-head">
           <h2 id="devis-h">Votre prix pour un trajet entre deux villes</h2>
-          <p>Écrivez la ville de départ et celle d\u2019arrivée : le prix se calcule aussitôt, à 2 € par kilomètre de route. Envoyez la demande, nous vous rappelons pour fixer la date.</p>
+          <p>Écrivez la ville de départ et celle d\u2019arrivée : le prix se calcule aussitôt, à 2 € par kilomètre de route. Envoyez la demande : vous recevez un pré-devis par e-mail, puis nous vous rappelons pour fixer la date.</p>
         </div>
         <div class="ld-price" data-ld-card data-state="wait">
           <p class="ld-price__label">Votre prix de départ</p>
           <p class="ld-price__value" data-ld-price aria-live="polite">Choisissez les deux villes</p>
           <p class="ld-price__line" data-ld-line>Le prix de départ s\u2019affiche ici : 2 € par kilomètre de route.</p>
         </div>
-        <p class="t-small muted">Calculé sur la distance par la route entre les deux villes. Le prix final dépend du véhicule et de la date : il vous est annoncé avant le départ et ne change plus.</p>
+        <p class="t-small muted ld-note">Une estimation, calculée sur la distance par la route entre les deux villes. Le prix est rediscuté et confirmé avec vous au téléphone, selon le véhicule et la date ; une fois confirmé, il ne change plus.</p>
       </div>
       <div class="span-6 start-7">
         <div class="hero__form">
-        <form class="form" name="devis-longue-distance" method="POST" action="${FORM_ACTION}" data-endpoint="${FORM_AJAX}" data-devis-ld data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué pour fixer la date." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
-          ${formHidden('Demande de prix longue distance')}
+        <form class="form" ${formAttrs('devis-longue-distance')} data-devis-ld data-sent="Votre demande est envoyée. Votre pré-devis estimatif part à votre adresse e-mail, et nous vous rappelons pour en parler et fixer la date." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          ${formHidden('devis-longue-distance', 'Demande de prix longue distance')}
+          <input type="hidden" name="_autoresponse" value="">
           <input type="hidden" name="trajet"><input type="hidden" name="distance_km"><input type="hidden" name="prix_indicatif">
           <div class="form__grid">
             <div class="field"><label for="ld-depart">Ville de départ</label>
@@ -409,11 +410,17 @@ const devisLd = () => `
               <p class="field__error" id="ld-tel-err" hidden>Écrivez un numéro où vous rappeler.</p></div>
             <div class="field"><label for="ld-date">Date souhaitée (facultatif)</label>
               <input id="ld-date" name="date_souhaitee" type="date"></div>
-            <div class="field"><label for="ld-email">E-mail (facultatif)</label>
-              <input id="ld-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="ld-email-err">
-              <p class="field__error" id="ld-email-err" hidden>Écrivez une adresse e-mail avec un @.</p></div>
+            <div class="field"><label for="ld-email">E-mail, pour recevoir le pré-devis</label>
+              <input id="ld-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ld-email-err">
+              <p class="field__error" id="ld-email-err" hidden>Écrivez votre adresse e-mail, avec un @ : le pré-devis y est envoyé.</p></div>
           </div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Envoyer ma demande de prix</button></div>
+          <div class="ld-recap" data-ld-card data-state="wait">
+            <p class="ld-recap__label">Votre pré-devis estimatif</p>
+            <p class="ld-recap__value" data-ld-price>Choisissez les deux villes</p>
+            <p class="ld-recap__line" data-ld-line>2 € par kilomètre de route</p>
+            <p class="ld-recap__note">Ce prix est une estimation. Il sera rediscuté et confirmé avec vous au téléphone, selon le véhicule, l\u2019accès et la date.</p>
+          </div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Envoyer et recevoir mon pré-devis</button></div>
           <p class="form__status" role="status" data-form-status></p>
           <p class="t-small muted">Vos données servent seulement à traiter votre demande (<a href="/confidentialite/">confidentialité</a>).</p>
         </form>
@@ -421,7 +428,7 @@ const devisLd = () => `
       </div>
     </div>
   </section>
-  <script type="module" src="/assets/devis-ld.js"></script>`;
+  <script type="module" src="/assets/devis-ld.js"></script>${FORM_SCRIPT}`;
 
 const QLD = [
   ['Combien coûte un remorquage longue distance ?', 'À partir de 2 € par kilomètre de route entre la ville de départ et celle d\u2019arrivée : Lille → Paris, 223 km, à partir de 446 €. Le formulaire de cette page calcule le prix de départ de votre trajet ; le prix final, selon le véhicule et la date, vous est annoncé avant le départ et ne change pas.'],
@@ -817,8 +824,8 @@ PAGES.push({
           <p>Six informations, et nous vous rappelons au numéro indiqué avec le prix et l\u2019heure d\u2019arrivée. Vous pouvez aussi nous envoyer votre position sur WhatsApp.</p>
         </div>
         <div class="hero__form">
-        <form class="form" name="demande-depannage" method="POST" action="${FORM_ACTION}" data-endpoint="${FORM_AJAX}" data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
-          ${formHidden('Demande de dépannage ou de devis')}
+        <form class="form" ${formAttrs('demande-depannage')} data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          ${formHidden('demande-depannage', 'Demande de dépannage ou de devis')}
           <div class="form__grid">
             <div class="field"><label for="f-nom">Nom</label>
               <input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="f-nom-err">
@@ -854,7 +861,7 @@ PAGES.push({
         ${img('plateau-iveco', { pos: '40% 55%', sizes: '(max-width: 1023px) 100vw, 40vw' })}
       </div>
     </div>
-  </section>`,
+  </section>${FORM_SCRIPT}`,
 });
 
 // ===== Merci
@@ -917,7 +924,7 @@ PAGES.push({
   ${legal('donnees', 'Données collectées', '<p>Avec le formulaire de demande : votre nom, votre téléphone, votre e-mail, le lieu de la panne, le véhicule et le service demandé. Avec le formulaire longue distance : les villes de départ et d\u2019arrivée, la distance et le prix calculés, le véhicule, s\u2019il roule, la date souhaitée, votre nom, votre téléphone et, si vous le donnez, votre e-mail. Rien d\u2019autre n\u2019est collecté par les formulaires.</p>')}
   ${legal('finalite', 'Pourquoi', '<p>Uniquement pour vous rappeler, vous donner un prix et organiser l\u2019intervention. Les données ne sont ni vendues ni cédées.</p>')}
   ${legal('duree', 'Combien de temps', '<p>Les demandes sans suite sont supprimées au bout de 12 mois. Les factures sont conservées 10 ans, comme l\u2019exige la loi.</p>')}
-  ${legal('hebergement', 'Où', '<p>Le site est hébergé par Netlify, Inc. Les demandes envoyées par les formulaires nous parviennent par e-mail grâce au service FormSubmit (formsubmit.co). Pour proposer les villes et calculer la distance, le formulaire longue distance interroge le service des communes de l\u2019État (geo.api.gouv.fr) et le service d\u2019itinéraire de l\u2019IGN (Géoplateforme) : seuls les noms des villes leur sont envoyés.</p>')}
+  ${legal('hebergement', 'Où', '<p>Le site est hébergé par Netlify, Inc. Les demandes envoyées par les formulaires sont conservées par Netlify et nous parviennent par e-mail grâce au service FormSubmit (formsubmit.co). Si vous demandez un prix longue distance, FormSubmit vous envoie aussi, à l\u2019adresse e-mail indiquée, votre pré-devis estimatif. Pour proposer les villes et calculer la distance, le formulaire longue distance interroge le service des communes de l\u2019État (geo.api.gouv.fr) et le service d\u2019itinéraire de l\u2019IGN (Géoplateforme) : seuls les noms des villes leur sont envoyés.</p>')}
   ${legal('droits', 'Vos droits', `<p>Vous pouvez demander l\u2019accès à vos données, leur correction ou leur suppression par le <a class="link" href="/contact/">formulaire de demande</a>, sur WhatsApp ou au ${SITE.phone}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>`)}
   ${legal('cookies', 'Cookies', '<p>Le site ne dépose pas de cookie publicitaire ni de mesure d\u2019audience. Les polices de caractères sont chargées depuis Google Fonts.</p>')}`,
 });

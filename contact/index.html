@@ -134,12 +134,12 @@
           <p>Six informations, et nous vous rappelons au numéro indiqué avec le prix et l’heure d’arrivée. Vous pouvez aussi nous envoyer votre position sur WhatsApp.</p>
         </div>
         <div class="hero__form">
-        <form class="form" name="demande-depannage" method="POST" action="https://formsubmit.co/idris.laoucherq1999@gmail.com" data-endpoint="https://formsubmit.co/ajax/idris.laoucherq1999@gmail.com" data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+        <form class="form" name="demande-depannage" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-formsubmit="https://formsubmit.co/ajax/idris.laoucherq1999@gmail.com" data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          <input type="hidden" name="form-name" value="demande-depannage">
           <input type="hidden" name="_subject" value="Demande de dépannage ou de devis">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://sos-depannage-paris-24h.netlify.app/merci/">
-          <p class="hp" hidden><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+          <p class="hp" hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label><label>Ne pas remplir non plus <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
           <div class="form__grid">
             <div class="field"><label for="f-nom">Nom</label>
               <input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="f-nom-err">
@@ -175,7 +175,7 @@
         <img class="frame__img" src="/assets/img/plateau-iveco-1280.webp" srcset="/assets/img/plateau-iveco-500.webp 500w, /assets/img/plateau-iveco-960.webp 960w, /assets/img/plateau-iveco-1280.webp 1280w" sizes="(max-width: 1023px) 100vw, 40vw" width="1280" height="853" alt="Une dépanneuse à plateau gris, rampe abaissée, prête à charger une voiture" loading="lazy" decoding="async" style="--ly-pos: 40% 55%; object-position: 40% 55%" data-source="stand-in" data-subject="plateau-iveco">
       </div>
     </div>
-  </section>
+  </section><script type="module" src="/assets/formsubmit.js"></script>
 </main>
 
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
