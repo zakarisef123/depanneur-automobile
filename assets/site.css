@@ -377,3 +377,69 @@ main > section.section.brands-strip.brands-strip { height: auto; min-height: 0; 
 @media (max-width: 639px) { .footer__col a { transition-property: transform, background-size; } }
 .brand--text span { font: 700 17px/1.15 var(--font-display, var(--font-text)); letter-spacing: .02em; text-transform: uppercase; color: var(--p-ink); text-align: center; }
 .brands-strip .brands ~ .brands { margin-top: var(--s-7); }
+/* ---------------------------------------------------------------- services: the two towing services side by side, the battery as a slim card below */
+.bento--duo { grid-template-rows: minmax(0, 1fr) auto; }
+.bento--duo .bento__card--main { grid-column: 1 / span 6; grid-row: 1; }
+.bento--duo .bento__card--far { grid-column: 7 / span 6; grid-row: 1; border-color: transparent; background: var(--bg); color: var(--ink); }
+.bento--duo .bento__card--main .tile__media, .bento--duo .bento__card--far .tile__media { flex: 1 1 0; min-height: 150px; }
+.bento--duo .bento__card--main .tile__head h3, .bento--duo .bento__card--far .tile__head h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.bento--duo .bento__body { gap: var(--s-3); padding: var(--s-5) var(--s-6) var(--s-6); }
+.bento--duo .bento__card--far .bento__tag { background: var(--p-accent); color: var(--p-ink); }
+.bento--duo .bento__route { margin-top: 0; }
+.bento__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; list-style: none; }
+.bento__facts li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
+.bento__facts li::before { content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--p-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23121212' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.bento--duo .bento__card--bat { grid-column: 1 / -1; grid-row: 2; flex-direction: row; align-items: stretch; }
+.bento--duo .bento__card--bat .tile__media { flex: 0 0 22%; min-height: 0; aspect-ratio: auto; }
+.bento--duo .bento__card--bat .bento__body { flex: 1; align-content: center; padding: var(--s-4) var(--s-6); gap: var(--s-1); }
+.bento--duo .bento__card--bat .tile__head h3 { display: flex; align-items: center; gap: var(--s-3); font-size: clamp(19px, 1.5vw, 22px); }
+.bento--duo .bento__card--bat .bento__tag { font-family: var(--font-text); letter-spacing: .01em; }
+@media (max-width: 1023px) {
+  .bento--duo { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .bento--duo .bento__card--main { grid-column: 1; grid-row: 1; }
+  .bento--duo .bento__card--far { grid-column: 2; grid-row: 1; }
+  .bento--duo .bento__card--main .tile__media, .bento--duo .bento__card--far .tile__media { flex: 0 0 auto; aspect-ratio: 16 / 10; }
+  .bento--duo .bento__card--bat { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 639px) {
+  .bento--duo { display: flex; flex-direction: column; }
+  .bento--duo .bento__card--bat { flex-direction: column; }
+  .bento--duo .bento__card--bat .tile__media { flex: 0 0 auto; aspect-ratio: 16 / 9; }
+  .bento--duo .bento__body, .bento--duo .bento__card--bat .bento__body { padding: var(--s-4) var(--s-5) var(--s-5); }
+}
+@media (min-width: 1024px) {
+  .section-head--split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; max-width: none; }
+  .section-head--split > h2 { grid-column: 1 / span 6; }
+  .section-head--split > p { grid-column: 7 / span 6; margin: 0; max-width: 56ch; }
+  .bento--duo .bento__card--bat { max-height: 116px; }
+  .bento--duo .bento__card--bat .bento__body > p { max-width: none; }
+}
+@media (min-width: 1024px) {
+  .bento--duo { margin-top: var(--s-5); }
+  .bento--duo .bento__card--main .tile__media, .bento--duo .bento__card--far .tile__media { min-height: 112px; }
+  .bento--duo .bento__card--main .bento__body, .bento--duo .bento__card--far .bento__body { gap: var(--s-2); padding: var(--s-4) var(--s-6) var(--s-5); }
+  .bento--duo .bento__card--main .tile__head h3, .bento--duo .bento__card--far .tile__head h3 { font-size: clamp(24px, 2vw, 30px); }
+  .bento__facts { column-gap: var(--s-4); }
+}
+/* ---------------------------------------------------------------- interactive zone map (Paris and the petite couronne) */
+.lmap { position: relative; display: grid; gap: var(--s-4); }
+.lmap__map { height: clamp(380px, calc(100svh - 260px), 620px); border-radius: var(--r-lg, 20px); overflow: hidden; background: #f2efe9; border: 1px solid rgb(0 0 0 / .08); z-index: 0; }
+.lmap.is-off .lmap__map::after { content: "La carte n\2019 a pas pu se charger : la liste des villes est sur la page Zones d\2019 intervention."; display: grid; place-items: center; height: 100%; padding: var(--s-5); text-align: center; color: var(--muted); }
+.lmap__map .leaflet-control-zoom a { width: 40px; height: 40px; line-height: 40px; font-size: 20px; color: var(--p-ink); }
+.lmap__map .leaflet-control-attribution { font-size: 11px; }
+.lmap__map .leaflet-tile-pane { filter: saturate(.55) brightness(1.04); }
+.lmap__map .leaflet-interactive:focus { outline: none; }
+.lmap__num { display: grid; place-items: center; font: 700 13px/1 var(--font-text); color: #141414; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; pointer-events: none; }
+.lmap__tip { font: 600 14px/1.2 var(--font-text); color: #fff; background: #141414; border: 0; border-radius: 8px; padding: 6px 10px; box-shadow: 0 8px 20px -10px rgb(0 0 0 / .6); }
+.lmap__tip::before { border-top-color: #141414; }
+.lmap__info { position: absolute; top: var(--s-3); right: var(--s-3); z-index: 500; display: grid; gap: 2px; margin: 0; padding: var(--s-3) var(--s-4); border-radius: var(--r-md, 14px); background: var(--p-ink); color: #fff; box-shadow: 0 12px 30px -18px rgb(0 0 0 / .5); pointer-events: none; }
+.lmap__name { font-weight: 600; font-size: 17px; }
+.lmap__hint { font-size: 13px; color: rgb(255 255 255 / .7); }
+.lmap.is-on .lmap__name { color: var(--p-accent); }
+.lmap__legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.lmap__k { display: inline-flex; align-items: center; gap: 8px; }
+.lmap__k::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgb(0 0 0 / .35); }
+.lmap__k--75::before { background: rgb(245 184 0 / .6); } .lmap__k--92::before { background: rgb(224 161 0 / .4); } .lmap__k--93::before { background: rgb(184 134 11 / .4); } .lmap__k--94::before { background: rgb(217 138 0 / .4); }
+@media (max-width: 639px) { .lmap__map { height: 420px; } .lmap__info { position: static; order: -1; } }
+/* phone: the battery card without its photo, so the services fit their two screens */
+@media (max-width: 639px) { .bento--duo .bento__card--bat .tile__media { display: none; } }

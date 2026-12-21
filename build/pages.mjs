@@ -1,7 +1,7 @@
 // Contenu de chaque page du site. Une entrée = une URL.
 import { SITE } from './config.mjs';
 import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE, brandsBand } from './lib.mjs';
-import { VILLES, DEPS, villesDe, villeHref, aVille, deVille, courtNom, voisines } from './villes.mjs';
+import { VILLES, DEPS, villesDe, villeHref, aVille, deVille, courtNom, voisines, zoneMap } from './villes.mjs';
 
 const H = SITE.hours; // « 24 h/24, 7 j/7 » : hypothèse à confirmer, marquée data-assumed à l'affichage
 const assumedHours = `<span data-assumed>${H}</span>`;
@@ -110,33 +110,34 @@ const brandsSection = (id, kind = 'batteries') => `
 const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['client-batterie', '50% 50%'], brands = false }) => `
   <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head section-head--split">
         <h2 id="services-h">${h2}</h2>
         <p>${lead}</p>
       </div>
-      <div class="bento">
+      <div class="bento bento--duo">
         <a class="tile bento__card bento__card--main" href="/remorquage/">
-          <div class="tile__media">${img(rem[0], { cls: '', pos: rem[1], sizes: '(max-width: 639px) 160vw, (max-width: 1023px) 100vw, 60vw' })}</div>
+          <div class="tile__media">${img(rem[0], { cls: '', pos: rem[1], sizes: '(max-width: 1023px) 100vw, 50vw' })}</div>
           <div class="bento__body">
             <p class="bento__tag">Paris, 92, 93 et 94</p>
-            <div class="tile__head"><h3>Remorquage sur plateau</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
-            <p>La voiture est chargée roues levées, puis déposée au garage de votre choix ou chez vous.</p>
+            <div class="tile__head"><h3>Remorquage à Paris</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
+            <p>Panne, accident ou voiture qui ne démarre plus : elle est chargée roues levées, puis déposée au garage de votre choix ou chez vous.</p>
+            <ul class="bento__facts"><li>Sur plateau, roues levées</li><li>Prix annoncé avant le départ</li><li>Toutes marques</li></ul>
           </div>
         </a>
-        <a class="tile bento__card bento__card--side" href="/batterie/">
-          <div class="tile__media">${img(bat[0], { cls: '', pos: bat[1], sizes: '(max-width: 1023px) 100vw, 25vw' })}</div>
-          <div class="bento__body">
-            <p class="bento__tag">Sur place</p>
-            <div class="tile__head"><h3>Dépannage batterie</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
-            <p>Démarrage au booster. Si la batterie ne tient plus la charge, nous la remplaçons.</p>
-          </div>
-        </a>
-        <a class="tile bento__card bento__card--dark ground-inverse" href="/remorquage-longue-distance/">
-          ${img('autoroute-a1', { cls: 'bento__bg', sizes: '(max-width: 1023px) 100vw, 45vw', pos: '50% 40%', alt: '' })}
+        <a class="tile bento__card bento__card--far ground-inverse" href="/remorquage-longue-distance/">
+          <div class="tile__media">${img('autoroute-a1', { cls: '', pos: '50% 45%', sizes: '(max-width: 1023px) 100vw, 50vw' })}</div>
           <div class="bento__body">
             <p class="bento__tag">Toute la France</p>
             <div class="tile__head"><h3>Remorquage longue distance</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
-            <ul class="bento__route">${TRAJETS.slice(0, 3).map(([a, b]) => `<li><span>${a}</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>${b}</span><span class="bento__km">${ROUTE_KM[`${a}-${b}`]} km</span></li>`).join('')}</ul>
+            <p>Votre voiture ramenée d\u2019une ville à l\u2019autre sur notre plateau, sans rouler.</p>
+            <ul class="bento__route">${TRAJETS.slice(0, 2).map(([a, b]) => `<li><span>${a}</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>${b}</span><span class="bento__km">${ROUTE_KM[`${a}-${b}`]} km</span></li>`).join('')}</ul>
+          </div>
+        </a>
+        <a class="tile bento__card bento__card--bat" href="/batterie/">
+          <div class="tile__media">${img(bat[0], { cls: '', pos: bat[1], sizes: '(max-width: 639px) 100vw, 20vw' })}</div>
+          <div class="bento__body">
+            <div class="tile__head"><h3>Dépannage batterie <span class="bento__tag">Sur place</span></h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
+            <p>Démarrage au booster. Si la batterie ne tient plus la charge, nous en posons une neuve.</p>
           </div>
         </a>
       </div>
@@ -196,7 +197,7 @@ PAGES.push({
     </div>
   </section>
 
-${servicesTiles({ brands: true, h2: 'Remorquage, batterie et longue distance', lead: 'Un seul numéro pour les trois, de jour comme de nuit, et toutes les marques de voitures et d\u2019utilitaires : dans Paris et la petite couronne, ou d\u2019une ville à l\u2019autre partout en France.' })}
+${servicesTiles({ brands: true, h2: 'Remorquage à Paris et partout en France', lead: 'Un seul numéro, de jour comme de nuit, pour toutes les marques de voitures et d\u2019utilitaires : dans Paris et la petite couronne, ou d\u2019une ville à l\u2019autre. Et si c\u2019est la batterie, on la relance sur place.' })}
 
   <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
     <div class="wrap mo-pc__grid">
@@ -318,6 +319,19 @@ PAGES.push({
       </div>
     </div>
   </section>${brandsSection('marques', 'cars')}
+
+  <section class="section" id="zone" aria-labelledby="zone-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 stack-6">
+        <div class="section-head">
+          <h2 id="zone-h">Où vient la dépanneuse</h2>
+          <p>Dans les 20 arrondissements de Paris et les ${VILLES.filter((v) => v.dep !== '75').length} villes des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne. Touchez votre ville sur la carte pour ouvrir sa page.</p>
+        </div>
+        <p><a class="link" href="/zones-intervention/">Voir la liste de toutes les villes</a></p>
+      </div>
+      <div class="span-7 start-6">${zoneMap()}</div>
+    </div>
+  </section>
 
   <section class="section" id="etapes" aria-labelledby="etapes-h">
     <div class="wrap grid grid--top">
@@ -636,8 +650,21 @@ PAGES.push({
     h1: 'Dépannage à Paris et en petite couronne',
     lead: `Les 20 arrondissements, le boulevard périphérique et les ${communes('92').length + communes('93').length + communes('94').length} communes des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne.`,
     photo: 'periph-paris', pos: '50% 60%',
-    secondary: ['#paris', 'Choisir votre ville'],
+    secondary: ['#carte', 'Voir la carte des villes'],
   })}
+
+  <section class="section" id="carte" aria-labelledby="carte-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 stack-6">
+        <div class="section-head">
+          <h2 id="carte-h">La carte des villes desservies</h2>
+          <p>Paris en jaune, et autour les trois départements de la petite couronne. Passez sur une ville pour voir son nom, touchez-la pour ouvrir sa page.</p>
+        </div>
+        <p><a class="link" href="#paris">Choisir dans la liste</a></p>
+      </div>
+      <div class="span-7 start-6">${zoneMap({ id: 'carte-map' })}</div>
+    </div>
+  </section>
 
   <section class="section" id="paris" aria-labelledby="paris-h">
     <div class="wrap">
@@ -809,7 +836,8 @@ PAGES.push({
   ${legal('assurance-pro', 'Assurance professionnelle', '<p class="todo">À compléter : nom de l\u2019assureur et numéro du contrat de responsabilité civile professionnelle.</p>')}
   ${legal('mediation', 'Médiation de la consommation', '<p>En cas de litige, le client consommateur peut recourir gratuitement à un médiateur de la consommation.</p><p class="todo">À compléter : nom et coordonnées du médiateur.</p>')}
   ${legal('propriete', 'Propriété intellectuelle', `<p>Les textes et la mise en page du site appartiennent à ${SITE.name}. Les noms et logos des compagnies d\u2019assurance sont des marques de leurs propriétaires ; ils sont cités pour indiquer les contrats avec lesquels nos factures sont utilisées, sans partenariat. Les noms et logos des fabricants de batteries (Banner, Yuasa, Exide, Fulmen, Bosch, Varta) appartiennent à leurs propriétaires ; ils indiquent les marques que nous posons. Les noms et logos des constructeurs automobiles appartiennent à leurs propriétaires ; ils indiquent les marques que nous remorquons, sans partenariat. Logos des constructeurs : Simple Icons (CC0) et Wikimedia Commons (Mercedes-Benz, BYD, Lexus, Land Rover).</p>`)}
-  ${legal('credits-photos', 'Crédits des photographies', `<p>La dépanneuse de l\u2019accueil et la pose de batterie sont des photos fournies par l\u2019entreprise. Les autres viennent de Wikimedia Commons, utilisées selon leur licence.</p><ul class="legal__list">${CREDITS.map(([t, by, lic, licUrl, page, note]) => `<li><a class="link" href="${page}" rel="noopener">${t}</a>, par ${esc(by)}, licence <a class="link" href="${licUrl}" rel="noopener">${lic}</a>${note ? `, ${note}` : ''}.</li>`).join('')}</ul>`)}`,
+  ${legal('credits-photos', 'Crédits des photographies', `<p>La dépanneuse de l\u2019accueil et la pose de batterie sont des photos fournies par l\u2019entreprise. Les autres viennent de Wikimedia Commons, utilisées selon leur licence.</p><ul class="legal__list">${CREDITS.map(([t, by, lic, licUrl, page, note]) => `<li><a class="link" href="${page}" rel="noopener">${t}</a>, par ${esc(by)}, licence <a class="link" href="${licUrl}" rel="noopener">${lic}</a>${note ? `, ${note}` : ''}.</li>`).join('')}</ul>`)}
+  ${legal('credits-carte', 'Crédits de la carte', '<p>La carte des zones d\u2019intervention utilise <a class="link" href="https://leafletjs.com" rel="noopener">Leaflet</a> (licence BSD-2) et le fond de plan d\u2019<a class="link" href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, © les contributeurs d\u2019OpenStreetMap, données sous licence ODbL. Les contours des arrondissements et des communes viennent de geo.api.gouv.fr (Etalab, Licence Ouverte). Le fond de plan est chargé depuis les serveurs de la fondation OpenStreetMap quand la carte s\u2019affiche à l\u2019écran.</p>')}`,
 });
 
 PAGES.push({
