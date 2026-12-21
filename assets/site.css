@@ -330,3 +330,48 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
 .steps .rows__name { display: flex; align-items: center; gap: var(--s-3); }
 .steps .step-num { flex: none; background: var(--p-accent); border-color: transparent; color: var(--p-ink); font-weight: 600; }
 .steps p { padding-left: calc(32px + var(--s-3)); }
+/* battery brands band: white tiles that run slowly to the left, stop on hover, on focus and with the pause button; still under reduced motion */
+.brands { margin-top: var(--s-7); }
+.brands__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-4); }
+.brands__label { font-weight: 500; color: var(--ink); }
+.brands__pause { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--line-strong, var(--line)); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .12s, border-color .12s; }
+.brands__pause:hover { background: var(--surface); }
+.brands__pause svg { width: 16px; height: 16px; }
+.brands__pause .i-play, .brands.is-paused .brands__pause .i-pause { display: none; }
+.brands.is-paused .brands__pause .i-play { display: block; }
+.brands__viewport { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.brands__track { display: flex; flex: none; gap: var(--s-3); padding-right: var(--s-3); margin: 0; list-style: none; animation: brands-run 32s linear infinite; }
+.brand { display: grid; place-items: center; width: 200px; height: 88px; padding: 12px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md, 14px); }
+.brand img { max-width: 100%; max-height: 52px; width: auto; height: auto; object-fit: contain; }
+.brands:hover .brands__track, .brands:focus-within .brands__track, .brands.is-paused .brands__track { animation-play-state: paused; }
+@keyframes brands-run { to { transform: translateX(-100%); } }
+@media (max-width: 639px) { .brand { width: 150px; height: 72px; padding: 10px 14px; } .brand img { max-height: 42px; } }
+@media (prefers-reduced-motion: reduce) {
+  .brands__track { animation: none; flex-wrap: wrap; flex: 1; }
+  .brands__track--copy, .brands__pause { display: none; }
+  .brands__viewport { -webkit-mask-image: none; mask-image: none; }
+}
+html[data-motion="off"] .brands__track { animation: none; }
+/* the brands strip sits between two screens: as tall as its band, never stretched to a screen */
+main > section.brands-strip { height: auto; min-height: 0; padding-block: var(--s-6); }
+main > section.brands-strip > .wrap { height: auto; }
+.brands-strip .brands { margin-top: 0; }
+.brand--square img { max-height: 68px; }
+@media (max-width: 639px) { .brand--square img { max-height: 54px; } }
+/* phone: the strip keeps its own height there too (the phone rule gives every section a screen) */
+main > section.section.brands-strip.brands-strip { height: auto; min-height: 0; }
+/* car makes: two lanes running in opposite directions, the mark over its name */
+.brands--cars .brands__viewport + .brands__viewport { margin-top: var(--s-3); }
+.brands__viewport--rev .brands__track { animation-direction: reverse; }
+.brands--cars .brands__track { animation-duration: 90s; }
+.brands--cars .brand { width: 150px; height: 104px; padding: 12px 14px 10px; gap: 8px; grid-template-rows: 1fr auto; }
+.brands--cars .brand img { max-height: 46px; }
+.brands--cars .brand:not(.brand--named) img { max-height: 40px; align-self: center; }
+.brand--named span { font-size: 13px; line-height: 1.2; color: var(--p-ink); font-weight: 500; text-align: center; white-space: nowrap; }
+.brand--named img { align-self: end; }
+@media (max-width: 639px) {
+  .brands--cars .brand { width: 120px; height: 92px; padding: 10px; }
+  .brands--cars .brand img { max-height: 38px; }
+  .brands--cars .brand:not(.brand--named) img { max-height: 30px; }
+}
+@media (max-width: 639px) { .footer__col a { transition-property: transform, background-size; } }

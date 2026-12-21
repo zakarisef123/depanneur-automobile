@@ -132,7 +132,7 @@ function footer({ logos = false } = {}) {
         <div class="span-2 footer__col"><h3>Légal</h3><ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; ${SITE.year} ${SITE.name}${logos ? ' &nbsp; Les noms et logos des assureurs sont des marques de leurs propriétaires.' : ''}</span>
+        <span>&copy; ${SITE.year} ${SITE.name}${logos ? ' &nbsp; Les noms et logos des assureurs, des fabricants de batteries et des constructeurs automobiles sont des marques de leurs propriétaires.' : ''}</span>
         <div class="socials"></div>
         <a class="credits" href="/mentions-legales/#credits-photos">Photographies via Wikimedia Commons</a>
       </div>

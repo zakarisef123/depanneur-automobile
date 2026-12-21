@@ -1,6 +1,6 @@
 // Contenu de chaque page du site. Une entrée = une URL.
 import { SITE } from './config.mjs';
-import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE } from './lib.mjs';
+import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE, brandsBand } from './lib.mjs';
 import { VILLES, DEPS, villesDe, villeHref, aVille, deVille, courtNom, voisines } from './villes.mjs';
 
 const H = SITE.hours; // « 24 h/24, 7 j/7 » : hypothèse à confirmer, marquée data-assumed à l'affichage
@@ -98,7 +98,13 @@ const HERO_CHECKS = `<p class="hero__proof"><span>Prix annoncé avant le départ
 const ctaRow = (wa = 'Envoyer ma position sur WhatsApp') => `<div class="btn-row cta-row">${callBtn()}${waLink(wa)}</div>`;
 
 // the two services as two large picture tiles (the whole tile is the link)
-const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['client-batterie', '50% 50%'] }) => `
+// the battery brands as a narrow strip of its own between two sections
+const brandsSection = (id, kind = 'batteries') => `
+  <section class="section brands-strip" id="${id}" aria-label="${kind === 'cars' ? 'Marques de voitures remorquées' : 'Marques de batteries posées'}">
+    <div class="wrap">${brandsBand(kind === 'cars' ? { kind, label: 'Toutes les marques de voitures et d\u2019utilitaires, sur le plateau' } : { label: 'Les marques de batteries que nous posons' })}</div>
+  </section>`;
+
+const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['client-batterie', '50% 50%'], brands = false }) => `
   <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
@@ -132,7 +138,7 @@ const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['c
         </a>
       </div>
     </div>
-  </section>`;
+  </section>${brands ? brandsSection('marques') : ''}`;
 
 // the trust band docked at the foot of the home hero (desktop and tablet): four promises, each with its small yellow sign
 const SIGN = {
@@ -187,7 +193,7 @@ PAGES.push({
     </div>
   </section>
 
-${servicesTiles({ h2: 'Remorquage, batterie et longue distance', lead: 'Un seul numéro pour les trois, de jour comme de nuit : dans Paris et la petite couronne, ou d\u2019une ville à l\u2019autre partout en France.' })}
+${servicesTiles({ brands: true, h2: 'Remorquage, batterie et longue distance', lead: 'Un seul numéro pour les trois, de jour comme de nuit : dans Paris et la petite couronne, ou d\u2019une ville à l\u2019autre partout en France.' })}
 
   <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
     <div class="wrap mo-pc__grid">
@@ -308,7 +314,7 @@ PAGES.push({
         ${img('plateau-iveco', { pos: '40% 55%' })}
       </div>
     </div>
-  </section>
+  </section>${brandsSection('marques', 'cars')}
 
   <section class="section" id="etapes" aria-labelledby="etapes-h">
     <div class="wrap grid grid--top">
@@ -345,6 +351,7 @@ PAGES.push({
   priority: '0.9',
   title: `Remorquage longue distance partout en France | ${SITE.name}`,
   description: 'Rapatriement et transport de voiture sur plateau dans toute la France : Lille → Paris, Paris → Lyon, Marseille → Paris… Prix annoncé avant le départ, livraison à l\u2019adresse de votre choix.',
+  logos: true,
   moments: ['word-highlight'],
   ld: [
     { '@context': 'https://schema.org', '@type': 'Service', name: 'Remorquage longue distance', serviceType: 'Transport et rapatriement de véhicule sur plateau', areaServed: { '@type': 'Country', name: 'France' },
@@ -376,7 +383,7 @@ PAGES.push({
         ${img('client-plateau', { pos: '45% 60%' })}
       </div>
     </div>
-  </section>
+  </section>${brandsSection('marques', 'cars')}
 
   <section class="section" id="trajets" aria-labelledby="trajets-h">
     <div class="wrap grid grid--top">
@@ -487,7 +494,7 @@ PAGES.push({
         ${img('plateau-iveco', { pos: '40% 55%' })}
       </div>
     </div>
-  </section>
+  </section>${brandsSection('marques')}
 ${insurersShort('assurance')}
 ${faqSection('questions', ['batterie', 'prix', 'zero', 'delai', 'paiement'])}`,
 });
@@ -798,7 +805,7 @@ PAGES.push({
   ${legal('hebergeur', 'Hébergeur', '<p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis. Site : netlify.com.</p>')}
   ${legal('assurance-pro', 'Assurance professionnelle', '<p class="todo">À compléter : nom de l\u2019assureur et numéro du contrat de responsabilité civile professionnelle.</p>')}
   ${legal('mediation', 'Médiation de la consommation', '<p>En cas de litige, le client consommateur peut recourir gratuitement à un médiateur de la consommation.</p><p class="todo">À compléter : nom et coordonnées du médiateur.</p>')}
-  ${legal('propriete', 'Propriété intellectuelle', `<p>Les textes et la mise en page du site appartiennent à ${SITE.name}. Les noms et logos des compagnies d\u2019assurance sont des marques de leurs propriétaires ; ils sont cités pour indiquer les contrats avec lesquels nos factures sont utilisées, sans partenariat.</p>`)}
+  ${legal('propriete', 'Propriété intellectuelle', `<p>Les textes et la mise en page du site appartiennent à ${SITE.name}. Les noms et logos des compagnies d\u2019assurance sont des marques de leurs propriétaires ; ils sont cités pour indiquer les contrats avec lesquels nos factures sont utilisées, sans partenariat. Les noms et logos des fabricants de batteries (Banner, Yuasa, Exide, Fulmen, Bosch, Varta) appartiennent à leurs propriétaires ; ils indiquent les marques que nous posons. Les noms et logos des constructeurs automobiles appartiennent à leurs propriétaires ; ils indiquent les marques que nous remorquons, sans partenariat. Logos des constructeurs : Simple Icons (CC0) et Wikimedia Commons.</p>`)}
   ${legal('credits-photos', 'Crédits des photographies', `<p>La dépanneuse de l\u2019accueil et la pose de batterie sont des photos fournies par l\u2019entreprise. Les autres viennent de Wikimedia Commons, utilisées selon leur licence.</p><ul class="legal__list">${CREDITS.map(([t, by, lic, licUrl, page, note]) => `<li><a class="link" href="${page}" rel="noopener">${t}</a>, par ${esc(by)}, licence <a class="link" href="${licUrl}" rel="noopener">${lic}</a>${note ? `, ${note}` : ''}.</li>`).join('')}</ul>`)}`,
 });
 

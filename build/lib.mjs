@@ -72,3 +72,25 @@ export const faqLd = (items) => ({
   mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })),
 });
 
+
+// brand bands: slow rows of logos that pause on hover, on focus and with their button; still under reduced motion
+const BATTERIES = [['banner', 'Banner', 112, 112], ['yuasa', 'Yuasa', 420, 95], ['exide', 'Exide', 420, 91], ['fulmen', 'Fulmen', 203, 112], ['bosch', 'Bosch', 158, 112], ['varta', 'Varta', 420, 109]].map(([f, a, w, h]) => ({ src: `/assets/batteries/${f}.png`, alt: a, w, h }));
+// car makes towed (logos: Simple Icons, CC0; Mercedes-Benz, BYD and Lexus from Wikimedia Commons), the most seen in France first
+const CARS = [["renault", "Renault", 112, 112, true], ["peugeot", "Peugeot", 112, 112, true], ["citroen", "Citroën", 112, 112, true], ["dacia", "Dacia", 112, 112, true], ["volkswagen", "Volkswagen", 112, 112, true], ["toyota", "Toyota", 112, 112, true], ["ford", "Ford", 112, 112, true], ["opel", "Opel", 112, 112, true], ["fiat", "Fiat", 112, 112, true], ["nissan", "Nissan", 112, 112, true], ["kia", "Kia", 112, 112, true], ["hyundai", "Hyundai", 112, 112, true], ["bmw", "BMW", 112, 112, true], ["mercedes", "Mercedes-Benz", 442, 112, false], ["audi", "Audi", 112, 112, true], ["skoda", "Škoda", 112, 112, true], ["seat", "SEAT", 112, 112, true], ["tesla", "Tesla", 112, 112, true], ["volvo", "Volvo", 112, 112, true], ["mini", "Mini", 112, 112, true], ["dsautomobiles", "DS", 112, 112, true], ["mg", "MG", 112, 112, true], ["byd", "BYD", 448, 112, false], ["mazda", "Mazda", 112, 112, true], ["honda", "Honda", 112, 112, true], ["suzuki", "Suzuki", 112, 112, true], ["mitsubishi", "Mitsubishi", 112, 112, true], ["jeep", "Jeep", 112, 112, true], ["porsche", "Porsche", 112, 112, true], ["lexus", "Lexus", 152, 112, true], ["smart", "smart", 112, 112, true], ["subaru", "Subaru", 112, 112, true], ["polestar", "Polestar", 112, 112, true], ["chevrolet", "Chevrolet", 112, 112, true], ["iveco", "Iveco", 112, 112, true], ["ferrari", "Ferrari", 112, 112, true], ["lamborghini", "Lamborghini", 112, 112, true], ["maserati", "Maserati", 112, 112, true], ["bentley", "Bentley", 112, 112, true], ["rollsroyce", "Rolls-Royce", 112, 112, true], ["astonmartin", "Aston Martin", 112, 112, true], ["mclaren", "McLaren", 112, 112, true], ["bugatti", "Bugatti", 112, 112, true], ["cadillac", "Cadillac", 112, 112, true], ["chrysler", "Chrysler", 112, 112, true], ["infiniti", "Infiniti", 112, 112, true]].map(([f, a, w, h, named]) => ({ src: `/assets/voitures/${f}.png`, alt: a, w, h, named }));
+const brandRow = (items, hidden, cls = '') => `<ul class="brands__track${cls}"${hidden ? ' aria-hidden="true"' : ' role="list"'}>${items.map((b) => `<li class="brand${b.w / b.h < 1.6 ? ' brand--square' : ''}${b.named ? ' brand--named' : ''}"><img src="${b.src}" width="${b.w}" height="${b.h}" alt="${hidden || b.named ? '' : b.alt}" loading="lazy" decoding="async">${b.named ? `<span${hidden ? '' : ''}>${b.alt}</span>` : ''}</li>`).join('')}</ul>`;
+const brandLane = (items, rev = false) => `<div class="brands__viewport${rev ? ' brands__viewport--rev' : ''}">
+          ${brandRow(items, false)}
+          ${brandRow(items, true, ' brands__track--copy')}
+        </div>`;
+export const brandsBand = ({ label, kind = 'batteries' } = {}) => {
+  const cars = kind === 'cars';
+  const lanes = cars ? brandLane(CARS.slice(0, 23)) + brandLane(CARS.slice(23), true) : brandLane(BATTERIES);
+  const what = cars ? 'des marques de voitures' : 'des marques de batteries';
+  return `<div class="brands${cars ? ' brands--cars' : ''}" data-brands>
+        <div class="brands__head"><p class="brands__label">${label}</p>
+          <button class="brands__pause" type="button" aria-pressed="false" aria-label="Mettre le défilement ${what} en pause" data-what="${what}"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
+        </div>
+        ${lanes}
+      </div>
+      <script type="module">for (const b of document.querySelectorAll('[data-brands]')) { const btn = b.querySelector('.brands__pause'); if (btn.dataset.on) continue; btn.dataset.on = '1'; btn.addEventListener('click', () => { const p = b.classList.toggle('is-paused'); btn.setAttribute('aria-pressed', String(p)); btn.setAttribute('aria-label', (p ? 'Relancer le défilement ' : 'Mettre le défilement ') + btn.dataset.what + (p ? '' : ' en pause')); }); }</script>`;
+};

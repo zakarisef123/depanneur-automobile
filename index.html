@@ -176,6 +176,18 @@
       </div>
     </div>
   </section>
+  <section class="section brands-strip" id="marques" aria-label="Marques de batteries posées">
+    <div class="wrap"><div class="brands" data-brands>
+        <div class="brands__head"><p class="brands__label">Les marques de batteries que nous posons</p>
+          <button class="brands__pause" type="button" aria-pressed="false" aria-label="Mettre le défilement des marques de batteries en pause" data-what="des marques de batteries"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
+        </div>
+        <div class="brands__viewport">
+          <ul class="brands__track" role="list"><li class="brand brand--square"><img src="/assets/batteries/banner.png" width="112" height="112" alt="Banner" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/yuasa.png" width="420" height="95" alt="Yuasa" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/exide.png" width="420" height="91" alt="Exide" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/fulmen.png" width="203" height="112" alt="Fulmen" loading="lazy" decoding="async"></li><li class="brand brand--square"><img src="/assets/batteries/bosch.png" width="158" height="112" alt="Bosch" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/varta.png" width="420" height="109" alt="Varta" loading="lazy" decoding="async"></li></ul>
+          <ul class="brands__track brands__track--copy" aria-hidden="true"><li class="brand brand--square"><img src="/assets/batteries/banner.png" width="112" height="112" alt="" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/yuasa.png" width="420" height="95" alt="" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/exide.png" width="420" height="91" alt="" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/fulmen.png" width="203" height="112" alt="" loading="lazy" decoding="async"></li><li class="brand brand--square"><img src="/assets/batteries/bosch.png" width="158" height="112" alt="" loading="lazy" decoding="async"></li><li class="brand"><img src="/assets/batteries/varta.png" width="420" height="109" alt="" loading="lazy" decoding="async"></li></ul>
+        </div>
+      </div>
+      <script type="module">for (const b of document.querySelectorAll('[data-brands]')) { const btn = b.querySelector('.brands__pause'); if (btn.dataset.on) continue; btn.dataset.on = '1'; btn.addEventListener('click', () => { const p = b.classList.toggle('is-paused'); btn.setAttribute('aria-pressed', String(p)); btn.setAttribute('aria-label', (p ? 'Relancer le défilement ' : 'Mettre le défilement ') + btn.dataset.what + (p ? '' : ' en pause')); }); }</script></div>
+  </section>
 
   <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
     <div class="wrap mo-pc__grid">
@@ -296,7 +308,7 @@
         <div class="span-2 footer__col"><h3>Légal</h3><ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 SOS Dépannage &nbsp; Les noms et logos des assureurs sont des marques de leurs propriétaires.</span>
+        <span>&copy; 2026 SOS Dépannage &nbsp; Les noms et logos des assureurs, des fabricants de batteries et des constructeurs automobiles sont des marques de leurs propriétaires.</span>
         <div class="socials"></div>
         <a class="credits" href="/mentions-legales/#credits-photos">Photographies via Wikimedia Commons</a>
       </div>
