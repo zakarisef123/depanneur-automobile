@@ -17,7 +17,7 @@ export const SITE = {
   // Domaine définitif (sans / final). Tant qu'il est vide, aucune balise canonical n'est écrite
   // et le sitemap utilise l'adresse provisoire ci-dessous.
   domain: '',
-  provisionalDomain: 'https://remorvia-paris.netlify.app',
+  provisionalDomain: 'https://sos-depannage-paris-24h.netlify.app',
   // Quartier ou ville du dépôt (pas de numéro de rue) : utilisé dans les données structurées.
   locality: 'Paris',
   // Horaires : 24 h/24, 7 j/7 (hypothèse de la maquette, à confirmer par le client).
