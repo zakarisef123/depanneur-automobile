@@ -14,6 +14,10 @@ export const SITE = {
   whatsappText: 'Bonjour, j\u2019ai besoin d\u2019un dépannage. Je suis à : ',
   // Adresse e-mail de l'entreprise, affichée dans les mentions légales. Vide : « À compléter » s'affiche à sa place.
   email: '',
+  // Où arrivent les demandes des formulaires (devis Paris et devis longue distance) : envoyées par FormSubmit (formsubmit.co).
+  // La première demande envoie un e-mail « Activate Form » à cette adresse : il faut cliquer dessus une fois.
+  // FormSubmit donne ensuite un code (ex. 'a1b2c3…') qu'on peut mettre ici à la place de l'adresse, pour la cacher.
+  formTo: 'idris.laoucherq1999@gmail.com',
   // Domaine définitif (sans / final). Tant qu'il est vide, aucune balise canonical n'est écrite
   // et le sitemap utilise l'adresse provisoire ci-dessous.
   domain: '',

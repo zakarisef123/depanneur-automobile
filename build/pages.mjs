@@ -1,6 +1,6 @@
 // Contenu de chaque page du site. Une entrée = une URL.
 import { SITE } from './config.mjs';
-import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE, brandsBand } from './lib.mjs';
+import { img, insurerGrid, INSURERS, communes, callBtn, CALL_LABEL, ARROW, BUSINESS, faqLd, esc, waLink, WA_HREF, BASE, brandsBand, FORM_ACTION, FORM_AJAX, formHidden } from './lib.mjs';
 import { VILLES, DEPS, villesDe, villeHref, aVille, deVille, courtNom, voisines, zoneMap } from './villes.mjs';
 
 const H = SITE.hours; // « 24 h/24, 7 j/7 » : hypothèse à confirmer, marquée data-assumed à l'affichage
@@ -377,10 +377,9 @@ const devisLd = () => `
       </div>
       <div class="span-6 start-7">
         <div class="hero__form">
-        <form class="form" name="devis-longue-distance" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-devis-ld data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué pour fixer la date." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
-          <input type="hidden" name="form-name" value="devis-longue-distance">
+        <form class="form" name="devis-longue-distance" method="POST" action="${FORM_ACTION}" data-endpoint="${FORM_AJAX}" data-devis-ld data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué pour fixer la date." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          ${formHidden('Demande de prix longue distance')}
           <input type="hidden" name="trajet"><input type="hidden" name="distance_km"><input type="hidden" name="prix_indicatif">
-          <p class="hp" hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="form__grid">
             <div class="field"><label for="ld-depart">Ville de départ</label>
               <input id="ld-depart" name="depart" type="text" list="ld-depart-list" autocomplete="off" placeholder="Lille, 59000" required aria-describedby="ld-depart-err">
@@ -818,9 +817,8 @@ PAGES.push({
           <p>Six informations, et nous vous rappelons au numéro indiqué avec le prix et l\u2019heure d\u2019arrivée. Vous pouvez aussi nous envoyer votre position sur WhatsApp.</p>
         </div>
         <div class="hero__form">
-        <form class="form" name="demande-depannage" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
-          <input type="hidden" name="form-name" value="demande-depannage">
-          <p class="hp" hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <form class="form" name="demande-depannage" method="POST" action="${FORM_ACTION}" data-endpoint="${FORM_AJAX}" data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          ${formHidden('Demande de dépannage ou de devis')}
           <div class="form__grid">
             <div class="field"><label for="f-nom">Nom</label>
               <input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="f-nom-err">
@@ -916,10 +914,10 @@ PAGES.push({
   mainClass: 'legal',
   main: `
   <section class="section legal__head" aria-labelledby="hero-h"><div class="wrap"><div class="legal__col"><h1 id="hero-h">Politique de confidentialité</h1><p class="t-lead">Ce que nous faisons des informations que vous nous envoyez, et vos droits.</p></div></div></section>
-  ${legal('donnees', 'Données collectées', '<p>Avec le formulaire de demande : votre nom, votre téléphone, votre e-mail, le lieu de la panne, le véhicule et le service demandé. Rien d\u2019autre n\u2019est collecté par le formulaire.</p>')}
+  ${legal('donnees', 'Données collectées', '<p>Avec le formulaire de demande : votre nom, votre téléphone, votre e-mail, le lieu de la panne, le véhicule et le service demandé. Avec le formulaire longue distance : les villes de départ et d\u2019arrivée, la distance et le prix calculés, le véhicule, s\u2019il roule, la date souhaitée, votre nom, votre téléphone et, si vous le donnez, votre e-mail. Rien d\u2019autre n\u2019est collecté par les formulaires.</p>')}
   ${legal('finalite', 'Pourquoi', '<p>Uniquement pour vous rappeler, vous donner un prix et organiser l\u2019intervention. Les données ne sont ni vendues ni cédées.</p>')}
   ${legal('duree', 'Combien de temps', '<p>Les demandes sans suite sont supprimées au bout de 12 mois. Les factures sont conservées 10 ans, comme l\u2019exige la loi.</p>')}
-  ${legal('hebergement', 'Où', '<p>Le site et les demandes envoyées par le formulaire sont hébergés par Netlify, Inc.</p>')}
+  ${legal('hebergement', 'Où', '<p>Le site est hébergé par Netlify, Inc. Les demandes envoyées par les formulaires nous parviennent par e-mail grâce au service FormSubmit (formsubmit.co). Pour proposer les villes et calculer la distance, le formulaire longue distance interroge le service des communes de l\u2019État (geo.api.gouv.fr) et le service d\u2019itinéraire de l\u2019IGN (Géoplateforme) : seuls les noms des villes leur sont envoyés.</p>')}
   ${legal('droits', 'Vos droits', `<p>Vous pouvez demander l\u2019accès à vos données, leur correction ou leur suppression par le <a class="link" href="/contact/">formulaire de demande</a>, sur WhatsApp ou au ${SITE.phone}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>`)}
   ${legal('cookies', 'Cookies', '<p>Le site ne dépose pas de cookie publicitaire ni de mesure d\u2019audience. Les polices de caractères sont chargées depuis Google Fonts.</p>')}`,
 });
