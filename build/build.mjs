@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './config.mjs';
 import { PAGES } from './pages.mjs';
-import { esc, callBtn, CALL_LABEL, BASE, WA_HREF, waLink, img } from './lib.mjs';
+import { esc, callBtn, CALL_LABEL, BASE, WA_HREF, WA_ICON, waLink, img } from './lib.mjs';
 import { DEPS, villesDe, villeHref, courtNom } from './villes.mjs';
 
 // le logo écrit sur deux lignes : « Gyrophare » en grand, « DÉPANNAGE » en petites capitales dessous
@@ -226,7 +226,14 @@ ${footer({ logos: p.logos })}
 </body>
 </html>
 `;
-  return frTypo(head + '\n' + body);
+  return withWhatsApp(frTypo(head + '\n' + body));
+}
+
+// every link to WhatsApp opens with its real logo; one round WhatsApp button floats at the bottom right (the phone has its call bar)
+const WA_A = new RegExp(`(<a\\b[^>]*href="${WA_HREF.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>)`, 'g');
+const WA_FLOAT = `<a class="wa-float" href="${WA_HREF}" rel="noopener" aria-label="Écrire sur WhatsApp au ${SITE.phone}"><span class="wa-float__txt" aria-hidden="true">WhatsApp</span></a>`;
+function withWhatsApp(html) {
+  return html.replace('</body>', `${WA_FLOAT}\n</body>`).replace(WA_A, `$1${WA_ICON}`);
 }
 
 // ---------------------------------------------------------------- write

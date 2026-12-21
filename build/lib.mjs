@@ -11,6 +11,8 @@ export const CALL_LABEL = `Appeler le ${SITE.phone}`;
 // WhatsApp : le lien ouvre la conversation avec un message pré-rempli (l'application sur téléphone, WhatsApp Web sur ordinateur)
 export const WA_HREF = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SITE.whatsappText)}`;
 export const WA_LABEL = 'Écrire sur WhatsApp';
+// the real WhatsApp logo (Simple Icons, CC0), in WhatsApp green; build.mjs puts it in front of every WhatsApp link
+export const WA_ICON = '<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 export const waLink = (label = WA_LABEL) => `<a class="link" href="${WA_HREF}" rel="noopener">${label}</a>`;
 export const callBtn = (cls = '') => `<a class="btn btn--primary${cls ? ' ' + cls : ''}" href="${SITE.phoneHref}">${CALL_LABEL}${ARROW}</a>`;
 
@@ -85,12 +87,8 @@ const brandLane = (items, rev = false) => `<div class="brands__viewport${rev ? '
 export const brandsBand = ({ label, kind = 'batteries' } = {}) => {
   const cars = kind === 'cars';
   const lanes = cars ? brandLane(CARS.slice(0, 26)) + brandLane(CARS.slice(26), true) : brandLane(BATTERIES);
-  const what = cars ? 'des marques de voitures' : 'des marques de batteries';
   return `<div class="brands${cars ? ' brands--cars' : ''}" data-brands>
-        <div class="brands__head"><p class="brands__label">${label}</p>
-          <button class="brands__pause" type="button" aria-pressed="false" aria-label="Mettre le défilement ${what} en pause" data-what="${what}"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
-        </div>
+        <div class="brands__head"><p class="brands__label">${label}</p></div>
         ${lanes}
-      </div>
-      <script type="module">for (const b of document.querySelectorAll('[data-brands]')) { const btn = b.querySelector('.brands__pause'); if (btn.dataset.on) continue; btn.dataset.on = '1'; btn.addEventListener('click', () => { const p = b.classList.toggle('is-paused'); btn.setAttribute('aria-pressed', String(p)); btn.setAttribute('aria-label', (p ? 'Relancer le défilement ' : 'Mettre le défilement ') + btn.dataset.what + (p ? '' : ' en pause')); }); }</script>`;
+      </div>`;
 };

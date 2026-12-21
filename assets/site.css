@@ -330,26 +330,19 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
 .steps .rows__name { display: flex; align-items: center; gap: var(--s-3); }
 .steps .step-num { flex: none; background: var(--p-accent); border-color: transparent; color: var(--p-ink); font-weight: 600; }
 .steps p { padding-left: calc(32px + var(--s-3)); }
-/* battery brands band: white tiles that run slowly to the left, stop on hover, on focus and with the pause button; still under reduced motion */
+/* brands bands: white tiles that run without stopping (asked by the client); still under reduced motion */
 .brands { margin-top: var(--s-7); }
 .brands__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-4); }
 .brands__label { font-weight: 500; color: var(--ink); }
-.brands__pause { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--line-strong, var(--line)); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .12s, border-color .12s; }
-.brands__pause:hover { background: var(--surface); }
-.brands__pause svg { width: 16px; height: 16px; }
-.brands__pause .i-play, .brands.is-paused .brands__pause .i-pause { display: none; }
-.brands.is-paused .brands__pause .i-play { display: block; }
-.brands__viewport { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.brands.is-paused .brands__viewport { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .brands__track { display: flex; flex: none; gap: var(--s-3); padding-right: var(--s-3); margin: 0; list-style: none; animation: brands-run 32s linear infinite; }
 .brand { display: grid; place-items: center; width: 200px; height: 88px; padding: 12px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md, 14px); }
 .brand img { max-width: 100%; max-height: 52px; width: auto; height: auto; object-fit: contain; }
-.brands:hover .brands__track, .brands:focus-within .brands__track, .brands.is-paused .brands__track { animation-play-state: paused; }
 @keyframes brands-run { to { transform: translateX(-100%); } }
 @media (max-width: 639px) { .brand { width: 150px; height: 72px; padding: 10px 14px; } .brand img { max-height: 42px; } }
 @media (prefers-reduced-motion: reduce) {
   .brands__track { animation: none; flex-wrap: wrap; flex: 1; }
-  .brands__track--copy, .brands__pause { display: none; }
-  .brands__viewport { -webkit-mask-image: none; mask-image: none; }
+  .brands__track--copy,   .brands__viewport { -webkit-mask-image: none; mask-image: none; }
 }
 html[data-motion="off"] .brands__track { animation: none; }
 /* the brands strip sits between two screens: as tall as its band, never stretched to a screen */
@@ -443,3 +436,18 @@ main > section.section.brands-strip.brands-strip { height: auto; min-height: 0; 
 @media (max-width: 639px) { .lmap__map { height: 420px; } .lmap__info { position: static; order: -1; } }
 /* phone: the battery card without its photo, so the services fit their two screens */
 @media (max-width: 639px) { .bento--duo .bento__card--bat .tile__media { display: none; } }
+
+/* ---------------------------------------------------------------- WhatsApp : le vrai logo devant chaque lien, et le bouton rond flottant */
+.wa-ico { display: inline-block; flex: none; width: 1.2em; height: 1.2em; margin-right: .45em; vertical-align: -.24em; color: #25d366; }
+.btn .wa-ico, .nav__link .wa-ico { margin-right: 0; }
+.nav__link:has(.wa-ico) { display: inline-flex; align-items: center; gap: .45em; }
+.btn:has(.wa-ico) { gap: .5em; }
+.wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 45; display: inline-flex; align-items: center; height: 60px; padding: 0 17px; border-radius: 999px; background: #25d366; color: #fff; text-decoration: none; box-shadow: 0 14px 30px -12px rgb(0 0 0 / .45), 0 2px 6px rgb(0 0 0 / .12); transition: transform .18s var(--ease, ease), box-shadow .18s; }
+.wa-float .wa-ico { width: 26px; height: 26px; margin: 0; color: #fff; vertical-align: 0; }
+.wa-float__txt { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; font-size: 16px; transition: max-width .25s var(--ease, ease), margin .25s; }
+.wa-float:hover, .wa-float:focus-visible { transform: translateY(-2px); box-shadow: 0 18px 36px -12px rgb(0 0 0 / .5), 0 2px 6px rgb(0 0 0 / .12); }
+.wa-float:hover .wa-float__txt, .wa-float:focus-visible .wa-float__txt { max-width: 110px; margin-left: 10px; }
+.wa-float:active { transform: translateY(0) scale(.97); }
+.wa-float:focus-visible { outline: 3px solid var(--p-ink, #141414); outline-offset: 3px; }
+@media (max-width: 639px) { .wa-float { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-float, .wa-float__txt { transition: none; } }
