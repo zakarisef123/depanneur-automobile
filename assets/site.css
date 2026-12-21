@@ -334,7 +334,7 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
 .brands { margin-top: var(--s-7); }
 .brands__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-4); }
 .brands__label { font-weight: 500; color: var(--ink); }
-.brands.is-paused .brands__viewport { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.brands__viewport { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .brands__track { display: flex; flex: none; gap: var(--s-3); padding-right: var(--s-3); margin: 0; list-style: none; animation: brands-run 32s linear infinite; }
 .brand { display: grid; place-items: center; width: 200px; height: 88px; padding: 12px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md, 14px); }
 .brand img { max-width: 100%; max-height: 52px; width: auto; height: auto; object-fit: contain; }
@@ -342,7 +342,8 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
 @media (max-width: 639px) { .brand { width: 150px; height: 72px; padding: 10px 14px; } .brand img { max-height: 42px; } }
 @media (prefers-reduced-motion: reduce) {
   .brands__track { animation: none; flex-wrap: wrap; flex: 1; }
-  .brands__track--copy,   .brands__viewport { -webkit-mask-image: none; mask-image: none; }
+  .brands__track--copy { display: none; }
+  .brands__viewport { -webkit-mask-image: none; mask-image: none; }
 }
 html[data-motion="off"] .brands__track { animation: none; }
 /* the brands strip sits between two screens: as tall as its band, never stretched to a screen */
@@ -451,3 +452,7 @@ main > section.section.brands-strip.brands-strip { height: auto; min-height: 0; 
 .wa-float:focus-visible { outline: 3px solid var(--p-ink, #141414); outline-offset: 3px; }
 @media (max-width: 639px) { .wa-float { display: none; } }
 @media (prefers-reduced-motion: reduce) { .wa-float, .wa-float__txt { transition: none; } }
+
+/* the bands never widen the page: their running rows count for no width (a phone otherwise zooms the whole page out to fit them) */
+.brands, .brands__viewport { min-width: 0; max-width: 100%; }
+.brands__viewport { contain: inline-size; }
