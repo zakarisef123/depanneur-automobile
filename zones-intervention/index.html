@@ -170,7 +170,7 @@ function mount(box, zones) {
     onEachFeature(f, l) {
       l.bindTooltip(f.properties.name, { sticky: true, direction: 'top', offset: [0, -8], className: 'lmap__tip' });
       l.on('mouseover', () => { l.setStyle({ fillColor: '#141414', fillOpacity: 0.55, weight: 2, opacity: 1 }); l.bringToFront(); show(f); });
-      l.on('mouseout', () => { layer.resetStyle(l); show(null); });
+      l.on('mouseout', () => { if (picked === l) return; layer.resetStyle(l); show(picked ? picked.feature : null); });
       l.on('click', () => {
         if (touch && picked !== l) { if (picked) layer.resetStyle(picked); picked = l; l.setStyle({ fillColor: '#141414', fillOpacity: 0.55, weight: 2, opacity: 1 }); show(f); return; }
         location.href = f.properties.href;
