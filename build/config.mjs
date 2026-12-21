@@ -2,8 +2,9 @@
 // Tout ce qui est marqué « À REMPLACER » doit venir du client avant la mise en ligne.
 
 export const SITE = {
-  // Nom commercial (nom provisoire inventé pour la maquette, à remplacer par le vrai nom).
-  name: 'Remorvia',
+  // Nom commercial. « Gyrophare Dépannage » : choisi pour le site (aucun dépanneur de Paris et d'Île-de-France
+  // ne le porte d'après une recherche de décembre 2026) ; à faire vérifier à l'INPI avant de l'imprimer sur les camions.
+  name: 'Gyrophare Dépannage',
   // Téléphone du client, affiché sur tous les boutons d'appel (format affiché, puis lien tel: au format international).
   phone: '06 30 57 17 60',
   phoneHref: 'tel:+33630571760',
@@ -11,8 +12,8 @@ export const SITE = {
   // Le message est pré-rempli quand le client ouvre la conversation.
   whatsapp: '33630571760',
   whatsappText: 'Bonjour, j\u2019ai besoin d\u2019un dépannage. Je suis à : ',
-  // Adresse e-mail affichée dans les mentions légales. À REMPLACER.
-  email: 'contact@remorvia.fr',
+  // Adresse e-mail de l'entreprise, affichée dans les mentions légales. Vide : « À compléter » s'affiche à sa place.
+  email: '',
   // Domaine définitif (sans / final). Tant qu'il est vide, aucune balise canonical n'est écrite
   // et le sitemap utilise l'adresse provisoire ci-dessous.
   domain: '',

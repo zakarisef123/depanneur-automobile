@@ -271,3 +271,33 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
   #services .bento__card--main { flex: 1 1 auto; }
   #services .bento__card--main .tile__media { flex: 1 1 auto; aspect-ratio: auto; min-height: 220px; }
 }
+
+/* ---------------------------------------------------------------- écrans d'ordinateur peu hauts (petite fenêtre, portable)
+   Le kit donne à chaque section exactement un écran de haut à partir de 1280 px de large : sur un écran bas (620 px),
+   le contenu débordait sur la section suivante (le bouton d'appel des villes sur le pied de page, le lien WhatsApp
+   sur le texte du pied de page). Comme sur tablette, une section garde au moins son écran et grandit avec ce qu'elle
+   contient (sous 900 px de haut ; au-dessus, tout tient dans l'écran). Les étapes du dépannage gardent leur hauteur fixe. */
+@media (min-width: 1280px) and (max-height: 899px) {
+  main > :is(section, .section):not(.hero, .section--hero, [data-moment="pinned-chapters"]), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero, [data-moment="pinned-chapters"]), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero, [data-moment="pinned-chapters"]) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+/* écran bas : la ligne des trois garanties du haut de page laisse la place au titre et aux boutons */
+@media (max-height: 700px) { .hero__proof { display: none; } }
+/* écran bas (portable 1366 x 768, petite fenêtre, téléphone à l'horizontale) : le haut de page grandit avec son contenu
+   au lieu de déborder ; sous 560 px de haut, le bandeau des quatre garanties laisse la place au titre et aux boutons */
+@media (max-height: 800px) {
+  main > :is(.hero, .section--hero) { height: auto; min-height: 100svh; }
+  :is(.hero, .section--hero) > .wrap { height: auto; }
+}
+@media (max-height: 560px) { :is(.hero, .section--hero) > .wrap > .hero-strip { display: none; } }
+/* le logo écrit sur deux lignes : « Gyrophare » puis « DÉPANNAGE » en petites capitales espacées */
+.nav__logo { font-weight: 600; }
+.logo-txt { display: grid; line-height: 1; }
+.logo-b { display: block; margin-top: 4px; font: 600 10px/1 var(--font-text); letter-spacing: .26em; text-transform: uppercase; color: var(--p-accent); }
+.footer .logo-b, .closing .logo-b { color: var(--p-inv-accent); }
+/* barre du haut de 1280 à 1439 px : « Tarifs » touchait « WhatsApp » ; Assurances, Tarifs et Devis n'y entrent qu'à partir
+   de 1440 px (ils restent dans le menu du téléphone, dans le pied de page et dans les pages) */
+@media (min-width: 1024px) and (max-width: 1439px) { .nav__item--wide, .nav__actions > .nav__link--wide { display: none; } }

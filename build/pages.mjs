@@ -161,7 +161,7 @@ const TALL = '(max-width: 1023px) 100vw, 75vw';
 PAGES.push({
   path: '/',
   priority: '1.0',
-  title: `${SITE.name} : dépannage et remorquage auto à Paris, 24 h/24`,
+  title: `${SITE.name} : remorquage et dépannage auto à Paris, 24 h/24`,
   description: 'Voiture en panne à Paris ou en petite couronne : remorquage sur plateau et dépannage batterie. Prix annoncé avant le départ, facture pour votre assurance.',
   ogDescription: 'Remorquage sur plateau et dépannage batterie dans Paris et la petite couronne, de jour comme de nuit.',
   moments: ['pinned-chapters', 'word-highlight'],
@@ -770,7 +770,7 @@ PAGES.push({
     <dt>SIRET</dt><dd class="todo">À compléter</dd>
     <dt>TVA intracommunautaire</dt><dd class="todo">À compléter</dd>
     <dt>Téléphone</dt><dd><a class="link" href="${SITE.phoneHref}">${SITE.phone}</a></dd>
-    <dt>E-mail</dt><dd>${SITE.email}</dd>
+    <dt>E-mail</dt>${SITE.email ? `<dd>${SITE.email}</dd>` : '<dd class="todo">À compléter : adresse e-mail de l\u2019entreprise</dd>'}
     <dt>Directeur de la publication</dt><dd class="todo">À compléter</dd>
   </dl>`)}
   ${legal('hebergeur', 'Hébergeur', '<p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis. Site : netlify.com.</p>')}
@@ -792,7 +792,7 @@ PAGES.push({
   ${legal('finalite', 'Pourquoi', '<p>Uniquement pour vous rappeler, vous donner un prix et organiser l\u2019intervention. Les données ne sont ni vendues ni cédées.</p>')}
   ${legal('duree', 'Combien de temps', '<p>Les demandes sans suite sont supprimées au bout de 12 mois. Les factures sont conservées 10 ans, comme l\u2019exige la loi.</p>')}
   ${legal('hebergement', 'Où', '<p>Le site et les demandes envoyées par le formulaire sont hébergés par Netlify, Inc.</p>')}
-  ${legal('droits', 'Vos droits', `<p>Vous pouvez demander l\u2019accès à vos données, leur correction ou leur suppression en écrivant à ${SITE.email}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>`)}
+  ${legal('droits', 'Vos droits', `<p>Vous pouvez demander l\u2019accès à vos données, leur correction ou leur suppression par le <a class="link" href="/contact/">formulaire de demande</a>, sur WhatsApp ou au ${SITE.phone}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>`)}
   ${legal('cookies', 'Cookies', '<p>Le site ne dépose pas de cookie publicitaire ni de mesure d\u2019audience. Les polices de caractères sont chargées depuis Google Fonts.</p>')}`,
 });
 

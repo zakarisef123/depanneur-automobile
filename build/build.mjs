@@ -1,4 +1,4 @@
-// Générateur du site Remorvia (dépannage et remorquage à Paris).
+// Générateur du site Gyrophare Dépannage (dépannage et remorquage à Paris).
 // Lancer à la racine du site :  node build/build.mjs
 // Il écrit une page index.html par URL (/, /remorquage/, /batterie/ ...), le sitemap, robots.txt et la 404.
 import fs from 'node:fs';
@@ -8,6 +8,10 @@ import { SITE } from './config.mjs';
 import { PAGES } from './pages.mjs';
 import { esc, callBtn, CALL_LABEL, BASE, WA_HREF, waLink } from './lib.mjs';
 import { DEPS, villesDe, villeHref, courtNom } from './villes.mjs';
+
+// le logo écrit sur deux lignes : « Gyrophare » en grand, « DÉPANNAGE » en petites capitales dessous
+// (la place d'un seul mot dans la barre du haut)
+const LOGO = (() => { const [a, ...b] = SITE.name.split(' '); return b.length ? `<span class="logo-txt"><span class="logo-a">${a}</span><span class="logo-b"> ${b.join(' ')}</span></span>` : a; })();
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -65,7 +69,7 @@ function nav(current) {
   return `<header class="nav nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="/" aria-label="${SITE.name}, accueil"><span class="mark" data-mark="ring" aria-hidden="true"></span>${SITE.name}</a>
+    <a class="nav__logo" href="/" aria-label="${SITE.name}, accueil"><span class="mark" data-mark="ring" aria-hidden="true"></span>${LOGO}</a>
     <nav class="nav__links" aria-label="Principal">
       ${links}
     </nav>
@@ -95,7 +99,7 @@ function footer({ logos = false } = {}) {
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="/"><span class="mark" data-mark="ring" aria-hidden="true"></span>${SITE.name}</a>
+          <a class="nav__logo" href="/"><span class="mark" data-mark="ring" aria-hidden="true"></span>${LOGO}</a>
           <p class="footer__lede">Dépannage et remorquage de voitures à Paris et en petite couronne.</p>
         </div>
         <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="/remorquage/">Remorquage</a></li><li><a href="/remorquage-longue-distance/">Longue distance</a></li><li><a href="/batterie/">Dépannage batterie</a></li><li><a href="/tarifs/">Tarifs</a></li></ul></div>
