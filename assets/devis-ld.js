@@ -17,7 +17,7 @@ for (const form of document.querySelectorAll('[data-devis-ld]')) {
     const list = document.getElementById(input.getAttribute('list'));
     return { input, list, found: new Map(), pick: null, timer: 0, ctrl: null, n: 0 };
   });
-  const label = (c) => `${c.nom} (${c.departement ? c.departement.code : c.code.slice(0, 2)})`;
+  const label = (c) => (c.free ? c.nom : `${c.nom} (${c.departement ? c.departement.code : c.code.slice(0, 2)})`);
 
   // suggestions while typing cancel each other; the exact lookup when the field is left is never cancelled
   async function search(end, q, exact = false) {
@@ -25,13 +25,21 @@ for (const form of document.querySelectorAll('[data-devis-ld]')) {
     if (!exact) { end.ctrl?.abort(); end.ctrl = new AbortController(); signal = end.ctrl.signal; }
     const by = /^\d{5}$/.test(q) ? `codePostal=${q}` : `nom=${encodeURIComponent(q)}`;
     const url = `https://geo.api.gouv.fr/communes?${by}&fields=nom,code,centre,departement&boost=population&limit=${exact ? 3 : 8}&_o=${encodeURIComponent(location.origin)}`; // the site's own name in the address: a shared cache never answers with another site's CORS header
-    try {
-      const res = await fetch(url, { signal });
-      const rows = (await res.json()).filter((c) => c.centre);
-      for (const c of rows) end.found.set(label(c).toLowerCase(), c);
-      if (!exact) end.list.replaceChildren(...rows.map((c) => Object.assign(document.createElement('option'), { value: label(c) })));
-      return rows;
-    } catch { return []; }
+    // a lookup that fails (the service is down, a passing network error) is tried once more; then null
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(url, { signal });
+        if (!res.ok) throw new Error(String(res.status));
+        const rows = (await res.json()).filter((c) => c.centre);
+        for (const c of rows) end.found.set(label(c).toLowerCase(), c);
+        if (!exact) end.list.replaceChildren(...rows.map((c) => Object.assign(document.createElement('option'), { value: label(c) })));
+        return rows;
+      } catch (e) {
+        if (signal?.aborted) return [];
+        if (attempt === 0) await new Promise((ok) => setTimeout(ok, 700));
+      }
+    }
+    return null;
   }
   // the value names a commune: one picked in the list, or typed in full (« Lyon », « lyon 69 », « 69001 »)
   async function settle(end) {
@@ -43,7 +51,8 @@ for (const form of document.querySelectorAll('[data-devis-ld]')) {
       const q = v.replace(/\s*\(?\d{2,3}\)?$/, '');
       const rows = await search(end, /^\d{5}$/.test(v) ? v : q, true);
       const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-\s']+/g, ' ').trim();
-      c = rows.find((r) => norm(r.nom) === norm(q)) || (/^\d{5}$/.test(v) ? rows[0] : null) || null;
+      // the list of communes cannot be reached: the town is taken as typed, the price is given on the call back
+      c = rows === null ? { nom: v, code: `libre:${norm(v)}`, free: true } : rows.find((r) => norm(r.nom) === norm(q)) || (/^\d{5}$/.test(v) ? rows[0] : null) || null;
       if (n !== end.n) return;
       if (c && document.activeElement !== end.input) end.input.value = label(c);
     }
@@ -91,6 +100,12 @@ for (const form of document.querySelectorAll('[data-devis-ld]')) {
     }
     hidden.trajet.value = `${label(a)} -> ${label(b)}`;
     if (state === 'calc') { out.price.textContent = 'Calcul du trajet\u2026'; out.line.textContent = `${a.nom} \u2192 ${b.nom}`; return; }
+    if (state === 'free') {
+      out.price.textContent = 'Prix donné au rappel';
+      out.line.textContent = `${a.nom} \u2192 ${b.nom} : envoyez la demande, nous vous rappelons avec le prix (2 € par kilomètre de route).`;
+      hidden.km.value = hidden.price.value = '';
+      return;
+    }
     if (state === 'same') {
       out.price.textContent = 'Même ville au départ et à l\u2019arrivée';
       out.line.textContent = 'Pour un trajet dans la même ville, appelez-nous : le prix vous est donné au téléphone.';
@@ -108,6 +123,7 @@ for (const form of document.querySelectorAll('[data-devis-ld]')) {
     const n = ++seq;
     if (!a || !b) return show('wait');
     if (a.code === b.code) return show('same');
+    if (a.free || b.free) return show('free');
     show('calc');
     const r = await route(a, b);
     if (n === seq) show('done', r.km, r.road);
