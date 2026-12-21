@@ -300,7 +300,7 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
 .footer .logo-b, .closing .logo-b { color: var(--p-inv-accent); }
 /* barre du haut de 1280 à 1439 px : « Tarifs » touchait « WhatsApp » ; Assurances, Tarifs et Devis n'y entrent qu'à partir
    de 1440 px (ils restent dans le menu du téléphone, dans le pied de page et dans les pages) */
-@media (min-width: 1024px) and (max-width: 1439px) { .nav__item--wide, .nav__actions > .nav__link--wide { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__item--wide, .nav__actions > .nav__link--wide { display: none; } }
 .logo-a { font-weight: 700; font-size: 1.12em; letter-spacing: .03em; }
 /* Phone: no hover on a touch screen, so the footer call buttons change colour at once instead of fading. */
 @media (max-width: 639px) { .closing__cta a { transition-property: transform, background-size; } }
@@ -314,3 +314,15 @@ mark.hl { color: inherit; background: linear-gradient(transparent 58%, var(--p-a
 .bento__route i { background-size: 11px 2px; }
 @keyframes route-run { to { background-position: 11px 0; } }
 @media (prefers-reduced-motion: no-preference) { html:not([data-motion="off"]) .bento__card--dark:hover .bento__route i { animation: route-run .6s linear infinite; } }
+/* « Remorquage » panel: a short line on what towing is, then Paris and long distance side by side */
+.nav__menu--rem { padding: var(--s-6) 0 var(--s-7); }
+.nav__menu--rem .menu-card .panel { --ratio: 42%; }
+.menu-rem__txt { max-width: 34ch; color: var(--muted); font-size: var(--t-small, 15px); line-height: 1.5; }
+/* phone and tablet: the « Remorquage » panel on the black of the sheet, one column */
+@media (max-width: 1023px) {
+  .nav--tone.is-open .nav__menu--rem { --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --line: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); padding: 0 0 var(--s-4); }
+  .nav.is-open .nav__menu--rem .grid > * { grid-column: 1 / -1; }
+  .nav.is-open .nav__menu--rem .menu-col > .t-label { display: none; }
+  .nav.is-open .nav__menu--rem .menu-card { padding: var(--s-3) 0; }
+  .nav.is-open .nav__menu--rem .menu-card .t-card { color: var(--p-inv-accent, var(--p-accent)); }
+}

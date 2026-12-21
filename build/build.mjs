@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './config.mjs';
 import { PAGES } from './pages.mjs';
-import { esc, callBtn, CALL_LABEL, BASE, WA_HREF, waLink } from './lib.mjs';
+import { esc, callBtn, CALL_LABEL, BASE, WA_HREF, waLink, img } from './lib.mjs';
 import { DEPS, villesDe, villeHref, courtNom } from './villes.mjs';
 
 // le logo écrit sur deux lignes : « Gyrophare » en grand, « DÉPANNAGE » en petites capitales dessous
@@ -32,8 +32,7 @@ function frTypo(html) {
 const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // the words of the bar; « wide » ones step out between 1024 and 1279 px (they stay in the phone sheet and the footer)
 const NAV = [
-  ['/remorquage/', 'Remorquage'],
-  ['/remorquage-longue-distance/', 'Longue distance'],
+  ['remorquage'],
   ['/batterie/', 'Batterie'],
   ['villes'],
   ['/assurances/', 'Assurances', 'wide'],
@@ -56,9 +55,34 @@ function villesPanel() {
       </div>`;
 }
 
+// the « Remorquage » panel: towing in Paris and long-distance towing across France, side by side
+function remorquagePanel() {
+  const card = (href, photo, pos, title, line) => `<a class="menu-card span-4" href="${href}">
+            <div class="panel">${img(photo, { sizes: '30vw', pos })}</div>
+            <span class="t-card">${title}</span>
+            <span class="t-small muted">${line}</span>
+          </a>`;
+  return `<div class="nav__menu nav__menu--rem">
+        <div class="wrap grid">
+          <div class="menu-col span-4">
+            <p class="t-label">Remorquage sur plateau</p>
+            <p class="menu-rem__txt">Votre voiture est chargée roues levées, puis déposée au garage ou chez vous : dans Paris ou à l\u2019autre bout de la France.</p>
+          </div>
+          ${card('/remorquage/', 'client-plateau', '62% 60%', 'Remorquage à Paris', 'Paris, 92, 93 et 94')}
+          ${card('/remorquage-longue-distance/', 'autoroute-a1', '50% 40%', 'Remorquage longue distance', 'Votre voiture transportée partout en France')}
+        </div>
+      </div>`;
+}
+
 function nav(current) {
   const zoneCurrent = current === '/zones-intervention/' || /^\/depannage-/.test(current);
   const links = NAV.map(([href, label, wide]) => {
+    if (href === 'remorquage') {
+      const on = current === '/remorquage/' || current === '/remorquage-longue-distance/';
+      return `<div class="nav__item nav__item--rem"><a class="nav__link" href="/remorquage/"${on ? ' aria-current="page"' : ''}>Remorquage ${CHEV}</a>
+      ${remorquagePanel()}
+      </div>`;
+    }
     if (href === 'villes') {
       return `<div class="nav__item nav__item--villes"><a class="nav__link" href="/zones-intervention/"${zoneCurrent ? ' aria-current="page"' : ''}>Villes ${CHEV}</a>
       ${villesPanel()}
@@ -102,7 +126,7 @@ function footer({ logos = false } = {}) {
           <a class="nav__logo" href="/"><span class="mark" data-mark="ring" aria-hidden="true"></span>${LOGO}</a>
           <p class="footer__lede">Dépannage et remorquage de voitures à Paris et en petite couronne.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="/remorquage/">Remorquage</a></li><li><a href="/remorquage-longue-distance/">Longue distance</a></li><li><a href="/batterie/">Dépannage batterie</a></li><li><a href="/tarifs/">Tarifs</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="/remorquage/">Remorquage à Paris</a></li><li><a href="/remorquage-longue-distance/">Remorquage longue distance</a></li><li><a href="/batterie/">Dépannage batterie</a></li><li><a href="/tarifs/">Tarifs</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Infos</h3><ul><li><a href="/assurances/">Assurances</a></li><li><a href="/zones-intervention/">Villes desservies</a></li><li><a href="/faq/">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="/contact/">Demande de devis</a></li><li><a href="${WA_HREF}" rel="noopener">WhatsApp</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Légal</h3><ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li></ul></div>
