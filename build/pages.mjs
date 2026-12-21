@@ -99,9 +99,12 @@ const ctaRow = (wa = 'Envoyer ma position sur WhatsApp') => `<div class="btn-row
 
 // the two services as two large picture tiles (the whole tile is the link)
 // the battery brands as a narrow strip of its own between two sections
+const CARS_LABEL = 'Toutes les marques de voitures et d\u2019utilitaires, sur le plateau';
+const BATT_LABEL = 'Les marques de batteries que nous posons';
+// kind: 'cars', 'batteries' or 'both' (the home page: the cars first, then the batteries)
 const brandsSection = (id, kind = 'batteries') => `
-  <section class="section brands-strip" id="${id}" aria-label="${kind === 'cars' ? 'Marques de voitures remorquées' : 'Marques de batteries posées'}">
-    <div class="wrap">${brandsBand(kind === 'cars' ? { kind, label: 'Toutes les marques de voitures et d\u2019utilitaires, sur le plateau' } : { label: 'Les marques de batteries que nous posons' })}</div>
+  <section class="section brands-strip" id="${id}" aria-label="${{ cars: 'Marques de voitures remorquées', batteries: 'Marques de batteries posées', both: 'Marques de voitures remorquées et de batteries posées' }[kind]}">
+    <div class="wrap">${kind !== 'batteries' ? brandsBand({ kind: 'cars', label: CARS_LABEL }) : ''}${kind !== 'cars' ? brandsBand({ label: BATT_LABEL }) : ''}</div>
   </section>`;
 
 const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['client-batterie', '50% 50%'], brands = false }) => `
@@ -138,7 +141,7 @@ const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['c
         </a>
       </div>
     </div>
-  </section>${brands ? brandsSection('marques') : ''}`;
+  </section>${brands ? brandsSection('marques', 'both') : ''}`;
 
 // the trust band docked at the foot of the home hero (desktop and tablet): four promises, each with its small yellow sign
 const SIGN = {
@@ -193,7 +196,7 @@ PAGES.push({
     </div>
   </section>
 
-${servicesTiles({ brands: true, h2: 'Remorquage, batterie et longue distance', lead: 'Un seul numéro pour les trois, de jour comme de nuit : dans Paris et la petite couronne, ou d\u2019une ville à l\u2019autre partout en France.' })}
+${servicesTiles({ brands: true, h2: 'Remorquage, batterie et longue distance', lead: 'Un seul numéro pour les trois, de jour comme de nuit, et toutes les marques de voitures et d\u2019utilitaires : dans Paris et la petite couronne, ou d\u2019une ville à l\u2019autre partout en France.' })}
 
   <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
     <div class="wrap mo-pc__grid">
