@@ -31,7 +31,8 @@ const TRAJETS = [
   ['Paris', 'Nantes'], ['Strasbourg', 'Paris'], ['Paris', 'Toulouse'], ['Rennes', 'Paris'],
 ];
 // road distances by motorway, rounded (A1, A6, A10)
-const ROUTE_KM = { 'Lille-Paris': 225, 'Paris-Lyon': 465, 'Paris-Bordeaux': 585 };
+// distances by road between the town centres, from the IGN route service (Géoplateforme), the same the quote form uses
+const ROUTE_KM = { 'Lille-Paris': 223, 'Paris-Lyon': 465, 'Paris-Bordeaux': 583, 'Marseille-Paris': 780, 'Paris-Nantes': 383, 'Strasbourg-Paris': 493, 'Paris-Toulouse': 677, 'Rennes-Paris': 356 };
 
 const faqList = (keys, cls = '') => `<div class="faq${cls}">${keys.map((k) => `<div class="faq__item"><h3>${Q[k][0]}</h3><p>${Q[k][1]}</p></div>`).join('')}</div>`;
 const faqItems = (keys) => keys.map((k) => Q[k]);
@@ -129,7 +130,7 @@ const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['c
           <div class="bento__body">
             <p class="bento__tag">Toute la France</p>
             <div class="tile__head"><h3>Remorquage longue distance</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
-            <p>Votre voiture ramenée d\u2019une ville à l\u2019autre sur notre plateau, sans rouler.</p>
+            <p>Votre voiture ramenée d\u2019une ville à l\u2019autre sur notre plateau, sans rouler, à partir de 2 € le km.</p>
             <ul class="bento__route">${TRAJETS.slice(0, 2).map(([a, b]) => `<li><span>${a}</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>${b}</span><span class="bento__km">${ROUTE_KM[`${a}-${b}`]} km</span></li>`).join('')}</ul>
           </div>
         </a>
@@ -357,8 +358,74 @@ ${faqSection('questions', ['prix', 'garage', 'electrique', 'passagers', 'autorou
 });
 
 // ===== Remorquage longue distance (toute la France)
+
+// ---------------------------------------------------------------- devis longue distance : two towns, the road distance, a starting price at 2 € per km
+const devisLd = () => `
+  <section class="section" id="devis" style="--hm: 2" aria-labelledby="devis-h" data-devis-box>
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="devis-h">Votre prix pour un trajet entre deux villes</h2>
+          <p>Écrivez la ville de départ et celle d\u2019arrivée : le prix se calcule aussitôt, à 2 € par kilomètre de route. Envoyez la demande, nous vous rappelons pour fixer la date.</p>
+        </div>
+        <div class="ld-price" data-ld-card data-state="wait">
+          <p class="ld-price__label">Votre prix de départ</p>
+          <p class="ld-price__value" data-ld-price aria-live="polite">Choisissez les deux villes</p>
+          <p class="ld-price__line" data-ld-line>Le prix de départ s\u2019affiche ici : 2 € par kilomètre de route.</p>
+        </div>
+        <p class="t-small muted">Calculé sur la distance par la route entre les deux villes. Le prix final dépend du véhicule et de la date : il vous est annoncé avant le départ et ne change plus.</p>
+      </div>
+      <div class="span-6 start-7">
+        <div class="hero__form">
+        <form class="form" name="devis-longue-distance" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-devis-ld data-sent="Votre demande est envoyée. Nous vous rappelons au numéro indiqué pour fixer la date." data-sending="Envoi en cours" data-failed="Envoi impossible : la connexion a échoué. Vos réponses sont conservées, réessayez ou appelez-nous." data-fix="{n} champ(s) à corriger." novalidate>
+          <input type="hidden" name="form-name" value="devis-longue-distance">
+          <input type="hidden" name="trajet"><input type="hidden" name="distance_km"><input type="hidden" name="prix_indicatif">
+          <p class="hp" hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form__grid">
+            <div class="field"><label for="ld-depart">Ville de départ</label>
+              <input id="ld-depart" name="depart" type="text" list="ld-depart-list" autocomplete="off" placeholder="Lille, 59000" required aria-describedby="ld-depart-err">
+              <datalist id="ld-depart-list"></datalist>
+              <p class="field__error" id="ld-depart-err" hidden>Choisissez la ville de départ dans la liste.</p></div>
+            <div class="field"><label for="ld-arrivee">Ville d\u2019arrivée</label>
+              <input id="ld-arrivee" name="arrivee" type="text" list="ld-arrivee-list" autocomplete="off" placeholder="Paris, 75015" required aria-describedby="ld-arrivee-err">
+              <datalist id="ld-arrivee-list"></datalist>
+              <p class="field__error" id="ld-arrivee-err" hidden>Choisissez la ville d\u2019arrivée dans la liste.</p></div>
+            <div class="ld-inline" data-ld-card data-state="wait"><span class="ld-inline__value" data-ld-price aria-live="polite">Choisissez les deux villes</span><span class="ld-inline__line" data-ld-line>2 € par kilomètre de route</span></div>
+            <div class="field"><label for="ld-vehicule">Véhicule</label>
+              <input id="ld-vehicule" name="vehicule" type="text" autocomplete="off" placeholder="Renault Clio" required aria-describedby="ld-vehicule-err">
+              <p class="field__error" id="ld-vehicule-err" hidden>Écrivez la marque et le modèle.</p></div>
+            <div class="field"><label for="ld-etat">La voiture roule-t-elle ?</label>
+              <select id="ld-etat" name="etat" required aria-describedby="ld-etat-err">
+                <option value="">Choisir</option>
+                <option>Oui, elle roule</option>
+                <option>Non, elle ne roule plus</option>
+                <option>Je ne sais pas</option>
+              </select>
+              <p class="field__error" id="ld-etat-err" hidden>Dites-nous si elle roule.</p></div>
+            <div class="field"><label for="ld-nom">Nom</label>
+              <input id="ld-nom" name="nom" type="text" autocomplete="name" required aria-describedby="ld-nom-err">
+              <p class="field__error" id="ld-nom-err" hidden>Écrivez votre nom.</p></div>
+            <div class="field"><label for="ld-tel">Téléphone</label>
+              <input id="ld-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="ld-tel-err">
+              <p class="field__error" id="ld-tel-err" hidden>Écrivez un numéro où vous rappeler.</p></div>
+            <div class="field"><label for="ld-date">Date souhaitée (facultatif)</label>
+              <input id="ld-date" name="date_souhaitee" type="date"></div>
+            <div class="field"><label for="ld-email">E-mail (facultatif)</label>
+              <input id="ld-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="ld-email-err">
+              <p class="field__error" id="ld-email-err" hidden>Écrivez une adresse e-mail avec un @.</p></div>
+          </div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Envoyer ma demande de prix</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">Vos données servent seulement à traiter votre demande (<a href="/confidentialite/">confidentialité</a>).</p>
+        </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="/assets/devis-ld.js"></script>`;
+
 const QLD = [
-  ['Combien coûte un remorquage longue distance ?', 'Le prix dépend du trajet, du véhicule et de la date. Donnez-nous le départ, l\u2019arrivée et le modèle au téléphone ou sur WhatsApp : le prix vous est annoncé avant le départ et ne change pas.'],
+  ['Combien coûte un remorquage longue distance ?', 'À partir de 2 € par kilomètre de route entre la ville de départ et celle d\u2019arrivée : Lille → Paris, 223 km, à partir de 446 €. Le formulaire de cette page calcule le prix de départ de votre trajet ; le prix final, selon le véhicule et la date, vous est annoncé avant le départ et ne change pas.'],
   ['Ma voiture ne roule plus : pouvez-vous quand même la transporter ?', 'Oui. Elle est chargée sur le plateau même si elle ne démarre pas, puis livrée à l\u2019adresse choisie, garage ou domicile.'],
   ['Faut-il être présent au départ et à l\u2019arrivée ?', 'Une personne doit remettre les clés et les papiers à l\u2019enlèvement, et une autre recevoir la voiture à la livraison. Ce n\u2019est pas forcément vous : dites-nous qui sera là.'],
   ['Mon assurance peut-elle payer le rapatriement ?', 'Selon votre contrat, la garantie assistance peut prendre en charge le rapatriement d\u2019une voiture en panne loin de chez vous. Nous remettons une facture détaillée à envoyer à votre assureur.'],
@@ -379,8 +446,9 @@ PAGES.push({
     h1: 'Remorquage longue distance partout en France',
     lead: 'Ramener une voiture de Lille à Paris, de Paris à Lyon ou d\u2019un bout à l\u2019autre du pays : elle voyage sur le plateau, roues levées, de l\u2019adresse de départ à celle d\u2019arrivée. Le prix est annoncé avant le départ.',
     photo: 'depanneuse-paris', pos: '62% 55%', checks: true,
-    secondary: [WA_HREF, 'Demander un prix sur WhatsApp'],
+    secondary: ['#devis', 'Calculer mon prix'],
   })}
+${devisLd()}
 
   <section class="section" id="etapes" aria-labelledby="etapes-h">
     <div class="wrap grid grid--top">
@@ -390,7 +458,7 @@ PAGES.push({
           <p>Votre voiture ne roule pas : elle part sur notre plateau et arrive à l\u2019adresse que vous choisissez.</p>
         </div>
         <ol class="rows steps">
-          <li><span class="rows__name"><span class="step-num">1</span>Vous appelez</span><p>Donnez la ville de départ, celle d\u2019arrivée et le modèle de la voiture. Le prix vous est annoncé.</p></li>
+          <li><span class="rows__name"><span class="step-num">1</span>Vous appelez</span><p>Ou remplissez le formulaire : la ville de départ, celle d\u2019arrivée et le modèle de la voiture. Le prix vous est annoncé.</p></li>
           <li><span class="rows__name"><span class="step-num">2</span>On charge la voiture</span><p>Le jour convenu, elle monte sur le plateau, roues levées, et on récupère les clés et les papiers.</p></li>
           <li><span class="rows__name"><span class="step-num">3</span>Elle voyage sur le plateau</span><p>Sanglée, sans rouler : aucun kilomètre ne s\u2019ajoute au compteur.</p></li>
           <li><span class="rows__name"><span class="step-num">4</span>Livraison à l\u2019arrivée</span><p>Déposée chez vous ou au garage, avec une facture pour votre assurance.</p></li>
@@ -407,10 +475,10 @@ PAGES.push({
       <div class="span-5 stack-6">
         <div class="section-head">
           <h2 id="trajets-h">Des trajets dans toute la France</h2>
-          <p>Quelques trajets qu\u2019on nous demande souvent. Les autres villes se font de la même façon : donnez-nous le départ et l\u2019arrivée.</p>
+          <p>Quelques trajets qu\u2019on nous demande souvent, à 2 € par kilomètre de route. Touchez un trajet pour le reprendre dans le formulaire.</p>
         </div>
-        <ul class="rows trajets">${TRAJETS.map(([a, b]) => `<li><span class="rows__name">${a} <span aria-hidden="true">\u2192</span><span class="sr-only">vers</span> ${b}</span></li>`).join('')}</ul>
-        ${ctaRow('Demander un prix sur WhatsApp')}
+        <ul class="rows trajets">${TRAJETS.map(([a, b]) => { const km = ROUTE_KM[`${a}-${b}`]; return `<li><button class="trajet" type="button" data-ld-trip="${a}|${b}"><span class="rows__name">${a} <span aria-hidden="true">\u2192</span><span class="sr-only">vers</span> ${b}</span>${km ? `<span class="trajet__km">${km} km, à partir de ${(km * 2).toLocaleString('fr-FR')} €</span>` : ''}</button></li>`; }).join('')}</ul>
+        <a class="link" href="#devis">Calculer le prix d\u2019un autre trajet</a>
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7">
         ${img('autoroute-a1', { pos: '50% 60%' })}

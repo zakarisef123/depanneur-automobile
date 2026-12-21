@@ -456,3 +456,23 @@ main > section.section.brands-strip.brands-strip { height: auto; min-height: 0; 
 /* the bands never widen the page: their running rows count for no width (a phone otherwise zooms the whole page out to fit them) */
 .brands, .brands__viewport { min-width: 0; max-width: 100%; }
 .brands__viewport { contain: inline-size; }
+
+/* ---------------------------------------------------------------- devis longue distance : le prix de départ et les trajets à reprendre */
+.ld-price { display: grid; gap: var(--s-2); padding: var(--s-5) var(--s-6); border-radius: var(--r-lg, 20px); background: var(--p-ink, #141414); color: #fff; }
+.ld-price__label { font-size: 14px; color: rgb(255 255 255 / .7); }
+.ld-price__value { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.ld-price[data-state="wait"] .ld-price__value, .ld-price[data-state="calc"] .ld-price__value, .ld-price[data-state="same"] .ld-price__value { font-size: clamp(20px, 2vw, 24px); font-weight: 600; color: rgb(255 255 255 / .85); }
+.ld-price[data-state="done"] .ld-price__value { color: var(--p-accent, #ffc61a); }
+.ld-price__line { font-size: 15px; color: rgb(255 255 255 / .8); }
+.trajets .trajet { display: grid; gap: 4px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.trajets .trajet .rows__name { display: block; white-space: nowrap; }
+.trajets .trajet .rows__name { transition: color .15s; }
+.trajets .trajet:hover .rows__name, .trajets .trajet:focus-visible .rows__name { color: var(--p-accent-ink, var(--ink)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--p-accent, #ffc61a); }
+.trajet__km { flex: none; font-size: 15px; color: var(--muted); white-space: nowrap; }
+.ld-inline { grid-column: 1 / -1; display: none; gap: 2px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md, 14px); background: var(--p-ink, #141414); color: #fff; }
+.ld-inline__value { font-weight: 700; font-size: 20px; }
+.ld-inline[data-state="done"] .ld-inline__value { color: var(--p-accent, #ffc61a); }
+.ld-inline__line { font-size: 14px; color: rgb(255 255 255 / .78); }
+@media (max-width: 1023px) { .ld-inline { display: grid; } }
+@media (max-width: 639px) { .trajet__km { white-space: normal; font-size: 14px; } }
+@media (max-width: 1023px) { .ld-price { display: none; } }
