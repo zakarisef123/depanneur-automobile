@@ -30,6 +30,8 @@ const TRAJETS = [
   ['Lille', 'Paris'], ['Paris', 'Lyon'], ['Paris', 'Bordeaux'], ['Marseille', 'Paris'],
   ['Paris', 'Nantes'], ['Strasbourg', 'Paris'], ['Paris', 'Toulouse'], ['Rennes', 'Paris'],
 ];
+// road distances by motorway, rounded (A1, A6, A10)
+const ROUTE_KM = { 'Lille-Paris': 225, 'Paris-Lyon': 465, 'Paris-Bordeaux': 585 };
 
 const faqList = (keys, cls = '') => `<div class="faq${cls}">${keys.map((k) => `<div class="faq__item"><h3>${Q[k][0]}</h3><p>${Q[k][1]}</p></div>`).join('')}</div>`;
 const faqItems = (keys) => keys.map((k) => Q[k]);
@@ -96,7 +98,7 @@ const HERO_CHECKS = `<p class="hero__proof"><span>Prix annoncé avant le départ
 const ctaRow = (wa = 'Envoyer ma position sur WhatsApp') => `<div class="btn-row cta-row">${callBtn()}${waLink(wa)}</div>`;
 
 // the two services as two large picture tiles (the whole tile is the link)
-const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['batterie-moteur', '50% 50%'] }) => `
+const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['client-batterie', '50% 50%'] }) => `
   <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
@@ -121,10 +123,11 @@ const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['b
           </div>
         </a>
         <a class="tile bento__card bento__card--dark ground-inverse" href="/remorquage-longue-distance/">
+          ${img('autoroute-a1', { cls: 'bento__bg', sizes: '(max-width: 1023px) 100vw, 45vw', pos: '50% 40%', alt: '' })}
           <div class="bento__body">
             <p class="bento__tag">Toute la France</p>
             <div class="tile__head"><h3>Remorquage longue distance</h3><span class="tile__go" aria-hidden="true">${ARROW}</span></div>
-            <ul class="bento__route">${TRAJETS.slice(0, 3).map(([a, b]) => `<li><span>${a}</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>${b}</span></li>`).join('')}</ul>
+            <ul class="bento__route">${TRAJETS.slice(0, 3).map(([a, b]) => `<li><span>${a}</span><i aria-hidden="true"></i><span class="sr-only">vers</span><span>${b}</span><span class="bento__km">${ROUTE_KM[`${a}-${b}`]} km</span></li>`).join('')}</ul>
           </div>
         </a>
       </div>
@@ -170,8 +173,8 @@ PAGES.push({
   main: `
   <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
     <picture class="hero__bg" data-phone-fill>
-      <source media="(max-width: 639px)" srcset="/assets/img/depanneuse-paris-780x975.webp 780w" sizes="100vw">
-      <img src="/assets/img/depanneuse-paris-1280.webp" srcset="/assets/img/depanneuse-paris-500.webp 500w, /assets/img/depanneuse-paris-960.webp 960w, /assets/img/depanneuse-paris-1280.webp 1280w" sizes="100vw" width="1280" height="853" alt="Une dépanneuse à plateau chargée d\u2019une voiture, garée le long d\u2019un boulevard parisien bordé d\u2019arbres" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="depanneuse-paris" style="--ly-pos: 64% 62%; --ly-pos-phone: 50% 50%">
+      <source media="(max-width: 639px)" srcset="/assets/img/client-plateau-780x975.webp 780w" sizes="100vw">
+      <img src="/assets/img/client-plateau-1280.webp" srcset="/assets/img/client-plateau-500.webp 500w, /assets/img/client-plateau-960.webp 960w, /assets/img/client-plateau-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="Une dépanneuse à plateau rouge et blanche, rampe abaissée, en train de charger une citadine rouge" fetchpriority="high" decoding="async" data-source="client" data-subject="client-plateau" style="--ly-pos: 62% 60%; --ly-pos-phone: 50% 50%">
     </picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
@@ -422,7 +425,7 @@ PAGES.push({
   main: `${splitHero({
     h1: 'Dépannage de batterie à Paris',
     lead: 'Votre voiture ne démarre plus : le dépanneur vient avec un booster et la relance sur place. Si la batterie est usée, il la remplace sur place ou remorque la voiture.',
-    photo: 'batterie-moteur', pos: '55% 45%',
+    photo: 'client-batterie', pos: '55% 45%',
     secondary: ['/contact/', 'Demander un devis'],
   })}
 
@@ -750,7 +753,6 @@ const CREDITS = [
   ['Dépanneuse à plateau gris', 'Reise Reise', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Iveco_Daily_70_C_17_Abschleppwagen_(01).jpg', ''],
   ['Camion plateau de profil', 'Reise Reise', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:MAN_TGL_8.180_Abschleppwagen_(02).jpg', ''],
   ['Boulevard périphérique, Paris 16e', 'Polymagou', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Boulevard_p%C3%A9riph%C3%A9rique,_Paris_16e.jpg', ''],
-  ['Batterie de voiture', 'Azorbli', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Car_battery.jpg', ''],
   ['Cache de batterie', 'Shixart1985', 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0', 'https://commons.wikimedia.org/wiki/File:Close_up_to_a_battery_and_engine_part_of_a_VW_Passat_car._Male_open_protection_mask_for_battery._Check_car_battery.jpg', ''],
   ['Autoroute A1 près de Lille', 'kallerna', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:A1_autoroute_Lille_rain.jpg', ''],
   ['Triangle de signalisation', 'Santeri Viinamäki', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Red_triangle_of_a_car.jpg', ''],
@@ -777,7 +779,7 @@ PAGES.push({
   ${legal('assurance-pro', 'Assurance professionnelle', '<p class="todo">À compléter : nom de l\u2019assureur et numéro du contrat de responsabilité civile professionnelle.</p>')}
   ${legal('mediation', 'Médiation de la consommation', '<p>En cas de litige, le client consommateur peut recourir gratuitement à un médiateur de la consommation.</p><p class="todo">À compléter : nom et coordonnées du médiateur.</p>')}
   ${legal('propriete', 'Propriété intellectuelle', `<p>Les textes et la mise en page du site appartiennent à ${SITE.name}. Les noms et logos des compagnies d\u2019assurance sont des marques de leurs propriétaires ; ils sont cités pour indiquer les contrats avec lesquels nos factures sont utilisées, sans partenariat.</p>`)}
-  ${legal('credits-photos', 'Crédits des photographies', `<p>Photographies issues de Wikimedia Commons, utilisées selon leur licence. À remplacer par les photos des véhicules de l\u2019entreprise.</p><ul class="legal__list">${CREDITS.map(([t, by, lic, licUrl, page, note]) => `<li><a class="link" href="${page}" rel="noopener">${t}</a>, par ${esc(by)}, licence <a class="link" href="${licUrl}" rel="noopener">${lic}</a>${note ? `, ${note}` : ''}.</li>`).join('')}</ul>`)}`,
+  ${legal('credits-photos', 'Crédits des photographies', `<p>La dépanneuse de l\u2019accueil et la pose de batterie sont des photos fournies par l\u2019entreprise. Les autres viennent de Wikimedia Commons, utilisées selon leur licence.</p><ul class="legal__list">${CREDITS.map(([t, by, lic, licUrl, page, note]) => `<li><a class="link" href="${page}" rel="noopener">${t}</a>, par ${esc(by)}, licence <a class="link" href="${licUrl}" rel="noopener">${lic}</a>${note ? `, ${note}` : ''}.</li>`).join('')}</ul>`)}`,
 });
 
 PAGES.push({
@@ -835,7 +837,7 @@ VILLES.forEach((v, i) => {
       secondary: [WA_HREF, 'Envoyer ma position sur WhatsApp'],
     })}
 
-${servicesTiles({ h2: `Remorquage et batterie ${a}`, lead: `Les deux se demandent au même numéro, ${assumedHours}. <a class="link" href="/tarifs/">Voir comment le prix est calculé</a>`, rem: HERO_PHOTOS[(i + 1) % HERO_PHOTOS.length], bat: ['batterie-moteur', '50% 50%'] })}
+${servicesTiles({ h2: `Remorquage et batterie ${a}`, lead: `Les deux se demandent au même numéro, ${assumedHours}. <a class="link" href="/tarifs/">Voir comment le prix est calculé</a>`, rem: HERO_PHOTOS[(i + 1) % HERO_PHOTOS.length], bat: ['client-batterie', '50% 50%'] })}
 
   <section class="section statement ground-inverse" id="engagement" data-moment="word-highlight" aria-label="Notre engagement">
     <div class="wrap">

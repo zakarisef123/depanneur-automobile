@@ -2,9 +2,9 @@
 // Tout ce qui est marqué « À REMPLACER » doit venir du client avant la mise en ligne.
 
 export const SITE = {
-  // Nom commercial. « Gyrophare Dépannage » : choisi pour le site (aucun dépanneur de Paris et d'Île-de-France
-  // ne le porte d'après une recherche de décembre 2026) ; à faire vérifier à l'INPI avant de l'imprimer sur les camions.
-  name: 'Gyrophare Dépannage',
+  // Nom de marque choisi par le client : « SOS Dépannage ». Aucun dépanneur de Paris ne porte exactement ce nom
+  // d'après une recherche de décembre 2026, mais « SOS » est très courant dans le métier : à faire vérifier à l'INPI.
+  name: 'SOS Dépannage',
   // Téléphone du client, affiché sur tous les boutons d'appel (format affiché, puis lien tel: au format international).
   phone: '06 30 57 17 60',
   phoneHref: 'tel:+33630571760',

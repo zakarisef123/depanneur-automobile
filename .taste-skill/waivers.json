@@ -21,7 +21,7 @@
 },
 {
 "check": "nav",
-"target": "a.nav__logo \"Gyrophare DÉPANNAGE\"",
-"reason": "The logo lockup the name needs: « Gyrophare » set large with « DÉPANNAGE » in small spaced capitals under it, on purpose, so the long name takes the room of one word in the bar. It is the logo, not a menu link that wraps."
+"target": "a.nav__logo \"SOS DÉPANNAGE\"",
+"reason": "The logo lockup of the client's brand name: « SOS » set large with « DÉPANNAGE » in small spaced capitals under it, on purpose. It is the logo, not a menu link that wraps."
 }
 ]

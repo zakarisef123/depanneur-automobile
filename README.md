@@ -1,6 +1,6 @@
-# Gyrophare Dépannage : site de dépannage et remorquage auto à Paris
+# SOS Dépannage : site de dépannage et remorquage auto à Paris
 
-Site statique complet, une URL par page, prêt pour Netlify. « Gyrophare Dépannage » est le nom retenu pour le site (à faire vérifier à l'INPI) ; il remplace le nom provisoire « Remorvia »
+Site statique complet, une URL par page, prêt pour Netlify. « SOS Dépannage » est le nom de marque choisi par le client (à faire vérifier à l'INPI) ; il remplace les noms provisoires « Remorvia » puis « Gyrophare Dépannage »
 inventé pour la maquette.
 
 ## Les pages
@@ -53,7 +53,7 @@ node build/build.mjs
 
 ## À fournir par le client avant la mise en ligne
 
-1. **Le nom** : « Gyrophare Dépannage » dans `config.mjs` ; à remplacer si l'entreprise en garde un autre.
+1. **Le nom** : « SOS Dépannage » dans `config.mjs`.
 2. ~~Le numéro de téléphone~~ : fait, `06 30 57 17 60` (boutons d'appel, barre du haut, pied de page, données Google).
 3. ~~Le numéro WhatsApp~~ : le même mobile ; à changer dans `config.mjs` si WhatsApp est sur un autre numéro.
 4. **L'e-mail** de contact, le **domaine** (une fois renseigné, les balises canonical sont écrites et le

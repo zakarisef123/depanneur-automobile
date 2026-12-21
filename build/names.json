@@ -1,12 +1,29 @@
 {
-  "chosen": "Gyrophare Dépannage",
-  "replaces": "Remorvia (nom provisoire de la maquette)",
+  "chosen": "SOS Dépannage",
+  "chosen_by": "le client (nom de marque)",
+  "replaces": "Gyrophare Dépannage, puis Remorvia (noms provisoires)",
   "searched": "2026-12-21",
   "searches": [
-    { "query": "\"Gyrophare Dépannage\" remorquage", "result": "aucune entreprise de ce nom ; résultats sur la réglementation des gyrophares" },
-    { "query": "\"Gyrophare\" société dépannage remorquage Paris Île-de-France", "result": "aucune enseigne « Gyrophare » parmi les dépanneurs de Paris et d'Île-de-France des annuaires (PagesJaunes, Mappy, 118712)" },
-    { "query": "\"Plateau Paris\" dépannage remorquage", "result": "écarté : trop proche de noms d'annuaire génériques" },
-    { "query": "\"Paris Remorquage Express\"", "result": "écarté : une « Remorquage Express » (Marseille, fermée) au registre SIRENE" }
+    {
+      "query": "\"SOS Dépannage\" Paris remorquage",
+      "result": "aucun dépanneur de Paris sous ce nom exact ; proches : SOS Auto Moto (assistance nationale), Allo Sos Moto (motos, Paris 17e)"
+    },
+    {
+      "query": "\"Gyrophare Dépannage\" remorquage",
+      "result": "aucune entreprise de ce nom ; résultats sur la réglementation des gyrophares"
+    },
+    {
+      "query": "\"Gyrophare\" société dépannage remorquage Paris Île-de-France",
+      "result": "aucune enseigne « Gyrophare » parmi les dépanneurs de Paris et d'Île-de-France des annuaires (PagesJaunes, Mappy, 118712)"
+    },
+    {
+      "query": "\"Plateau Paris\" dépannage remorquage",
+      "result": "écarté : trop proche de noms d'annuaire génériques"
+    },
+    {
+      "query": "\"Paris Remorquage Express\"",
+      "result": "écarté : une « Remorquage Express » (Marseille, fermée) au registre SIRENE"
+    }
   ],
-  "still_to_check": "INPI (marque) et nom de domaine, avant impression sur les camions"
+  "still_to_check": "INPI (marque « SOS Dépannage », probablement déjà déposée ailleurs en France sous des formes proches) et nom de domaine"
 }
