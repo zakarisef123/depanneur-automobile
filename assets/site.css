@@ -158,3 +158,12 @@ main.legal > section > .wrap { height: auto; }
 @media (min-width: 1024px) { .communes--5 { columns: 5; } }
 /* les grands titres ne coupent pas « remorquage » (10 lettres) en « remor-quage » : seuls les mots de 11 lettres et plus se coupent */
 :is(h1, h2) { hyphenate-limit-chars: 11 5 4; }
+
+/* appels à l'action en pied de section : le bouton d'appel et le lien WhatsApp */
+.cta-row { margin-top: var(--s-6); align-items: center; }
+.statement .cta-row { margin-top: var(--s-7); }
+/* longue distance : les trajets, la flèche en jaune */
+.trajets .rows__name [aria-hidden] { color: var(--ink); background: var(--accent); border-radius: 4px; padding: 0 .3em; margin: 0 .2em; }
+/* téléphone : la barre d'appel fixe en bas fait déjà l'appel ; les questions gardent leur écran */
+@media (max-width: 639px) { main > section:not(.statement) .cta-row { display: none; } }
+.rows.trajets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }

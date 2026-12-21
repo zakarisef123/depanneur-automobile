@@ -29,9 +29,10 @@ const CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="
 // the words of the bar; « wide » ones step out between 1024 and 1279 px (they stay in the phone sheet and the footer)
 const NAV = [
   ['/remorquage/', 'Remorquage'],
+  ['/remorquage-longue-distance/', 'Longue distance'],
   ['/batterie/', 'Batterie'],
   ['villes'],
-  ['/assurances/', 'Assurances'],
+  ['/assurances/', 'Assurances', 'wide'],
   ['/tarifs/', 'Tarifs', 'wide'],
 ];
 
@@ -97,7 +98,7 @@ function footer({ logos = false } = {}) {
           <a class="nav__logo" href="/"><span class="mark" data-mark="ring" aria-hidden="true"></span>${SITE.name}</a>
           <p class="footer__lede">Dépannage et remorquage de voitures à Paris et en petite couronne.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="/remorquage/">Remorquage</a></li><li><a href="/batterie/">Dépannage batterie</a></li><li><a href="/tarifs/">Tarifs</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="/remorquage/">Remorquage</a></li><li><a href="/remorquage-longue-distance/">Longue distance</a></li><li><a href="/batterie/">Dépannage batterie</a></li><li><a href="/tarifs/">Tarifs</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Infos</h3><ul><li><a href="/assurances/">Assurances</a></li><li><a href="/zones-intervention/">Villes desservies</a></li><li><a href="/faq/">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="/contact/">Demande de devis</a></li><li><a href="${WA_HREF}" rel="noopener">WhatsApp</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Légal</h3><ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li></ul></div>

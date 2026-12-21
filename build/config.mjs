@@ -4,12 +4,12 @@
 export const SITE = {
   // Nom commercial (nom provisoire inventé pour la maquette, à remplacer par le vrai nom).
   name: 'Remorvia',
-  // Téléphone : numéro FICTIF réservé par l'Arcep aux œuvres de fiction (01 99 00 xx xx). À REMPLACER.
-  phone: '01 99 00 24 24',
-  phoneHref: 'tel:+33199002424',
-  // WhatsApp : numéro au format international, sans + ni espaces (33 puis le numéro sans le 0). FICTIF, À REMPLACER.
+  // Téléphone du client, affiché sur tous les boutons d'appel (format affiché, puis lien tel: au format international).
+  phone: '06 30 57 17 60',
+  phoneHref: 'tel:+33630571760',
+  // WhatsApp : le même mobile, au format international, sans + ni espaces (33 puis le numéro sans le 0).
   // Le message est pré-rempli quand le client ouvre la conversation.
-  whatsapp: '33199002424',
+  whatsapp: '33630571760',
   whatsappText: 'Bonjour, j\u2019ai besoin d\u2019un dépannage. Je suis à : ',
   // Adresse e-mail affichée dans les mentions légales. À REMPLACER.
   email: 'contact@remorvia.fr',

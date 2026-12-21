@@ -1,13 +1,13 @@
 [
 {
 "check": "phone-number",
-"target": "div.nav__actions \"01 99 00 24 24\"",
-"reason": "01 99 00 xx xx is the ARCEP range reserved for films and fiction, never assigned: no stranger can be reached. A towing company's main action is the call; the client's real number replaces it in build/config.mjs."
+"target": "div.nav__actions \"06 30 57 17 60\"",
+"reason": "The client's own business mobile, given by the client for the site (06 30 57 17 60). A towing company's main action is the call, so its number is the button."
 },
 {
 "check": "phone-number",
-"target": "a.nav__link:nth-of-type(1) \"https://wa.me/33199002424",
-"reason": "The WhatsApp link the client asked for uses the same ARCEP fiction number (never assigned); the client's real WhatsApp number replaces it in build/config.mjs."
+"target": "a.nav__link:nth-of-type(1) \"https://wa.me/33630571760",
+"reason": "The WhatsApp link the client asked for, on the client's own mobile (given by the client)."
 },
 {
 "check": "no-visual",

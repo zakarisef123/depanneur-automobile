@@ -9,6 +9,7 @@ inventé pour la maquette : à remplacer par le vrai nom de l'entreprise.
 |---|---|
 | `/` | Accueil : remorquage 24 h/24, services, déroulement d'un dépannage, engagement prix, assurances, questions, zones |
 | `/remorquage/` | Remorquage sur plateau : quand faire remorquer, les 4 étapes, assurances, questions |
+| `/remorquage-longue-distance/` | Remorquage longue distance partout en France (Lille → Paris, Paris → Lyon…) : trajets, cas de rapatriement, engagement prix, questions |
 | `/batterie/` | Dépannage batterie : signes d'une batterie à plat, ce que fait le dépanneur, assurances, questions |
 | `/assurances/` | Remboursement par l'assurance : les 30 logos d'assureurs, les 3 étapes, panne / accident / autoroute |
 | `/tarifs/` | Ce qui fait le prix, le cas de l'autoroute (tarif fixé par l'État), questions |
@@ -39,7 +40,7 @@ node build/build.mjs
 
 (à lancer à la racine du site, Node 18 ou plus récent).
 
-- `build/config.mjs` : nom, téléphone, WhatsApp, e-mail, domaine, horaires. **Tout ce qui est fictif est là.**
+- `build/config.mjs` : nom, téléphone, WhatsApp, e-mail, domaine, horaires. **Tout ce qui est provisoire est là.**
 - `build/pages.mjs` : les textes de chaque page et les questions fréquentes.
 - `build/build.mjs` : en-tête (menu Villes), pied de page, couleurs (noir et jaune gyrophare), police Archivo,
   balises `<head>`, sitemap, redirection WhatsApp.
@@ -53,9 +54,8 @@ node build/build.mjs
 ## À fournir par le client avant la mise en ligne
 
 1. **Le vrai nom** de l'entreprise (remplace « Remorvia » dans `config.mjs`).
-2. **Le vrai numéro de téléphone** : `01 99 00 24 24` est un numéro réservé par l'Arcep aux œuvres de
-   fiction, il ne sonne nulle part.
-3. **Le numéro WhatsApp** (même numéro fictif pour l'instant) et, si besoin, un autre message pré-rempli.
+2. ~~Le numéro de téléphone~~ : fait, `06 30 57 17 60` (boutons d'appel, barre du haut, pied de page, données Google).
+3. ~~Le numéro WhatsApp~~ : le même mobile ; à changer dans `config.mjs` si WhatsApp est sur un autre numéro.
 4. **L'e-mail** de contact, le **domaine** (une fois renseigné, les balises canonical sont écrites et le
    sitemap utilise ce domaine).
 5. **Les horaires** : « 24 h/24, 7 j/7 » est une hypothèse de la maquette.

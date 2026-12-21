@@ -36,6 +36,7 @@ const faqSection = (id, keys, lead = 'Les réponses aux questions qu\u2019on nou
         <h2 id="${id}-h">Questions fréquentes</h2>
         <p class="t-lead">${lead}</p>
         <p><a class="link" href="/faq/">Lire toutes les questions</a></p>
+        ${ctaRow()}
       </div>
       <div class="span-6 start-7">${faqList(keys, cls)}</div>
     </div>
@@ -84,6 +85,9 @@ const splitHero = ({ h1, lead, photo, pos, secondary, checks = false }) => `
 
 // three facts under the hero's buttons, on one line, a yellow dot between them
 const HERO_CHECKS = `<p class="hero__proof"><span>Prix annoncé avant le départ</span> <span>Facture acceptée par les assureurs</span> <span>Paris, 92, 93 et 94</span></p>`;
+
+// a call to action at the foot of a section: the call button and the WhatsApp link
+const ctaRow = (wa = 'Envoyer ma position sur WhatsApp') => `<div class="btn-row cta-row">${callBtn()}${waLink(wa)}</div>`;
 
 // the two services as two large picture tiles (the whole tile is the link)
 const servicesTiles = ({ h2, lead, rem = ['plateau-iveco', '40% 55%'], bat = ['batterie-moteur', '50% 50%'] }) => `
@@ -145,7 +149,7 @@ PAGES.push({
     </div></div>
   </section>
 
-${servicesTiles({ h2: 'Remorquage et dépannage batterie', lead: 'Les deux se demandent au même numéro, de jour comme de nuit. <a class="link" href="/tarifs/">Voir comment le prix est calculé</a>' })}
+${servicesTiles({ h2: 'Remorquage et dépannage batterie', lead: 'Les deux se demandent au même numéro, de jour comme de nuit. Et pour un long trajet, de Lille à Paris ou de Paris à Lyon : <a class="link" href="/remorquage-longue-distance/">le remorquage longue distance</a>.' })}
 
   <section class="section" id="deroulement" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="deroulement-h">
     <div class="wrap mo-pc__grid">
@@ -177,6 +181,7 @@ ${servicesTiles({ h2: 'Remorquage et dépannage batterie', lead: 'Les deux se de
     <div class="wrap">
       <p class="t-label">Notre engagement</p>
       <p class="mo-wh__text">Le prix vous est annoncé au téléphone avant que la dépanneuse parte, <strong>il ne change pas sur place</strong>, et la facture remise à la fin est celle que votre assureur demande.</p>
+      ${ctaRow()}
     </div>
   </section>
 
@@ -206,6 +211,7 @@ ${faqSection('questions', ['prix', 'assurance', 'delai', 'nuit', 'garage'], unde
           <li><a class="rows__name link" href="/zones-intervention/#val-de-marne">Val-de-Marne (94)</a><span class="rows__value">${communes('94').length} communes</span></li>
         </ul>
         <p><a class="link" href="/zones-intervention/">Trouver votre ville</a></p>
+        ${ctaRow()}
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7">
         ${img('periph-paris', { pos: '50% 60%' })}
@@ -270,6 +276,91 @@ PAGES.push({
   </section>
 ${insurersShort('assurance')}
 ${faqSection('questions', ['prix', 'garage', 'electrique', 'passagers', 'autoroute'])}`,
+});
+
+// ===== Remorquage longue distance (toute la France)
+const TRAJETS = [
+  ['Lille', 'Paris'], ['Paris', 'Lyon'], ['Paris', 'Bordeaux'], ['Marseille', 'Paris'],
+  ['Paris', 'Nantes'], ['Strasbourg', 'Paris'], ['Paris', 'Toulouse'], ['Rennes', 'Paris'],
+];
+const QLD = [
+  ['Combien coûte un remorquage longue distance ?', 'Le prix dépend du trajet, du véhicule et de la date. Donnez-nous le départ, l\u2019arrivée et le modèle au téléphone ou sur WhatsApp : le prix vous est annoncé avant le départ et ne change pas.'],
+  ['Ma voiture ne roule plus : pouvez-vous quand même la transporter ?', 'Oui. Elle est chargée sur le plateau même si elle ne démarre pas, puis livrée à l\u2019adresse choisie, garage ou domicile.'],
+  ['Faut-il être présent au départ et à l\u2019arrivée ?', 'Une personne doit remettre les clés et les papiers à l\u2019enlèvement, et une autre recevoir la voiture à la livraison. Ce n\u2019est pas forcément vous : dites-nous qui sera là.'],
+  ['Mon assurance peut-elle payer le rapatriement ?', 'Selon votre contrat, la garantie assistance peut prendre en charge le rapatriement d\u2019une voiture en panne loin de chez vous. Nous remettons une facture détaillée à envoyer à votre assureur.'],
+];
+PAGES.push({
+  path: '/remorquage-longue-distance/',
+  priority: '0.9',
+  title: `Remorquage longue distance partout en France | ${SITE.name}`,
+  description: 'Rapatriement et transport de voiture sur plateau dans toute la France : Lille → Paris, Paris → Lyon, Marseille → Paris… Prix annoncé avant le départ, livraison à l\u2019adresse de votre choix.',
+  moments: ['word-highlight'],
+  ld: [
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'Remorquage longue distance', serviceType: 'Transport et rapatriement de véhicule sur plateau', areaServed: { '@type': 'Country', name: 'France' },
+      provider: { '@type': 'AutomotiveBusiness', name: SITE.name, telephone: SITE.phoneHref.replace('tel:', ''), url: BASE + '/' } },
+    faqLd(QLD),
+  ],
+  main: `${splitHero({
+    h1: 'Remorquage longue distance partout en France',
+    lead: 'Ramener une voiture de Lille à Paris, de Paris à Lyon ou d\u2019un bout à l\u2019autre du pays : elle voyage sur le plateau, roues levées, de l\u2019adresse de départ à celle d\u2019arrivée. Le prix est annoncé avant le départ.',
+    photo: 'depanneuse-paris', pos: '62% 55%', checks: true,
+    secondary: [WA_HREF, 'Demander un prix sur WhatsApp'],
+  })}
+
+  <section class="section" id="trajets" aria-labelledby="trajets-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="trajets-h">Des trajets dans toute la France</h2>
+          <p>Quelques trajets qu\u2019on nous demande souvent. Les autres villes se font de la même façon : donnez-nous le départ et l\u2019arrivée.</p>
+        </div>
+        <ul class="rows trajets">${TRAJETS.map(([a, b]) => `<li><span class="rows__name">${a} <span aria-hidden="true">\u2192</span><span class="sr-only">vers</span> ${b}</span></li>`).join('')}</ul>
+        ${ctaRow('Demander un prix sur WhatsApp')}
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('periph-paris', { pos: '50% 60%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cas" aria-labelledby="cas-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="cas-h">Quatre cas de rapatriement de voiture</h2>
+          <p>Le même camion plateau, pour toutes les voitures qui doivent changer de ville sans rouler.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Panne loin de chez vous</span><p>La voiture est réparée chez votre garagiste, pas dans une ville inconnue.</p></li>
+          <li><span class="rows__name">Achat dans une autre ville</span><p>Une occasion achetée à Lille ou à Lyon, livrée devant chez vous.</p></li>
+          <li><span class="rows__name">Déménagement</span><p>La deuxième voiture du foyer arrive à la nouvelle adresse.</p></li>
+          <li><span class="rows__name">Voiture qui ne roule plus</span><p>Non roulante, sans contrôle technique ou de collection : elle voyage sur le plateau.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7">
+        ${img('plateau-iveco', { pos: '40% 55%' })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement ground-inverse" id="engagement" data-moment="word-highlight" aria-label="Notre engagement">
+    <div class="wrap">
+      <p class="t-label">Notre engagement</p>
+      <p class="mo-wh__text">Que la voiture aille à Lille, à Lyon ou à Marseille, <strong>le prix est fixé avant le départ</strong>, la date d\u2019enlèvement est convenue avec vous, et la facture remise à la livraison est celle que votre assureur demande.</p>
+      ${ctaRow()}
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-4">
+        <h2 id="questions-h">Questions sur le remorquage longue distance</h2>
+        <p class="t-lead">Ce qu\u2019on nous demande avant un long trajet.</p>
+        ${ctaRow()}
+      </div>
+      <div class="span-6 start-7"><div class="faq faq--phone-4">${QLD.map(([q, r]) => `<div class="faq__item"><h3>${q}</h3><p>${r}</p></div>`).join('')}</div></div>
+    </div>
+  </section>`,
 });
 
 // ===== Batterie
@@ -701,6 +792,7 @@ ${servicesTiles({ h2: `Remorquage et batterie ${a}`, lead: `Les deux se demanden
     <div class="wrap">
       <p class="t-label">Notre engagement ${a}</p>
       <p class="mo-wh__text">Le prix vous est annoncé au téléphone avant que la dépanneuse parte, <strong>il ne change pas sur place</strong>, et la facture remise à la fin est celle que votre assureur demande.</p>
+      ${ctaRow()}
     </div>
   </section>
 ${insurersShort('assurances')}
@@ -710,6 +802,7 @@ ${insurersShort('assurances')}
         <h2 id="questions-h">Questions sur le dépannage ${a}</h2>
         <p class="t-lead">Ce qu\u2019on nous demande le plus souvent au téléphone.</p>
         <p><a class="link" href="/faq/">Lire toutes les questions</a></p>
+        ${ctaRow()}
       </div>
       <div class="span-6 start-7"><div class="faq faq--phone-4">${qs.map(([q, r]) => `<div class="faq__item"><h3>${q}</h3><p>${r}</p></div>`).join('')}</div></div>
     </div>
