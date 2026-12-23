@@ -109,6 +109,35 @@ function nav(current) {
 </header>`;
 }
 
+// Balise Google Ads (fournie par le client, dossier balises-sos-depannage) : en haut du <head> de toutes les pages.
+const GOOGLE_TAG = `<!-- ===== Google Ads – SOS Dépannage (à coller dans le <head> de TOUTES les pages, le plus haut possible) ===== -->
+<!-- 1. Consentement (Consent Mode v2) : tout est refusé par défaut, jusqu'au choix du visiteur dans la bannière.
+     Le choix enregistré est relu ici à chaque page pour éviter de redemander. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var c = null;
+    try { c = localStorage.getItem('sos_consent'); } catch (e) {}
+    var ok = c === 'granted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      ad_storage: ok, ad_user_data: ok, ad_personalization: ok, analytics_storage: ok,
+      wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', ok !== 'granted');
+    gtag('set', 'url_passthrough', true);
+  })();
+</script>
+<!-- 2. Balise Google (compte Google Ads SOS Pneus / SOS Dépannage) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17653868205"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'AW-17653868205');
+</script>
+<!-- 3. Suivi des appels, WhatsApp, demandes de devis + bannière cookies -->
+<script defer src="/assets/sos-tracking.js"></script>
+<!-- ===== fin Google Ads ===== -->`;
+
 function footer({ logos = false } = {}) {
   return `<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
@@ -129,7 +158,7 @@ function footer({ logos = false } = {}) {
         <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="/remorquage/">Remorquage à Paris</a></li><li><a href="/remorquage-longue-distance/">Remorquage longue distance</a></li><li><a href="/batterie/">Dépannage batterie</a></li><li><a href="/tarifs/">Tarifs</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Infos</h3><ul><li><a href="/assurances/">Assurances</a></li><li><a href="/zones-intervention/">Villes desservies</a></li><li><a href="/faq/">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="/contact/">Demande de devis</a></li><li><a href="${WA_HREF}" rel="noopener">WhatsApp</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Légal</h3><ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Légal</h3><ul><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/confidentialite/#cookies" data-cookies-open>Gérer les cookies</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; ${SITE.year} ${SITE.name}${logos ? ' &nbsp; Les noms et logos des assureurs, des fabricants de batteries et des constructeurs automobiles sont des marques de leurs propriétaires.' : ''}</span>
@@ -176,6 +205,7 @@ function page(p) {
 <html lang="fr" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
+${GOOGLE_TAG}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">

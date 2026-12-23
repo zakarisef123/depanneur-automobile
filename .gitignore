@@ -8,3 +8,6 @@ shots/
 .taste-skill/build*.json
 # rapports des contrôles écrits à côté des pages
 */.taste-skill/
+
+# dépendances de la fonction Netlify (installées par Netlify au déploiement)
+node_modules/

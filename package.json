@@ -1,0 +1,8 @@
+{
+  "name": "sos-depannage-site",
+  "private": true,
+  "description": "Site SOS Dépannage. Les pages sont générées par node build/build.mjs ; la dépendance sert à la fonction netlify/functions/lead.mjs.",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

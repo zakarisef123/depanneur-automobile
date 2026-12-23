@@ -13,7 +13,7 @@ export const WA_HREF = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent
 export const WA_LABEL = 'Écrire sur WhatsApp';
 // every form goes to Netlify Forms (kept in the Netlify project, Forms tab) and, as a copy, by e-mail through FormSubmit to SITE.formTo
 export const FORM_AJAX = `https://formsubmit.co/ajax/${SITE.formTo}`;
-export const formAttrs = (name) => `name="${name}" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-formsubmit="${FORM_AJAX}"`;
+export const formAttrs = (name) => `name="${name}" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" data-formsubmit="${FORM_AJAX}" data-no-auto-conversion data-conversion-apres-envoi`;
 export const formHidden = (name, subject) => `<input type="hidden" name="form-name" value="${name}">
           <input type="hidden" name="_subject" value="${subject}">
           <input type="hidden" name="_template" value="table">

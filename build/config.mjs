@@ -20,7 +20,7 @@ export const SITE = {
   formTo: 'idris.laoucherq1999@gmail.com',
   // Domaine définitif (sans / final). Tant qu'il est vide, aucune balise canonical n'est écrite
   // et le sitemap utilise l'adresse provisoire ci-dessous.
-  domain: '',
+  domain: 'https://sos-depannage-france.com',
   provisionalDomain: 'https://sos-depannage-paris-24h.netlify.app',
   // Quartier ou ville du dépôt (pas de numéro de rue) : utilisé dans les données structurées.
   locality: 'Paris',
